@@ -1,8 +1,8 @@
 /// <reference types="vite/client" />
-import type { NativeBridge } from '@pico-desktop/communicator'
+import type { NativeBridge } from '@pikoc-desktop/communicator'
 
 declare global {
   interface Window {
-    picoDesktop?: NativeBridge
+    pikocDesktop?: NativeBridge
   }
 }

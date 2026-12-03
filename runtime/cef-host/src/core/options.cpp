@@ -1,9 +1,9 @@
-#include "pico_desktop/host/options.hpp"
+#include "pikoc_desktop/host/options.hpp"
 
 #include <algorithm>
 #include <string_view>
 
-namespace pico_desktop::host {
+namespace pikoc_desktop::host {
 
 namespace {
 
@@ -63,13 +63,13 @@ bool parse_liveness(const std::string& text, Options& options) {
 }  // namespace
 
 std::string usage() {
-  return "Usage: pico-desktop-host --app-dir=<dir> [options]\n"
+  return "Usage: pikoc-desktop-host --app-dir=<dir> [options]\n"
          "\n"
          "Options:\n"
          "  --app-dir=<dir>        the built frontend (index.html and its assets)\n"
          "  --app-id=<id>          the app's ID, the trusted origin's host (default: app)\n"
          "  --origin=https|app     https://<id>.localhost/ (default) or app://<id>/\n"
-         "  --backend=<program>    the compiled Pico backend (started with the protocol on stdin/stdout)\n"
+         "  --backend=<program>    the compiled Pikoc backend (started with the protocol on stdin/stdout)\n"
          "  --dev                  development policy: DevTools (F12), --dev-url, remote debugging\n"
          "  --dev-url=<origin>     load the Vite dev server instead of --app-dir (needs --dev)\n"
          "  --control=stdin        read restart-backend, reload, quit from stdin (needs --dev)\n"
@@ -214,4 +214,4 @@ std::optional<ControlCommand> parse_control(std::string_view line) {
   return std::nullopt;
 }
 
-}  // namespace pico_desktop::host
+}  // namespace pikoc_desktop::host

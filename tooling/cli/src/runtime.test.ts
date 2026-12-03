@@ -23,12 +23,12 @@ const sha256 = (data: string | Buffer) => createHash('sha256').update(data).dige
 function fakeRuntime(name: string, target = 'linux-arm64'): string {
   const dir = join(scratch, name)
   mkdirSync(join(dir, 'locales'), { recursive: true })
-  writeFileSync(join(dir, 'pico-desktop-host'), 'host')
+  writeFileSync(join(dir, 'pikoc-desktop-host'), 'host')
   writeFileSync(join(dir, 'locales', 'en-US.pak'), 'pak')
   const manifest = {
-    name: 'pico-desktop-runtime', version: '0.0.0', target, host: 'pico-desktop-host',
-    cef: { version: 'x', chromium: 'y' }, protocol: 1, pico: { minimum: '0.4.2' },
-    files: { 'locales/en-US.pak': sha256('pak'), 'pico-desktop-host': sha256('host') },
+    name: 'pikoc-desktop-runtime', version: '0.0.0', target, host: 'pikoc-desktop-host',
+    cef: { version: 'x', chromium: 'y' }, protocol: 1, pikoc: { minimum: '0.4.2' },
+    files: { 'locales/en-US.pak': sha256('pak'), 'pikoc-desktop-host': sha256('host') },
   }
   writeFileSync(join(dir, 'runtime.json'), JSON.stringify(manifest))
 
@@ -42,8 +42,8 @@ describe('verifyRuntime', () => {
 
   it('refuses a changed file, naming it', () => {
     const dir = fakeRuntime('changed')
-    appendFileSync(join(dir, 'pico-desktop-host'), 'tampered')
-    expect(() => verifyRuntime(dir, 'linux-arm64')).toThrow(/pico-desktop-host doesn't match runtime\.json/u)
+    appendFileSync(join(dir, 'pikoc-desktop-host'), 'tampered')
+    expect(() => verifyRuntime(dir, 'linux-arm64')).toThrow(/pikoc-desktop-host doesn't match runtime\.json/u)
   })
 
   it('refuses a missing file and a file it doesn\'t list', () => {

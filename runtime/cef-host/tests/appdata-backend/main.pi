@@ -3,7 +3,7 @@
 import { readText, writeText } from "std/fs"
 import { join } from "std/path"
 import { stderr } from "std/process"
-import { AppDirError, Communicator, StdioTransport, appDirs } from "../../../../packages/communicator-pico/index"
+import { AppDirError, Communicator, StdioTransport, appDirs } from "../../../../packages/communicator-pikoc/index"
 
 const communicator = new Communicator(new StdioTransport())
 

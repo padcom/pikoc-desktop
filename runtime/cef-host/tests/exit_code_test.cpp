@@ -4,9 +4,9 @@
 #include <cstdlib>
 #include <string>
 
-#include "pico_desktop/host/exit_code.hpp"
+#include "pikoc_desktop/host/exit_code.hpp"
 
-using namespace pico_desktop::host;
+using namespace pikoc_desktop::host;
 
 static int failures = 0;
 

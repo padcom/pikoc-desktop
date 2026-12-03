@@ -1,4 +1,4 @@
-// Probe: Pico as a parent process — spawn, pipes, exit status, kill, errors.
+// Probe: Pikoc as a parent process — spawn, pipes, exit status, kill, errors.
 import { describe, it, expect } from "std/test"
 import { Command, ProcessError } from "std/process"
 import { delay } from "std/timers"
@@ -32,7 +32,7 @@ async function catRoundTrip(): Promise<void> throws Error {
 
 async function exitCode(): Promise<void> throws Error {
   const st = await Command.shell("exit 3").status()
-  // `as int`: expect(i32) is ambiguous (E0332), https://github.com/padcom/pico-lang/issues/87
+  // `as int`: expect(i32) is ambiguous (E0332), https://github.com/aplaline/pikoc/issues/87
   expect(st.code as int).toBe(3)
   expect(st.success).toBe(false)
 }
@@ -57,8 +57,13 @@ async function missingProgram(): Promise<void> throws Error {
 }
 
 async function framedChild(): Promise<void> throws Error {
-  // Pico parent <-> Pico child (bin/stdio_echo) speaking the framed protocol.
-  const child = new Command("./bin/stdio_echo", stdin: "pipe", stdout: "pipe", stderr: "null").spawn()
+  // Pikoc parent <-> Pikoc child (bin/stdio_echo) speaking the framed protocol.
+  const child = new Command(
+    "./bin/stdio_echo",
+    stdin: "pipe",
+    stdout: "pipe",
+    stderr: "null"
+  ).spawn()
   const frame = Uint8Array.from([0, 0, 0, 2, 0x0f, 0xf0])
   await child.stdin.write(frame)
   const reply = await child.stdout.read()
@@ -78,5 +83,5 @@ describe("std/process as parent", () => {
   it("reports exit codes", exitCode)
   it("kills a child and reports the signal", killChild)
   it("reports a missing program as NotFound", missingProgram)
-  it("talks the framed protocol to a Pico child", framedChild)
+  it("talks the framed protocol to a Pikoc child", framedChild)
 })

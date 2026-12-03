@@ -10,8 +10,8 @@ describe('the app', () => {
   it('greets through the backend', async () => {
     const messages: string[] = []
     const app = new App(mockBackend(), { state: () => undefined, message: m => messages.push(m), tick: () => undefined })
-    await app.greet('Pico')
-    expect(messages).toEqual(['Hello, Pico! (from the mock backend)'])
+    await app.greet('Pikoc')
+    expect(messages).toEqual(['Hello, Pikoc! (from the mock backend)'])
   })
 
   it('reports the connection becoming ready', async () => {

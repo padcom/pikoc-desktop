@@ -1,8 +1,8 @@
 {
-  "name": "@pico-desktop/vite-plugin",
+  "name": "@pikoc-desktop/vite-plugin",
   "version": "0.0.0",
   "private": true,
-  "description": "Vite plugin for Pico Desktop frontends",
+  "description": "Vite plugin for Pikoc Desktop frontends",
   "author": "Matthias Hryniszak <padcom@gmail.com>",
   "license": "MIT",
   "type": "module",

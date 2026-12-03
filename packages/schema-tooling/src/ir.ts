@@ -1,5 +1,5 @@
 // The contract model both schema front-ends produce (ADR-0005): what generators for TypeScript
-// and Pico need, independent of how the contract was written.
+// and Pikoc need, independent of how the contract was written.
 
 export type Type
   = | { kind: 'uint', bits?: 8 | 16 | 32 | 64, max?: number }

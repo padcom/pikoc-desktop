@@ -4,8 +4,8 @@ import type { RuntimeManifest } from './runtime'
 import { sbom } from './sbom'
 
 const runtime: RuntimeManifest = {
-  name: 'pico-desktop-runtime', version: '0.1.0', target: 'linux-arm64', host: 'pico-desktop-host',
-  cef: { version: '156.0.15', chromium: '156.0.8078.80' }, protocol: 1, pico: { minimum: '0.4.2' }, files: {},
+  name: 'pikoc-desktop-runtime', version: '0.1.0', target: 'linux-arm64', host: 'pikoc-desktop-host',
+  cef: { version: '156.0.15', chromium: '156.0.8078.80' }, protocol: 1, pikoc: { minimum: '0.4.2' }, files: {},
 }
 
 describe('sbom', () => {
@@ -15,10 +15,10 @@ describe('sbom', () => {
     expect(doc.bomFormat).toBe('CycloneDX')
     expect(doc.metadata.component).toEqual({ type: 'application', name: 'Demo', version: '1.0.0' })
     expect(doc.components.map(c => `${c.name}@${c.version}`)).toEqual([
-      'pico-desktop-runtime@0.1.0',
+      'pikoc-desktop-runtime@0.1.0',
       'cef@156.0.15',
       'chromium@156.0.8078.80',
-      'pico (the compiler that built the backend)@0.4.2',
+      'pikoc (the compiler that built the backend)@0.4.2',
       'left-pad@1.3.0',
     ])
     expect(doc.components.at(-1)?.licenses).toEqual([{ license: { id: 'WTFPL' } }])

@@ -21,14 +21,14 @@
 #include <thread>
 
 #include "host.hpp"
-#include "pico_desktop/host/console_event.hpp"
-#include "pico_desktop/ipc/process.hpp"
+#include "pikoc_desktop/host/console_event.hpp"
+#include "pikoc_desktop/ipc/process.hpp"
 #include "include/base/cef_bind.h"
 #include "include/base/cef_callback.h"
 #include "include/cef_app.h"
 #include "include/wrapper/cef_closure_task.h"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 namespace {
 
@@ -107,7 +107,7 @@ void signal_watch_shutdown_done() {
 }
 #else
 void start_signal_watch() {
-  if (!pico_desktop::ipc::cloexec_pipe(g_pipe)) {
+  if (!pikoc_desktop::ipc::cloexec_pipe(g_pipe)) {
     return;
   }
   struct sigaction action {};
@@ -123,4 +123,4 @@ void start_signal_watch() {
 void signal_watch_shutdown_done() {}
 #endif
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

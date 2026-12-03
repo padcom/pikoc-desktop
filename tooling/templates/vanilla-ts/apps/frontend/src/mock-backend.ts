@@ -1,8 +1,8 @@
-// A stand-in for the Pico backend, in TypeScript over an in-memory link: the UI then runs in any
+// A stand-in for the Pikoc backend, in TypeScript over an in-memory link: the UI then runs in any
 // browser (`pnpm ui`) and in Vitest. It speaks the same protocol as the host, so the app can't
 // tell the difference; keep it in step with packages/contracts/app.cddl.
-import { type Transport, memoryTransportPair } from '@pico-desktop/communicator'
-import { type Envelope, decodeEnvelope, encodeEnvelope } from '@pico-desktop/protocol'
+import { type Transport, memoryTransportPair } from '@pikoc-desktop/communicator'
+import { type Envelope, decodeEnvelope, encodeEnvelope } from '@pikoc-desktop/protocol'
 
 type Outgoing = Omit<Envelope, 'v'>
 type Answer = (e: Envelope, send: (e: Outgoing) => void) => void

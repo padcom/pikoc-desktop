@@ -6,14 +6,14 @@
 #   running backend kept), its fix (epoch 5), frontend edits (CSS hot-updated, a module reloads
 #   the page), a contract edit (regenerated; the backend rebuilds: epoch 6), and Ctrl+C:
 #   everything exits, nothing is left running.
-# Usage: dev-loop.sh <pico-desktop-host>. Exit 77 (ctest SKIP) without pico, a display or the host.
+# Usage: dev-loop.sh <pikoc-desktop-host>. Exit 77 (ctest SKIP) without pikoc, a display or the host.
 set -uo pipefail
 host=$1
 framework=$(cd "$(dirname "$0")/../../.." && pwd)
-cli=$framework/tooling/cli/bin/pico-desktop.mjs
+cli=$framework/tooling/cli/bin/pikoc-desktop.mjs
 
-# The Pico compiler, not Debian/Ubuntu's `pico` (nano).
-pico --version 2> /dev/null | grep -q '^pico [0-9]' || { echo "skipped: no Pico compiler on the PATH"; exit 77; }
+# The Pikoc compiler, not Debian/Ubuntu's `pikoc` (nano).
+pikoc --version 2> /dev/null | grep -q '^pikoc [0-9]' || { echo "skipped: no Pikoc compiler on the PATH"; exit 77; }
 command -v script > /dev/null || { echo "skipped: no script (util-linux) for a pseudo-terminal"; exit 77; }
 [[ -x "$host" ]] || { echo "skipped: $host isn't built"; exit 77; }
 [[ -f "$framework/tooling/cli/dist/index.js" ]] || { echo "skipped: the CLI isn't built (pnpm build)"; exit 77; }
@@ -57,7 +57,7 @@ wait_for() {
 
 cd "$scratch" || exit 1
 # A fresh app ID: a host still running elsewhere can't share this run's Chromium profile.
-node "$cli" create demo --id="dev.pico-desktop.demo-$$" > /dev/null || { echo "FAIL: create"; exit 1; }
+node "$cli" create demo --id="dev.pikoc-desktop.demo-$$" > /dev/null || { echo "FAIL: create"; exit 1; }
 cd demo || exit 1
 # From the cache when it can, from the registry what's missing: CI's cache has packages but not
 # their metadata, and offline pnpm then skips optional platform packages (rolldown's native
@@ -68,7 +68,7 @@ pnpm install --prefer-offline > "$scratch/install.log" 2>&1 || { cat "$scratch/i
 pnpm test > "$scratch/test.log" 2>&1 || { cat "$scratch/test.log"; fail "pnpm test"; }
 (cd apps/frontend && pnpm exec tsc -p .) || fail "the template's frontend doesn't typecheck"
 # The template's end-to-end tests: the real window and backend, driven over DevTools.
-PICO_DESKTOP_HOST=$host pnpm e2e > "$scratch/e2e.log" 2>&1 || { cat "$scratch/e2e.log"; fail "pnpm e2e"; }
+PIKOC_DESKTOP_HOST=$host pnpm e2e > "$scratch/e2e.log" 2>&1 || { cat "$scratch/e2e.log"; fail "pnpm e2e"; }
 # (Without colors: CI forces them.)
 sed 's/\x1b\[[0-9;]*m//g' "$scratch/e2e.log" | grep -q 'Tests  3 passed' \
   || { cat "$scratch/e2e.log"; fail "pnpm e2e didn't run the template's 3 tests"; }
@@ -86,7 +86,7 @@ app.communicator.onConnectionChange(state => {
 })
 TS
 
-PICO_DESKTOP_HOST=$host script -qfec "pnpm dev" /dev/null < "$scratch/keys" > "$log" 2>&1 &
+PIKOC_DESKTOP_HOST=$host script -qfec "pnpm dev" /dev/null < "$scratch/keys" > "$log" 2>&1 &
 dev_pid=$!
 wait_for 'the backend is ready \(epoch 1\)'
 
@@ -100,7 +100,7 @@ done
 
 # A syntax error: reported, no restart; the epoch-4 backend keeps running.
 printf '\nfunction broken( {\n' >> apps/backend/app.pi
-wait_for 'pico │ .*error'
+wait_for 'pikoc │ .*error'
 sleep 2
 grep -q 'ready (epoch 5)' "$log" && fail "a broken build restarted the backend"
 sed -i '/^function broken( {$/d' apps/backend/app.pi

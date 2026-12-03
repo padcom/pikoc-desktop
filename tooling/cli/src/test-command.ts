@@ -1,7 +1,7 @@
-// `pico-desktop test`: the contracts regenerated, then the frontend's Vitest and the backend's
-// Pico tests. Both run even if the first fails; the result is the first failure.
+// `pikoc-desktop test`: the contracts regenerated, then the frontend's Vitest and the backend's
+// Pikoc tests. Both run even if the first fails; the result is the first failure.
 //
-// `pico-desktop test --e2e`: the end-to-end tests (the frontend's `e2e/**/*.e2e.ts`), in Vitest
+// `pikoc-desktop test --e2e`: the end-to-end tests (the frontend's `e2e/**/*.e2e.ts`), in Vitest
 // under Node, against the real app: the frontend built, the backend compiled, and each test's
 // `launchApp()` starting the host with them (see e2e.ts).
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
@@ -36,12 +36,12 @@ export async function test(config: ResolvedConfig, io: Output): Promise<number> 
   generate(config)
   const vitest = [vitestBin(config.frontend.root), 'run']
   const frontend = await passthrough(process.execPath, vitest, { cwd: config.frontend.root, io, prefix: 'vitest │ ' })
-  const backend = await passthrough('pico', ['test', '.'], { cwd: config.backend.root, io, prefix: 'pico │ ' })
+  const backend = await passthrough('pikoc', ['test', '.'], { cwd: config.backend.root, io, prefix: 'pikoc │ ' })
 
   return frontend === 0 ? backend : frontend
 }
 
-/** What `pico-desktop test` was asked: which kind of test, and (for `--e2e`) which files and which test names. */
+/** What `pikoc-desktop test` was asked: which kind of test, and (for `--e2e`) which files and which test names. */
 export interface TestArgs {
   /** Run the end-to-end tests. */
   e2e: boolean
@@ -52,7 +52,7 @@ export interface TestArgs {
 }
 
 /**
- * Reads the arguments of `pico-desktop test`: `[--e2e [files...] [-t pattern]]`. File filters and `-t` belong to `--e2e`
+ * Reads the arguments of `pikoc-desktop test`: `[--e2e [files...] [-t pattern]]`. File filters and `-t` belong to `--e2e`
  * (the other run is every test: it takes none, as before).
  *
  * @param args the arguments after `test`
@@ -67,7 +67,7 @@ export function parseTestArgs(args: string[]): TestArgs {
   })
   const name = values['test-name-pattern']
   if (!values.e2e && (positionals.length > 0 || name !== undefined)) {
-    throw new ConfigError('test: file filters and -t only go with --e2e (pico-desktop test --e2e [files...] [-t pattern])')
+    throw new ConfigError('test: file filters and -t only go with --e2e (pikoc-desktop test --e2e [files...] [-t pattern])')
   }
 
   return { e2e: values.e2e === true, files: positionals, name }
@@ -77,7 +77,7 @@ export function parseTestArgs(args: string[]): TestArgs {
 export const E2E_DIR = 'e2e'
 
 /** Vitest's configuration for them: Node, one file at a time (each starts a window), long timeouts. */
-export const E2E_VITEST_CONFIG = `// Written by pico-desktop test --e2e.
+export const E2E_VITEST_CONFIG = `// Written by pikoc-desktop test --e2e.
 export default {
   test: {
     include: ['${E2E_DIR}/**/*.e2e.?(c|m)[jt]s'],
@@ -145,12 +145,12 @@ export async function testE2e(config: ResolvedConfig, io: Output, filters: Pick<
   }
   const host = findHost(config)
   if (!host) {
-    io.err('e2e │ no pico-desktop-host: set PICO_DESKTOP_HOST or `host` in the config')
+    io.err('e2e │ no pikoc-desktop-host: set PIKOC_DESKTOP_HOST or `host` in the config')
 
     return 1
   }
   generate(config)
-  const out = join(config.root, '.pico-desktop', 'e2e')
+  const out = join(config.root, '.pikoc-desktop', 'e2e')
   mkdirSync(out, { recursive: true })
   io.out('e2e │ building the frontend and the backend')
   await buildFrontend(config, join(out, 'app'))

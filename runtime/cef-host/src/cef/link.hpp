@@ -1,5 +1,5 @@
 // The browser process's side of the protocol: page sessions (one per bridge context) and the
-// supervised Pico backend, joined by the Router. The backend's pipes are served by two threads
+// supervised Pikoc backend, joined by the Router. The backend's pipes are served by two threads
 // per process (a reader that posts messages to the UI thread, a writer that drains a queue), so
 // the UI thread never blocks on the backend. Everything else runs on the UI thread.
 #pragma once
@@ -18,15 +18,15 @@
 
 #include "include/base/cef_callback.h"
 #include "include/cef_browser.h"
-#include "pico_desktop/host/interruptible_io.hpp"
-#include "pico_desktop/host/options.hpp"
-#include "pico_desktop/host/restart.hpp"
-#include "pico_desktop/host/router.hpp"
-#include "pico_desktop/ipc/process.hpp"
+#include "pikoc_desktop/host/interruptible_io.hpp"
+#include "pikoc_desktop/host/options.hpp"
+#include "pikoc_desktop/host/restart.hpp"
+#include "pikoc_desktop/host/router.hpp"
+#include "pikoc_desktop/ipc/process.hpp"
 #include "process_os.hpp"
 #include "services.hpp"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 class Link : public RouterOutput {
  public:
@@ -141,4 +141,4 @@ class Link : public RouterOutput {
 Link& link();
 void init_link(const Options& options);
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

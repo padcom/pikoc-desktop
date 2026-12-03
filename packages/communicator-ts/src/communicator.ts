@@ -8,7 +8,7 @@ import {
   PROTOCOL_VERSION,
   decodeEnvelope,
   encodeEnvelope,
-} from '@pico-desktop/protocol'
+} from '@pikoc-desktop/protocol'
 import { CommunicatorError } from './errors'
 import { PendingRequests } from './pending'
 import type {
@@ -326,7 +326,7 @@ export class Communicator<S = AnyServices> {
     try {
       envelope = decodeEnvelope(message)
     } catch (error) {
-      console.warn('pico-desktop: dropped an invalid message', error)
+      console.warn('pikoc-desktop: dropped an invalid message', error)
 
       return
     }

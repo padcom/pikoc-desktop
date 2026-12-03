@@ -11,7 +11,7 @@ describe('devHostArgs', () => {
       '--dev',
       '--dev-url=http://127.0.0.1:5173',
       '--app-id=com.example.x',
-      '--backend=/app/.pico-desktop/dev/backend',
+      '--backend=/app/.pikoc-desktop/dev/backend',
       '--control=stdin',
     ])
     expect(args).toContain('--capabilities=window')

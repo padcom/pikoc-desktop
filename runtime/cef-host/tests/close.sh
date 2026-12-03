@@ -2,7 +2,7 @@
 # The orderly close: asked to close, the host first tells the page and the backend `closing`,
 # keeps the window while the backend finishes, and closes once it has exited. A backend that
 # doesn't finish is killed after the grace period (3 s). The UI thread never waits.
-# Usage: close.sh <pico-desktop-host> <fixture dist> <hello-world dir>. Exit 77 without a display
+# Usage: close.sh <pikoc-desktop-host> <fixture dist> <hello-world dir>. Exit 77 without a display
 # or the builds.
 set -uo pipefail
 host=$1 fixture=$2 hello=$3

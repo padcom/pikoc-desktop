@@ -1,4 +1,4 @@
-// pico-desktop-host: the CEF Views host (docs/architecture.md). The same executable runs as the
+// pikoc-desktop-host: the CEF Views host (docs/architecture.md). The same executable runs as the
 // browser process and as every Chromium subprocess.
 #if defined(_WIN32)
 #ifndef WIN32_LEAN_AND_MEAN
@@ -30,10 +30,10 @@
 #include "include/cef_app.h"
 #include "include/cef_command_line.h"
 #include "include/cef_version.h"
-#include "pico_desktop/host/sandbox.hpp"
-#include "pico_desktop/host/temp_dir.hpp"
+#include "pikoc_desktop/host/sandbox.hpp"
+#include "pikoc_desktop/host/temp_dir.hpp"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 namespace {
 
@@ -70,7 +70,7 @@ fs::path cache_root(const Options& options, bool& temporary) {
     // Windows: a process can't remove its own profile (#23), so self-test profiles are named by
     // pid and swept like --multi-instance ones: each run removes ended runs' (#41). %LOCALAPPDATA%
     // is per user, so the name needn't be random.
-    const fs::path runs = cache_base() / "pico-desktop" / "self-test";
+    const fs::path runs = cache_base() / "pikoc-desktop" / "self-test";
     remove_ended_instances(runs, process_id(), process_alive);
     const fs::path dir = runs / std::to_string(process_id());
     std::error_code error;
@@ -82,7 +82,7 @@ fs::path cache_root(const Options& options, bool& temporary) {
     return make_private_temp_dir("pd-host-self-test-");
 #endif
   }
-  const fs::path app = cache_base() / "pico-desktop" / "apps" / options.policy.app_id;
+  const fs::path app = cache_base() / "pikoc-desktop" / "apps" / options.policy.app_id;
   if (options.multi_instance) {
     // Each instance its own profile (CEF allows one process per profile), removed on exit, or
     // where that can't be done (Windows, #23) by the next --multi-instance run.
@@ -114,12 +114,12 @@ int run_browser(int argc, char** argv) {
   const std::vector<std::string> args(argv + 1, argv + argc);
   ParseResult parsed = parse_options(args);
   if (const auto* error = std::get_if<std::string>(&parsed)) {
-    std::fprintf(stderr, "pico-desktop-host: %s\n", error->c_str());
+    std::fprintf(stderr, "pikoc-desktop-host: %s\n", error->c_str());
     return 2;
   }
   Options options = std::get<Options>(std::move(parsed));
   if (options.mode == Mode::version) {
-    std::printf("pico-desktop-host %s (CEF %s)\n", PD_VERSION, CEF_VERSION);
+    std::printf("pikoc-desktop-host %s (CEF %s)\n", PD_VERSION, CEF_VERSION);
     return 0;
   }
   if (options.mode == Mode::help) {
@@ -130,14 +130,14 @@ int run_browser(int argc, char** argv) {
     std::error_code error;
     options.app_dir = fs::canonical(options.app_dir, error);
     if (error || !fs::is_regular_file(options.app_dir / "index.html")) {
-      std::fprintf(stderr, "pico-desktop-host: --app-dir must be a built frontend with an index.html\n");
+      std::fprintf(stderr, "pikoc-desktop-host: --app-dir must be a built frontend with an index.html\n");
       return 2;
     }
   }
   bool temporary_cache = false;
   const fs::path cache = cache_root(options, temporary_cache);
   if (cache.empty()) {
-    std::fprintf(stderr, "pico-desktop-host: couldn't create a cache directory\n");
+    std::fprintf(stderr, "pikoc-desktop-host: couldn't create a cache directory\n");
     return 1;
   }
 #if defined(__linux__)
@@ -147,7 +147,7 @@ int run_browser(int argc, char** argv) {
   const fs::path exe = fs::read_symlink("/proc/self/exe", exe_error);
   const std::string helper = ((exe_error ? fs::path(argv[0]) : exe).parent_path() / "chrome-sandbox").string();
   if (!user_namespaces_available() && !suid_sandbox_usable(helper)) {
-    std::fprintf(stderr, "pico-desktop-host: %s\n", sandbox_unavailable_message(helper).c_str());
+    std::fprintf(stderr, "pikoc-desktop-host: %s\n", sandbox_unavailable_message(helper).c_str());
     return 1;
   }
 #endif
@@ -182,12 +182,12 @@ int run_browser(int argc, char** argv) {
   }
   if (!CefInitialize(main_args, settings, app, g_sandbox_info)) {
     if (CefGetExitCode() == CEF_RESULT_CODE_NORMAL_EXIT_PROCESS_NOTIFIED) {
-      std::printf("pico-desktop-host: %s is already running; its window was brought to the front\n",
+      std::printf("pikoc-desktop-host: %s is already running; its window was brought to the front\n",
                   browser_state().options.policy.app_id.c_str());
       return 0;
     }
     std::fprintf(stderr,
-                 "pico-desktop-host: CEF failed to initialize (exit code %d). If the sandbox can't start, "
+                 "pikoc-desktop-host: CEF failed to initialize (exit code %d). If the sandbox can't start, "
                  "enable unprivileged user namespaces; the host never runs without the sandbox.\n",
                  CefGetExitCode());
     return 1;
@@ -199,7 +199,7 @@ int run_browser(int argc, char** argv) {
   CefRunMessageLoop();
   // The backend got `closing` when the last window closed; give it a moment to finish.
   link().stop(std::chrono::milliseconds(2000));
-  pico_desktop::host::cef::clipboard::shutdown();  // before CEF goes: hands the clipboard's text to a clipboard manager
+  pikoc_desktop::host::cef::clipboard::shutdown();  // before CEF goes: hands the clipboard's text to a clipboard manager
   CefShutdown();
 
   const BrowserState& state = browser_state();
@@ -211,7 +211,7 @@ int run_browser(int argc, char** argv) {
   // profile path is never empty here: run_browser stops early when it couldn't make one.)
   const bool keep = self_test && code != 0 && !cache.empty();
   if (keep) {
-    std::fprintf(stderr, "pico-desktop-host: the self-test failed; its CEF log is kept: %s\n",
+    std::fprintf(stderr, "pikoc-desktop-host: the self-test failed; its CEF log is kept: %s\n",
                  (cache / "cef.log").string().c_str());
   }
   // A temporary profile (self-test, --multi-instance) goes with the instance. On Windows that
@@ -225,14 +225,14 @@ int run_browser(int argc, char** argv) {
   }
 #else
   if (temporary_cache && !keep && !remove_temp_dir(cache, std::chrono::seconds(10), error)) {
-    std::fprintf(stderr, "pico-desktop-host: couldn't remove the temporary profile %s: %s\n", cache.string().c_str(),
+    std::fprintf(stderr, "pikoc-desktop-host: couldn't remove the temporary profile %s: %s\n", cache.string().c_str(),
                  error.message().c_str());
     // What's left, so the log says which files were held.
     std::error_code walk;
     int listed = 0;
     for (auto it = fs::recursive_directory_iterator(cache, walk); !walk && it != fs::recursive_directory_iterator() && listed < 20;
          it.increment(walk), ++listed) {
-      std::fprintf(stderr, "pico-desktop-host:   left: %s\n", it->path().string().c_str());
+      std::fprintf(stderr, "pikoc-desktop-host:   left: %s\n", it->path().string().c_str());
     }
   }
 #endif
@@ -240,7 +240,7 @@ int run_browser(int argc, char** argv) {
   return code;
 }
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef
 
 #if !defined(__APPLE__) && !defined(_WIN32)  // macOS: main_mac.mm and helper_mac.cpp; Windows: main_win.cpp
 int main(int argc, char* argv[]) {
@@ -249,9 +249,9 @@ int main(int argc, char* argv[]) {
   if (command_line->HasSwitch("type")) {
     // A Chromium subprocess (renderer, GPU, utility, zygote).
     CefMainArgs main_args(argc, argv);
-    CefRefPtr<pico_desktop::host::cef::HostApp> app = new pico_desktop::host::cef::HostApp();
+    CefRefPtr<pikoc_desktop::host::cef::HostApp> app = new pikoc_desktop::host::cef::HostApp();
     return CefExecuteProcess(main_args, app, nullptr);
   }
-  return pico_desktop::host::cef::run_browser(argc, argv);
+  return pikoc_desktop::host::cef::run_browser(argc, argv);
 }
 #endif

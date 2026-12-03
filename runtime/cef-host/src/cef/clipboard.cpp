@@ -17,7 +17,7 @@
 #include <utility>
 #include <vector>
 
-namespace pico_desktop::host::cef::clipboard {
+namespace pikoc_desktop::host::cef::clipboard {
 
 namespace {
 
@@ -433,4 +433,4 @@ void read_text(Done done) {
 
 void shutdown() { x11().stop(); }
 
-}  // namespace pico_desktop::host::cef::clipboard
+}  // namespace pikoc_desktop::host::cef::clipboard

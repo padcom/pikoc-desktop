@@ -1,8 +1,8 @@
 {
-  "name": "pico-desktop",
+  "name": "pikoc-desktop",
   "version": "0.0.0",
   "private": true,
-  "description": "The pico-desktop CLI: create, dev, test, build, package",
+  "description": "The pikoc-desktop CLI: create, dev, test, build, package",
   "author": "Matthias Hryniszak <padcom@gmail.com>",
   "license": "MIT",
   "type": "module",
@@ -20,12 +20,12 @@
     "build": "vite build",
     "typecheck": "tsc -p .",
     "test": "vitest run --root .",
-    "start": "node bin/pico-desktop.mjs"
+    "start": "node bin/pikoc-desktop.mjs"
   },
   "bin": {
-    "pico-desktop": "./bin/pico-desktop.mjs"
+    "pikoc-desktop": "./bin/pikoc-desktop.mjs"
   },
   "dependencies": {
-    "@pico-desktop/schema-tooling": "workspace:*"
+    "@pikoc-desktop/schema-tooling": "workspace:*"
   }
 }

@@ -1,7 +1,7 @@
-// End to end, in the real window with the real Pico backend: `pnpm e2e` builds both and runs
-// these (pico-desktop test --e2e). `launchApp()` starts the app; its page is driven over the
+// End to end, in the real window with the real Pikoc backend: `pnpm e2e` builds both and runs
+// these (pikoc-desktop test --e2e). `launchApp()` starts the app; its page is driven over the
 // DevTools protocol, and `app.log` has the host's output, the page's console included.
-import { type E2eApp, launchApp } from 'pico-desktop'
+import { type E2eApp, launchApp } from 'pikoc-desktop'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 describe('the app', () => {
@@ -20,7 +20,7 @@ describe('the app', () => {
     await app.waitForText('#state', 'ready')
   })
 
-  it('greets through the Pico backend', async () => {
+  it('greets through the Pikoc backend', async () => {
     await app.fill('#name', 'end to end')
     await app.click('button[type=submit]')
     expect(await app.waitForText('#message', 'Hello')).toBe('Hello, end to end!')

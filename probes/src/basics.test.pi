@@ -95,9 +95,9 @@ describe("classes, callbacks, errors", () => {
 })
 
 // Async closures are missing in 0.4.0 (E0900), so async tests are named
-// functions: https://github.com/padcom/pico-lang/issues/52
+// functions: https://github.com/aplaline/pikoc/issues/52
 // `.then(() => …)` on Promise<void> needs a `(v: void)` parameter:
-// https://github.com/padcom/pico-lang/issues/88
+// https://github.com/aplaline/pikoc/issues/88
 async function awaitsTimers(): Promise<void> throws Error {
   const start = Date.now()
   await delay(20)

@@ -1,4 +1,4 @@
-// The host's services for the backend (include/pico_desktop/host/services.hpp lists them and
+// The host's services for the backend (include/pikoc_desktop/host/services.hpp lists them and
 // the capabilities they need): window controls, file dialogs, notifications, quitting.
 #pragma once
 
@@ -6,9 +6,9 @@
 #include <optional>
 #include <string>
 
-#include "pico_desktop/ipc/value.hpp"
+#include "pikoc_desktop/ipc/value.hpp"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 /// A backend's call to a host service: who to answer (a later backend never gets the answer).
 struct ServiceCall {
@@ -21,4 +21,4 @@ struct ServiceCall {
 /// at once or later (dialogs).
 void run_service(const ServiceCall& call, const std::string& name, const ipc::Value& params);
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

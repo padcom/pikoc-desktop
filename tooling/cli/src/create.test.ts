@@ -25,17 +25,17 @@ describe('create', () => {
     expect(code, out).toBe(0)
     const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as Record<string, Record<string, string>>
     // Relative links, from each package.json that holds one.
-    expect(pkg.devDependencies?.['pico-desktop']).toBe(`link:${relative(dir, join(framework, 'tooling/cli'))}`)
+    expect(pkg.devDependencies?.['pikoc-desktop']).toBe(`link:${relative(dir, join(framework, 'tooling/cli'))}`)
     const frontendPkg = readFileSync(join(dir, 'apps/frontend/package.json'), 'utf8')
     const frontend = JSON.parse(frontendPkg) as Record<string, Record<string, string>>
     const protocol = relative(join(dir, 'apps/frontend'), join(framework, 'packages/protocol'))
-    expect(frontend.dependencies?.['@pico-desktop/protocol']).toBe(`link:${protocol}`)
-    expect(frontend.dependencies?.['@pico-desktop/protocol']).not.toMatch(/^link:\//)
-    expect(readFileSync(join(dir, 'pico-desktop.config.ts'), 'utf8')).toContain("id: 'com.example.my-app'")
+    expect(frontend.dependencies?.['@pikoc-desktop/protocol']).toBe(`link:${protocol}`)
+    expect(frontend.dependencies?.['@pikoc-desktop/protocol']).not.toMatch(/^link:\//)
+    expect(readFileSync(join(dir, 'pikoc-desktop.config.ts'), 'utf8')).toContain("id: 'com.example.my-app'")
     expect(readFileSync(join(dir, 'apps/backend/project.json'), 'utf8')).toContain('"name": "my-app/backend"')
     expect(existsSync(join(dir, '.gitignore'))).toBe(true)
     expect(existsSync(join(dir, 'apps/frontend/src/generated/app.ts'))).toBe(true)
-    expect(readFileSync(join(dir, 'apps/backend/generated/app.pi'), 'utf8')).toContain('from "pico-desktop/communicator"')
+    expect(readFileSync(join(dir, 'apps/backend/generated/app.pi'), 'utf8')).toContain('from "pikoc-desktop/communicator"')
   })
 
   it('refuses a directory that isn\'t empty, and bad names', () => {
@@ -56,8 +56,8 @@ describe('create --template vue-ts', () => {
     const text = readFileSync(join(dir, 'apps/frontend/package.json'), 'utf8')
     const frontend = JSON.parse(text) as Record<string, Record<string, string>>
     expect(frontend.dependencies?.vue).toBeDefined()
-    expect(frontend.dependencies?.['@pico-desktop/communicator']).toMatch(/^link:/u)
-    expect(readFileSync(join(dir, 'pico-desktop.config.ts'), 'utf8')).toContain("id: 'com.example.vue-app'")
+    expect(frontend.dependencies?.['@pikoc-desktop/communicator']).toMatch(/^link:/u)
+    expect(readFileSync(join(dir, 'pikoc-desktop.config.ts'), 'utf8')).toContain("id: 'com.example.vue-app'")
     expect(existsSync(join(dir, 'apps/frontend/src/generated/app.ts'))).toBe(true)
     expect(existsSync(join(dir, '.gitignore'))).toBe(true)
   })

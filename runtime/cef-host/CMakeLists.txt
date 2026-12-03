@@ -50,7 +50,7 @@ pd_warnings(pd_host_router_test)
 add_test(NAME host.router COMMAND pd_host_router_test)
 
 # tests/lib.sh, the helper the end-to-end scripts below source (skips, the display, `timeout`).
-# Needs no CEF or display, so it runs in every preset. POSIX: it fakes uname, xvfb-run and pico
+# Needs no CEF or display, so it runs in every preset. POSIX: it fakes uname, xvfb-run and pikoc
 # with symlinks under `env -i`, which Git Bash on Windows can't stand in for.
 if(NOT WIN32)
   add_test(NAME host.test-lib COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tests/lib_test.sh)
@@ -58,13 +58,13 @@ endif()
 
 if(NOT PD_WITH_CEF)
   # Without CEF: a stub that only identifies itself (so packaging and CI have a binary to run).
-  add_executable(pico-desktop-host src/stub_main.cpp)
-  target_link_libraries(pico-desktop-host PRIVATE pd_ipc)
-  target_compile_definitions(pico-desktop-host PRIVATE PD_VERSION="${PROJECT_VERSION}")
-  pd_warnings(pico-desktop-host)
-  add_test(NAME host.version COMMAND pico-desktop-host --version)
-  set_tests_properties(host.version PROPERTIES PASS_REGULAR_EXPRESSION "^pico-desktop-host ${PROJECT_VERSION}")
-  add_test(NAME host.unknown-option COMMAND pico-desktop-host --bogus)
+  add_executable(pikoc-desktop-host src/stub_main.cpp)
+  target_link_libraries(pikoc-desktop-host PRIVATE pd_ipc)
+  target_compile_definitions(pikoc-desktop-host PRIVATE PD_VERSION="${PROJECT_VERSION}")
+  pd_warnings(pikoc-desktop-host)
+  add_test(NAME host.version COMMAND pikoc-desktop-host --version)
+  set_tests_properties(host.version PROPERTIES PASS_REGULAR_EXPRESSION "^pikoc-desktop-host ${PROJECT_VERSION}")
+  add_test(NAME host.unknown-option COMMAND pikoc-desktop-host --bogus)
   set_tests_properties(host.unknown-option PROPERTIES WILL_FAIL TRUE)
   return()
 endif()
@@ -93,31 +93,31 @@ endif()
 if(OS_LINUX)
   # Linux: one executable is both the browser process and every Chromium subprocess (renderer,
   # GPU, utility, zygote).
-  add_executable(pico-desktop-host ${PD_HOST_SOURCES})
-  SET_EXECUTABLE_TARGET_PROPERTIES(pico-desktop-host)
-  add_dependencies(pico-desktop-host libcef_dll_wrapper)
-  target_link_libraries(pico-desktop-host PRIVATE libcef_dll_wrapper ${CEF_STANDARD_LIBS} pd_host_core pd_ipc xcb)
-  target_compile_definitions(pico-desktop-host PRIVATE PD_VERSION="${PROJECT_VERSION}")
+  add_executable(pikoc-desktop-host ${PD_HOST_SOURCES})
+  SET_EXECUTABLE_TARGET_PROPERTIES(pikoc-desktop-host)
+  add_dependencies(pikoc-desktop-host libcef_dll_wrapper)
+  target_link_libraries(pikoc-desktop-host PRIVATE libcef_dll_wrapper ${CEF_STANDARD_LIBS} pd_host_core pd_ipc xcb)
+  target_compile_definitions(pikoc-desktop-host PRIVATE PD_VERSION="${PROJECT_VERSION}")
 endif()
 
 if(OS_LINUX)
   ADD_LOGICAL_TARGET("libcef_lib" "${CEF_LIB_DEBUG}" "${CEF_LIB_RELEASE}")
-  target_link_libraries(pico-desktop-host PRIVATE libcef_lib)
+  target_link_libraries(pikoc-desktop-host PRIVATE libcef_lib)
   # CEF's `-rpath,.` is relative to the working directory; find libcef.so next to the executable.
-  set_target_properties(pico-desktop-host PROPERTIES BUILD_RPATH "\$ORIGIN" INSTALL_RPATH "\$ORIGIN")
+  set_target_properties(pikoc-desktop-host PROPERTIES BUILD_RPATH "\$ORIGIN" INSTALL_RPATH "\$ORIGIN")
   # Development layout: CEF's binaries and resources are linked next to the executable (packaging
   # copies them, F6). The SUID chrome-sandbox isn't used: the sandbox runs on user namespaces.
   foreach(file IN LISTS CEF_BINARY_FILES)
-    add_custom_command(TARGET pico-desktop-host POST_BUILD
-      COMMAND ${CMAKE_COMMAND} -E create_symlink "${CEF_BINARY_DIR_RELEASE}/${file}" "$<TARGET_FILE_DIR:pico-desktop-host>/${file}")
+    add_custom_command(TARGET pikoc-desktop-host POST_BUILD
+      COMMAND ${CMAKE_COMMAND} -E create_symlink "${CEF_BINARY_DIR_RELEASE}/${file}" "$<TARGET_FILE_DIR:pikoc-desktop-host>/${file}")
   endforeach()
   foreach(file IN LISTS CEF_RESOURCE_FILES)
-    add_custom_command(TARGET pico-desktop-host POST_BUILD
-      COMMAND ${CMAKE_COMMAND} -E create_symlink "${CEF_RESOURCE_DIR}/${file}" "$<TARGET_FILE_DIR:pico-desktop-host>/${file}")
+    add_custom_command(TARGET pikoc-desktop-host POST_BUILD
+      COMMAND ${CMAKE_COMMAND} -E create_symlink "${CEF_RESOURCE_DIR}/${file}" "$<TARGET_FILE_DIR:pikoc-desktop-host>/${file}")
   endforeach()
   # `cmake --install … --component runtime` lays out the runtime: the host and CEF's files side by
   # side, with the notices (scripts/stage-runtime.mjs strips, hashes and archives it).
-  install(TARGETS pico-desktop-host RUNTIME DESTINATION . COMPONENT runtime)
+  install(TARGETS pikoc-desktop-host RUNTIME DESTINATION . COMPONENT runtime)
   foreach(file IN LISTS CEF_BINARY_FILES)
     install(PROGRAMS "${CEF_BINARY_DIR_RELEASE}/${file}" DESTINATION . COMPONENT runtime)
   endforeach()
@@ -130,10 +130,10 @@ if(OS_LINUX)
   endforeach()
   install(FILES "${CEF_ROOT}/LICENSE.txt" DESTINATION licenses RENAME CEF-LICENSE.txt COMPONENT runtime)
   install(FILES "${CEF_ROOT}/CREDITS.html" DESTINATION licenses RENAME CHROMIUM-CREDITS.html COMPONENT runtime)
-  install(FILES "${PROJECT_SOURCE_DIR}/LICENSE" DESTINATION licenses RENAME PICO-DESKTOP-LICENSE.txt
+  install(FILES "${PROJECT_SOURCE_DIR}/LICENSE" DESTINATION licenses RENAME PIKOC-DESKTOP-LICENSE.txt
           COMPONENT runtime)
 elseif(OS_MAC)
-  # macOS: an app bundle, pico-desktop-host.app, with the CEF framework and Chromium's helper apps
+  # macOS: an app bundle, pikoc-desktop-host.app, with the CEF framework and Chromium's helper apps
   # (one per process kind, as CEF requires) in Contents/Frameworks (CEF's cefsimple layout).
   add_library(pd_host_cef OBJECT ${PD_HOST_SOURCES})
   SET_LIBRARY_TARGET_PROPERTIES(pd_host_cef)
@@ -141,16 +141,16 @@ elseif(OS_MAC)
   target_link_libraries(pd_host_cef PUBLIC pd_host_core pd_ipc)
   target_compile_definitions(pd_host_cef PRIVATE PD_VERSION="${PROJECT_VERSION}")
 
-  set(EXECUTABLE_NAME "pico-desktop-host")
-  set(PRODUCT_NAME "pico-desktop-host")
+  set(EXECUTABLE_NAME "pikoc-desktop-host")
+  set(PRODUCT_NAME "pikoc-desktop-host")
   set(VERSION_SHORT "${PROJECT_VERSION}")
-  set(PD_APP "$<TARGET_BUNDLE_DIR:pico-desktop-host>")
-  add_executable(pico-desktop-host MACOSX_BUNDLE src/cef/main_mac.mm $<TARGET_OBJECTS:pd_host_cef>)
-  SET_EXECUTABLE_TARGET_PROPERTIES(pico-desktop-host)
-  add_dependencies(pico-desktop-host libcef_dll_wrapper)
-  target_link_libraries(pico-desktop-host PRIVATE libcef_dll_wrapper ${CEF_STANDARD_LIBS} pd_host_core pd_ipc)
-  set_target_properties(pico-desktop-host PROPERTIES MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/mac/Info.plist.in)
-  add_custom_command(TARGET pico-desktop-host POST_BUILD
+  set(PD_APP "$<TARGET_BUNDLE_DIR:pikoc-desktop-host>")
+  add_executable(pikoc-desktop-host MACOSX_BUNDLE src/cef/main_mac.mm $<TARGET_OBJECTS:pd_host_cef>)
+  SET_EXECUTABLE_TARGET_PROPERTIES(pikoc-desktop-host)
+  add_dependencies(pikoc-desktop-host libcef_dll_wrapper)
+  target_link_libraries(pikoc-desktop-host PRIVATE libcef_dll_wrapper ${CEF_STANDARD_LIBS} pd_host_core pd_ipc)
+  set_target_properties(pikoc-desktop-host PROPERTIES MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/mac/Info.plist.in)
+  add_custom_command(TARGET pikoc-desktop-host POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CEF_BINARY_DIR}/Chromium Embedded Framework.framework"
             "${PD_APP}/Contents/Frameworks/Chromium Embedded Framework.framework"
     VERBATIM)
@@ -160,8 +160,8 @@ elseif(OS_MAC)
     list(GET _suffix_list 0 _name_suffix)
     list(GET _suffix_list 1 _target_suffix)
     list(GET _suffix_list 2 _plist_suffix)
-    set(_helper_target "pico-desktop-host_helper${_target_suffix}")
-    set(_helper_output_name "pico-desktop-host Helper${_name_suffix}")
+    set(_helper_target "pikoc-desktop-host_helper${_target_suffix}")
+    set(_helper_output_name "pikoc-desktop-host Helper${_name_suffix}")
     # One Info.plist per helper, written here (configure_file would share the variables).
     set(_helper_info_plist "${CMAKE_CURRENT_BINARY_DIR}/helper-Info${_target_suffix}.plist")
     file(READ "${CMAKE_CURRENT_SOURCE_DIR}/mac/helper-Info.plist.in" _plist_contents)
@@ -178,8 +178,8 @@ elseif(OS_MAC)
     set_target_properties(${_helper_target} PROPERTIES
       MACOSX_BUNDLE_INFO_PLIST ${_helper_info_plist}
       OUTPUT_NAME ${_helper_output_name})
-    add_dependencies(pico-desktop-host "${_helper_target}")
-    add_custom_command(TARGET pico-desktop-host POST_BUILD
+    add_dependencies(pikoc-desktop-host "${_helper_target}")
+    add_custom_command(TARGET pikoc-desktop-host POST_BUILD
       COMMAND ${CMAKE_COMMAND} -E copy_directory "$<TARGET_BUNDLE_DIR:${_helper_target}>"
               "${PD_APP}/Contents/Frameworks/${_helper_output_name}.app"
       VERBATIM)
@@ -187,45 +187,45 @@ elseif(OS_MAC)
   # `cmake --install … --component runtime` lays out the runtime: the app bundle as built (it already
   # holds the CEF framework and the helper apps, copied in by the POST_BUILD steps above), with the
   # notices (scripts/stage-runtime.mjs hashes and archives it). The host is
-  # pico-desktop-host.app/Contents/MacOS/pico-desktop-host.
-  install(TARGETS pico-desktop-host BUNDLE DESTINATION . COMPONENT runtime)
+  # pikoc-desktop-host.app/Contents/MacOS/pikoc-desktop-host.
+  install(TARGETS pikoc-desktop-host BUNDLE DESTINATION . COMPONENT runtime)
   install(FILES "${CEF_ROOT}/LICENSE.txt" DESTINATION licenses RENAME CEF-LICENSE.txt COMPONENT runtime)
   install(FILES "${CEF_ROOT}/CREDITS.html" DESTINATION licenses RENAME CHROMIUM-CREDITS.html COMPONENT runtime)
-  install(FILES "${PROJECT_SOURCE_DIR}/LICENSE" DESTINATION licenses RENAME PICO-DESKTOP-LICENSE.txt
+  install(FILES "${PROJECT_SOURCE_DIR}/LICENSE" DESTINATION licenses RENAME PIKOC-DESKTOP-LICENSE.txt
           COMPONENT runtime)
 elseif(OS_WINDOWS)
-  # Windows: the host is pico-desktop-host.dll, run by CEF's console bootstrap (bootstrapc.exe,
-  # copied as pico-desktop-host.exe), which sets up the sandbox for every process. CEF's DLLs and
+  # Windows: the host is pikoc-desktop-host.dll, run by CEF's console bootstrap (bootstrapc.exe,
+  # copied as pikoc-desktop-host.exe), which sets up the sandbox for every process. CEF's DLLs and
   # resources go next to it.
-  add_library(pico-desktop-host SHARED ${PD_HOST_SOURCES} src/cef/main_win.cpp)
-  SET_LIBRARY_TARGET_PROPERTIES(pico-desktop-host)
-  add_dependencies(pico-desktop-host libcef_dll_wrapper)
+  add_library(pikoc-desktop-host SHARED ${PD_HOST_SOURCES} src/cef/main_win.cpp)
+  SET_LIBRARY_TARGET_PROPERTIES(pikoc-desktop-host)
+  add_dependencies(pikoc-desktop-host libcef_dll_wrapper)
   ADD_LOGICAL_TARGET("libcef_lib" "${CEF_LIB_DEBUG}" "${CEF_LIB_RELEASE}")
-  target_link_libraries(pico-desktop-host PRIVATE libcef_lib libcef_dll_wrapper ${CEF_STANDARD_LIBS} pd_host_core pd_ipc)
-  target_compile_definitions(pico-desktop-host PRIVATE PD_VERSION="${PROJECT_VERSION}")
-  set(PD_HOST_DIR "$<TARGET_FILE_DIR:pico-desktop-host>")
-  add_custom_command(TARGET pico-desktop-host POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CEF_BINARY_DIR}/bootstrapc.exe" "${PD_HOST_DIR}/pico-desktop-host.exe"
+  target_link_libraries(pikoc-desktop-host PRIVATE libcef_lib libcef_dll_wrapper ${CEF_STANDARD_LIBS} pd_host_core pd_ipc)
+  target_compile_definitions(pikoc-desktop-host PRIVATE PD_VERSION="${PROJECT_VERSION}")
+  set(PD_HOST_DIR "$<TARGET_FILE_DIR:pikoc-desktop-host>")
+  add_custom_command(TARGET pikoc-desktop-host POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CEF_BINARY_DIR}/bootstrapc.exe" "${PD_HOST_DIR}/pikoc-desktop-host.exe"
     VERBATIM)
   foreach(file IN LISTS CEF_BINARY_FILES)
-    add_custom_command(TARGET pico-desktop-host POST_BUILD
+    add_custom_command(TARGET pikoc-desktop-host POST_BUILD
       COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CEF_BINARY_DIR}/${file}" "${PD_HOST_DIR}/${file}" VERBATIM)
   endforeach()
   foreach(file IN LISTS CEF_RESOURCE_FILES)
     if(IS_DIRECTORY "${CEF_RESOURCE_DIR}/${file}")
-      add_custom_command(TARGET pico-desktop-host POST_BUILD
+      add_custom_command(TARGET pikoc-desktop-host POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CEF_RESOURCE_DIR}/${file}" "${PD_HOST_DIR}/${file}" VERBATIM)
     else()
-      add_custom_command(TARGET pico-desktop-host POST_BUILD
+      add_custom_command(TARGET pikoc-desktop-host POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CEF_RESOURCE_DIR}/${file}" "${PD_HOST_DIR}/${file}" VERBATIM)
     endif()
   endforeach()
-  set(PD_HOST "${PD_HOST_DIR}/pico-desktop-host.exe")
+  set(PD_HOST "${PD_HOST_DIR}/pikoc-desktop-host.exe")
 else()
   message(FATAL_ERROR "the CEF host is implemented for Linux, macOS and Windows")
 endif()
 if(NOT DEFINED PD_HOST)
-  set(PD_HOST "$<TARGET_FILE:pico-desktop-host>")  # what the tests run
+  set(PD_HOST "$<TARGET_FILE:pikoc-desktop-host>")  # what the tests run
 endif()
 # The tests' scripts are bash; Windows runs them through it (Git Bash).
 set(PD_SH "")
@@ -234,13 +234,13 @@ if(WIN32)
 endif()
 
 add_test(NAME host.version COMMAND ${PD_HOST} --version)
-set_tests_properties(host.version PROPERTIES PASS_REGULAR_EXPRESSION "^pico-desktop-host ${PROJECT_VERSION} \\(CEF ")
+set_tests_properties(host.version PROPERTIES PASS_REGULAR_EXPRESSION "^pikoc-desktop-host ${PROJECT_VERSION} \\(CEF ")
 add_test(NAME host.refuses-remote-debugging COMMAND ${PD_HOST} --app-dir=/nonexistent --remote-debugging-port=9222)
 set_tests_properties(host.refuses-remote-debugging PROPERTIES WILL_FAIL TRUE)
 
 # Self-tests in a real window: the fixture page tests itself under each trusted-origin scheme,
 # and the host checks the sandbox and that no process outlives it. Needs a display and the built
-# fixture (`pnpm --filter @pico-desktop/host-fixture build`); skipped otherwise.
+# fixture (`pnpm --filter @pikoc-desktop/host-fixture build`); skipped otherwise.
 set(PD_FIXTURE_DIR "${PROJECT_SOURCE_DIR}/tests/host-fixture/dist" CACHE PATH "The built host self-test fixture")
 foreach(origin IN ITEMS app https)
   add_test(NAME host.self-test.${origin}
@@ -256,7 +256,7 @@ set_tests_properties(host.self-test.keep-log PROPERTIES SKIP_RETURN_CODE 77 TIME
 # The backend's clipboard (tests/clipboard.sh): written by the backend and read by the page
 # (Chromium's own X11 clipboard), written by the page and read by the backend, a large text, and
 # NOT_ALLOWED reading without the capability. In its own Xvfb (it replaces the clipboard);
-# skipped without pico, xvfb-run (or PD_TEST_REAL_CLIPBOARD=1), the fixture or the built CLI.
+# skipped without pikoc, xvfb-run (or PD_TEST_REAL_CLIPBOARD=1), the fixture or the built CLI.
 if(OS_LINUX)
   add_test(NAME host.clipboard
     COMMAND ${PD_SH} ${CMAKE_CURRENT_SOURCE_DIR}/tests/clipboard.sh ${PD_HOST} ${PD_FIXTURE_DIR})
@@ -301,13 +301,13 @@ add_test(NAME host.stray
   COMMAND ${PD_SH} ${CMAKE_CURRENT_SOURCE_DIR}/tests/stray.sh ${PD_HOST} ${PD_FIXTURE_DIR} $<TARGET_FILE:pd_stray_backend>)
 set_tests_properties(host.stray PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 120 RUN_SERIAL TRUE)
 
-# Hangs (liveness pings) and crash loops (the restart budget). Needs pico for the hang backend.
+# Hangs (liveness pings) and crash loops (the restart budget). Needs pikoc for the hang backend.
 if(NOT WIN32)  # Windows: its crashing and stray backends are shell scripts
   add_test(NAME host.hang
     COMMAND ${PD_SH} ${CMAKE_CURRENT_SOURCE_DIR}/tests/hang.sh ${PD_HOST} ${PD_FIXTURE_DIR})
   set_tests_properties(host.hang PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 120 RUN_SERIAL TRUE)
 endif()
-# A page that stops reading gets a bounded backlog, and is told what it missed (#50). Needs pico.
+# A page that stops reading gets a bounded backlog, and is told what it missed (#50). Needs pikoc.
 if(NOT WIN32)
   add_test(NAME host.flood
     COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/tests/flood.sh ${PD_HOST})  # through bash: no executable bit needed
@@ -318,7 +318,7 @@ if(NOT WIN32)  # Windows: notifications aren't implemented on Windows yet
     COMMAND ${PD_SH} ${CMAKE_CURRENT_SOURCE_DIR}/tests/services.sh ${PD_HOST} ${PD_FIXTURE_DIR})
   set_tests_properties(host.services PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 120 RUN_SERIAL TRUE)
 endif()
-# The backend's data and cache directories (packages/communicator-pico/app_dirs.pi): created and written
+# The backend's data and cache directories (packages/communicator-pikoc/app_dirs.pi): created and written
 # in the normal case; a blocked or read-only location is reported as an error and the backend carries on.
 # Run through bash, so the script doesn't need an executable bit. Linux only for now.
 if(OS_LINUX)
@@ -327,16 +327,16 @@ if(OS_LINUX)
   set_tests_properties(host.appdata PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 180 RUN_SERIAL TRUE)
 endif()
 
-# The F3 vertical slice end to end: the hello-world app's self-test build and its compiled Pico
-# backend in a real window (`pnpm --filter @pico-desktop/hello-world build:self-test` and
-# `backend`, which needs pico); skipped when they aren't built.
+# The F3 vertical slice end to end: the hello-world app's self-test build and its compiled Pikoc
+# backend in a real window (`pnpm --filter @pikoc-desktop/hello-world build:self-test` and
+# `backend`, which needs pikoc); skipped when they aren't built.
 add_test(NAME hello-world.self-test
   COMMAND ${PD_SH} ${PROJECT_SOURCE_DIR}/apps/hello-world/scripts/self-test.sh ${PD_HOST})
 set_tests_properties(hello-world.self-test PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 150 RUN_SERIAL TRUE)
 
 # The F4 developer loop on a freshly created app (tooling/cli/tests/dev-loop.sh): create,
 # install, test, then `pnpm dev` with backend edits, a syntax error, frontend and contract edits,
-# and Ctrl+C. Needs pico and the built CLI (`pnpm build`); skipped otherwise.
+# and Ctrl+C. Needs pikoc and the built CLI (`pnpm build`); skipped otherwise.
 if(OS_LINUX)  # Linux only for now
   add_test(NAME cli.dev-loop
     COMMAND ${PD_SH} ${PROJECT_SOURCE_DIR}/tooling/cli/tests/dev-loop.sh ${PD_HOST})
@@ -344,7 +344,7 @@ if(OS_LINUX)  # Linux only for now
 endif()
 
 # The Vue template (tooling/cli/tests/vue-template.sh): create --template vue-ts, test, typecheck,
-# and `pnpm e2e` in a real window with no CSP violations. Needs pico and the built CLI; skipped otherwise.
+# and `pnpm e2e` in a real window with no CSP violations. Needs pikoc and the built CLI; skipped otherwise.
 if(OS_LINUX)  # Linux only for now
   add_test(NAME cli.vue-template
     COMMAND bash ${PROJECT_SOURCE_DIR}/tooling/cli/tests/vue-template.sh ${PD_HOST})
@@ -352,14 +352,14 @@ if(OS_LINUX)  # Linux only for now
 endif()
 
 # `pnpm e2e` on a freshly created app, finding the host the way an app does, on every system
-# (tooling/cli/tests/e2e.sh). Needs pico and the built CLI; skipped otherwise.
+# (tooling/cli/tests/e2e.sh). Needs pikoc and the built CLI; skipped otherwise.
 add_test(NAME cli.e2e
   COMMAND ${PD_SH} ${PROJECT_SOURCE_DIR}/tooling/cli/tests/e2e.sh ${PD_HOST})
 set_tests_properties(cli.e2e PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 300 RUN_SERIAL TRUE)
 
-# The Pico debugger on the backend that the host starts (tooling/cli/tests/debug-attach.sh): a
-# DAP client attaches through `pico dap` to the next backend, and `pnpm dev --debug` stops at a
-# breakpoint in its handler, held past the hang timeout, then detaches. Needs pico, lldb-dap and
+# The Pikoc debugger on the backend that the host starts (tooling/cli/tests/debug-attach.sh): a
+# DAP client attaches through `pikoc dap` to the next backend, and `pnpm dev --debug` stops at a
+# breakpoint in its handler, held past the hang timeout, then detaches. Needs pikoc, lldb-dap and
 # ptrace_scope 0; skipped otherwise.
 if(OS_LINUX)  # Linux only for now
   add_test(NAME cli.debug-attach
@@ -369,6 +369,6 @@ endif()
 
 # The F6 bundle on a freshly created app (tooling/cli/tests/bundle.sh): build, run it with a bare
 # environment, SIGTERM, package, verify, unpack and run again, and a tampered runtime refused.
-# Needs pico, the built CLI and a staged runtime (`pnpm runtime:stage`); skipped otherwise.
+# Needs pikoc, the built CLI and a staged runtime (`pnpm runtime:stage`); skipped otherwise.
 add_test(NAME cli.bundle COMMAND ${PD_SH} ${PROJECT_SOURCE_DIR}/tooling/cli/tests/bundle.sh)
 set_tests_properties(cli.bundle PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 300 RUN_SERIAL TRUE)

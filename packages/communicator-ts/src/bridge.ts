@@ -1,5 +1,5 @@
-// The Transport over the CEF host's native bridge (`window.picoDesktop`): one ArrayBuffer of CBOR
-// per envelope, each way. The host routes it to the Pico backend.
+// The Transport over the CEF host's native bridge (`window.pikocDesktop`): one ArrayBuffer of CBOR
+// per envelope, each way. The host routes it to the Pikoc backend.
 import type { Transport } from './transport'
 
 /** The bridge the host injects into the app's trusted main frame. */
@@ -14,7 +14,7 @@ export interface NativeBridge {
 /**
  * A Transport over the host's bridge.
  *
- * @param bridge the injected bridge (`window.picoDesktop`)
+ * @param bridge the injected bridge (`window.pikocDesktop`)
  * @returns the transport
  */
 export function bridgeTransport(bridge: NativeBridge): Transport {

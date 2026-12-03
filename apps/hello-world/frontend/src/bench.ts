@@ -1,5 +1,5 @@
 // The benchmark's loads, numbers and pass/fail rule (docs/ipc-benchmark.md). The self-test drives the
-// real app: the Pico backend publishes each load (`bench.events`), the page records when every event
+// real app: the Pikoc backend publishes each load (`bench.events`), the page records when every event
 // arrives and what the publisher says it dropped.
 
 export interface Load {

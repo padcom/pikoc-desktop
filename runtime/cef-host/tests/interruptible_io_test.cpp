@@ -19,9 +19,9 @@
 #include <unistd.h>
 #endif
 
-#include "pico_desktop/host/interruptible_io.hpp"
+#include "pikoc_desktop/host/interruptible_io.hpp"
 
-using pico_desktop::host::InterruptibleIo;
+using pikoc_desktop::host::InterruptibleIo;
 using namespace std::chrono_literals;
 
 static int failures = 0;

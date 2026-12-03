@@ -7,12 +7,12 @@
 #include <utility>
 #include <vector>
 
-#include "pico_desktop/host/restart.hpp"
-#include "pico_desktop/host/router.hpp"
-#include "pico_desktop/ipc/cbor.hpp"
+#include "pikoc_desktop/host/restart.hpp"
+#include "pikoc_desktop/host/router.hpp"
+#include "pikoc_desktop/ipc/cbor.hpp"
 
-using namespace pico_desktop::host;
-namespace ipc = pico_desktop::ipc;
+using namespace pikoc_desktop::host;
+namespace ipc = pikoc_desktop::ipc;
 using ipc::Kind;
 
 static int failures = 0;

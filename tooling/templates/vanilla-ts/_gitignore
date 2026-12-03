@@ -1,4 +1,4 @@
 node_modules/
 dist/
-.pico-desktop/
+.pikoc-desktop/
 project.lock

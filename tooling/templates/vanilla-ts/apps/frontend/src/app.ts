@@ -1,5 +1,5 @@
 // The app's logic, without the DOM (main.ts draws it), so it's testable with a fake backend.
-import { Communicator, CommunicatorError, type ConnectionState, type Transport } from '@pico-desktop/communicator'
+import { Communicator, CommunicatorError, type ConnectionState, type Transport } from '@pikoc-desktop/communicator'
 import { type Services, validate } from './generated/app'
 
 export interface View {

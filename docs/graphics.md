@@ -5,7 +5,7 @@ GPU and without one. The host's self-test answers that, in every CI run.
 
 ## What the self-test checks
 
-`pico-desktop-host --self-test` loads the fixture page (`tests/host-fixture`), which in
+`pikoc-desktop-host --self-test` loads the fixture page (`tests/host-fixture`), which in
 `src/graphics.ts`:
 
 1. **creates a WebGL context** (WebGL 2, else WebGL 1) and reports the renderer;
@@ -63,7 +63,7 @@ read the `fps` lines of a run on the hardware you care about.
 Honest account of the state when this was written:
 
 - **Not measured on the author's machine.** The development machine (linux-arm64, no GPU, no CEF host
-  build) cannot run `pico-desktop-host`; the code was typechecked, linted and the fixture built there,
+  build) cannot run `pikoc-desktop-host`; the code was typechecked, linted and the fixture built there,
   and nothing more. **Every number in this document is from a CI run on a hosted runner**, never from
   a machine with a real GPU.
 - **Where it runs:** CI, in the jobs "CEF host, linux-x64" and "CEF host, linux-arm64" (a native runner

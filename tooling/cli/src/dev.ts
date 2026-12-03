@@ -1,5 +1,5 @@
-// `pico-desktop dev`: Vite's dev server (HMR for the frontend), the host in development mode, and
-// the Pico backend, rebuilt on every change and restarted in the same window. A build that fails
+// `pikoc-desktop dev`: Vite's dev server (HMR for the frontend), the host in development mode, and
+// the Pikoc backend, rebuilt on every change and restarted in the same window. A build that fails
 // leaves the running backend alone.
 import { type ChildProcessWithoutNullStreams, spawn } from 'node:child_process'
 import { type FSWatcher, watch } from 'node:fs'
@@ -11,11 +11,11 @@ import { appArgs } from './host-args'
 import type { Output } from './io'
 import { lines } from './processes'
 import { Rebuilder } from './rebuilder'
-import { findHost, findPico } from './tools'
+import { findHost, findPikoc } from './tools'
 import { startDevServer } from './vite'
 
 /**
- * Whether a changed file (relative to the backend) makes a rebuild: Pico sources and manifests,
+ * Whether a changed file (relative to the backend) makes a rebuild: Pikoc sources and manifests,
  * not tests.
  *
  * @param file the file
@@ -71,7 +71,7 @@ export interface DevOptions {
 /** How to attach, said once when `dev --debug` starts. */
 export const DEBUG_HINT = 'dev │ debugging: the host no longer pings the backend, so a breakpoint doesn\'t get it killed. '
   + 'The debugger attaches to the next backend that starts: start "Debug the backend" (VS Code) before this, '
-  + 'or start it and then save a Pico file'
+  + 'or start it and then save a Pikoc file'
 
 /**
  * The host's arguments in development.
@@ -106,8 +106,8 @@ function startHost(host: string, config: ResolvedConfig, url: string, options: D
   return child as ChildProcessWithoutNullStreams
 }
 
-const NO_HOST = 'no pico-desktop-host: set PICO_DESKTOP_HOST or `host` in the config (or run `pnpm cef` in the framework)'
-const NO_PICO = 'no pico on the PATH: install Pico (https://github.com/padcom/pico-lang)'
+const NO_HOST = 'no pikoc-desktop-host: set PIKOC_DESKTOP_HOST or `host` in the config (or run `pnpm cef` in the framework)'
+const NO_PIKOC = 'no pikoc on the PATH: install Pikoc (https://github.com/aplaline/pikoc)'
 
 /**
  * Checks the tools; reports what's missing.
@@ -118,11 +118,11 @@ const NO_PICO = 'no pico on the PATH: install Pico (https://github.com/padcom/pi
  */
 async function preflight(config: ResolvedConfig, io: Output): Promise<string | null> {
   const host = findHost(config)
-  const pico = await findPico()
-  const problems = [pico ? pico.warning : NO_PICO, host ? null : NO_HOST]
+  const pikoc = await findPikoc()
+  const problems = [pikoc ? pikoc.warning : NO_PIKOC, host ? null : NO_HOST]
   problems.filter(p => p !== null).forEach(p => io.err(`dev │ ${p}`))
 
-  return pico ? host : null
+  return pikoc ? host : null
 }
 
 const exited = (child: ChildProcessWithoutNullStreams) => new Promise<number>(resolve => {

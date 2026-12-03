@@ -1,21 +1,21 @@
-// The app's configuration (`pico-desktop.config.ts` at its root) and what the CLI derives from
+// The app's configuration (`pikoc-desktop.config.ts` at its root) and what the CLI derives from
 // it: absolute paths, defaults for the standard layout, the app ID checked like the host checks it.
 import { existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-export const CONFIG_FILE = 'pico-desktop.config.ts'
+export const CONFIG_FILE = 'pikoc-desktop.config.ts'
 
 export interface ContractConfig {
   /** The CDDL contract. */
   source: string
   /** The generated TypeScript module (types, validators, `Services`, `validate`). */
   typescript: string
-  /** The generated Pico module (structs, decoders, encoders). */
-  pico: string
+  /** The generated Pikoc module (structs, decoders, encoders). */
+  pikoc: string
 }
 
-/** The host's native services the backend may use (docs: packages/communicator-pico/host.pi). */
+/** The host's native services the backend may use (docs: packages/communicator-pikoc/host.pi). */
 export const CAPABILITIES = ['window', 'dialogs', 'notifications', 'clipboard'] as const
 
 export type Capability = typeof CAPABILITIES[number]
@@ -39,9 +39,9 @@ export interface UserConfig {
   frontend?: { root?: string }
   backend?: { root?: string, entry?: string }
   contracts?: ContractConfig[]
-  /** The pico-desktop-host executable (default: $PICO_DESKTOP_HOST, then the framework's build). */
+  /** The pikoc-desktop-host executable (default: $PIKOC_DESKTOP_HOST, then the framework's build). */
   host?: string
-  /** The runtime `build` bundles: a directory or a .tar.gz (default: $PICO_DESKTOP_RUNTIME, then the framework's). */
+  /** The runtime `build` bundles: a directory or a .tar.gz (default: $PIKOC_DESKTOP_RUNTIME, then the framework's). */
   runtime?: string
 }
 
@@ -75,7 +75,7 @@ export class ConfigError extends Error {}
 const DEFAULT_CONTRACTS: ContractConfig[] = [{
   source: 'packages/contracts/app.cddl',
   typescript: 'apps/frontend/src/generated/app.ts',
-  pico: 'apps/backend/generated/app.pi',
+  pikoc: 'apps/backend/generated/app.pi',
 }]
 
 function optionalPath(root: string, path: string | undefined): string | undefined {
@@ -142,7 +142,7 @@ export function resolveConfig(root: string, user: UserConfig): ResolvedConfig {
   const frontend = { root: 'apps/frontend', ...user.frontend }
   const backend = { root: 'apps/backend', entry: 'main.pi', ...user.backend }
   const contracts = (user.contracts ?? DEFAULT_CONTRACTS).map(c => ({
-    source: at(c.source), typescript: at(c.typescript), pico: at(c.pico),
+    source: at(c.source), typescript: at(c.typescript), pikoc: at(c.pikoc),
   }))
 
   return {
@@ -162,7 +162,7 @@ export function resolveConfig(root: string, user: UserConfig): ResolvedConfig {
 }
 
 /**
- * The app's root: the nearest directory with a `pico-desktop.config.ts`, from `from` up.
+ * The app's root: the nearest directory with a `pikoc-desktop.config.ts`, from `from` up.
  *
  * @param from where to start
  * @returns the directory, or null outside an app
@@ -185,7 +185,7 @@ export function findRoot(from: string): string | null {
 export async function loadConfig(from: string): Promise<ResolvedConfig> {
   const root = findRoot(from)
   if (root === null) {
-    throw new ConfigError(`no ${CONFIG_FILE} here or above (run pico-desktop create first)`)
+    throw new ConfigError(`no ${CONFIG_FILE} here or above (run pikoc-desktop create first)`)
   }
   const module = await import(pathToFileURL(join(root, CONFIG_FILE)).href) as { default?: UserConfig }
   if (!module.default) {

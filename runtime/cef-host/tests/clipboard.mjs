@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url'
 // backend writes and the page reads what it wrote, the page writes and the backend reads it (a
 // large text too, which X11 may hand over in chunks); without the `clipboard` capability the
 // backend can still write but reading is NOT_ALLOWED. Driven with the CLI's e2e driver.
-// Usage: node clipboard.mjs <pico-desktop-host> <fixture dist dir> <the CLI's dist/index.js> <backend>
+// Usage: node clipboard.mjs <pikoc-desktop-host> <fixture dist dir> <the CLI's dist/index.js> <backend>
 const [host, fixture, cli, backend] = process.argv.slice(2)
 const { launchApp } = await import(pathToFileURL(cli).href) // (a bare path isn't a URL on Windows)
 
@@ -27,7 +27,7 @@ const said = async (app, line, ms = 10_000) => {
 }
 const backendLines = app => app.log.filter(l => l.includes('clipboard-backend')).join(' | ')
 const start = async (id, capabilities) => {
-  process.env.PICO_DESKTOP_E2E = JSON.stringify({
+  process.env.PIKOC_DESKTOP_E2E = JSON.stringify({
     host, args: ['--dev', `--app-dir=${fixture}`, `--app-id=${id}`, `--backend=${backend}`, ...capabilities],
   })
   const app = await launchApp()

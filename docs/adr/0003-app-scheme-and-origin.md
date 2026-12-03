@@ -8,7 +8,7 @@ a secure origin (for Web APIs and CSP), working ES modules with relative imports
 resource handler that can't be tricked into reading outside the bundle. The native bridge must
 only be injected into this trusted origin.
 
-Two candidates were implemented in `pico-desktop-host` (`--origin=https|app`) and run through the
+Two candidates were implemented in `pikoc-desktop-host` (`--origin=https|app`) and run through the
 same Vite-built self-test fixture (`tests/host-fixture`, `ctest -R host.self-test`), CEF 156,
 linux-arm64:
 

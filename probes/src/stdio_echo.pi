@@ -7,7 +7,7 @@
 // On stdin EOF it logs a summary to stderr and exits 0.
 import { stdin, stdout, stderr } from "std/process"
 
-// Relies on stdout.write flushing before it settles (pico-lang #82, fixed after
+// Relies on stdout.write flushing before it settles (pikoc #82, fixed after
 // 0.4.0: needs a compiler built with it, i.e. 0.4.2 or the local ppl build).
 
 const MAX_FRAME: int = 16 * 1024 * 1024

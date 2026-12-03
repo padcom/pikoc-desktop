@@ -51,14 +51,14 @@ pd_skip() {
   exit 77
 }
 
-# Skips without the Pico compiler (not Debian/Ubuntu's `pico`, which is nano).
-pd_require_pico() {
-  pico --version 2> /dev/null | grep -q '^pico [0-9]' || pd_skip "no Pico compiler on the PATH"
+# Skips without the Pikoc compiler (not Debian/Ubuntu's `pikoc`, which is nano).
+pd_require_pikoc() {
+  pikoc --version 2> /dev/null | grep -q '^pikoc [0-9]' || pd_skip "no Pikoc compiler on the PATH"
 }
 
 # Skips unless the host fixture is built in dist dir $1.
 pd_require_fixture() {
-  [[ -f "$1/index.html" ]] || pd_skip "the fixture isn't built (pnpm --filter @pico-desktop/host-fixture build)"
+  [[ -f "$1/index.html" ]] || pd_skip "the fixture isn't built (pnpm --filter @pikoc-desktop/host-fixture build)"
 }
 
 # True where the host needs a display and has none. Only Linux needs one (an X or Wayland server).

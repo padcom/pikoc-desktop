@@ -5,12 +5,12 @@
 #   2. a backend that exits at once is restarted with backoff until the budget is spent, then the
 #      page hears `failed` and nothing is started any more;
 #   3. a backend that exits leaving a child that holds its pipes is still seen to exit.
-# Usage: hang.sh <pico-desktop-host> <fixture dist>. Exit 77 without pico, a display or the fixture.
+# Usage: hang.sh <pikoc-desktop-host> <fixture dist>. Exit 77 without pikoc, a display or the fixture.
 set -uo pipefail
 host=$1 fixture=$2
 here=$(cd "$(dirname "$0")" && pwd)
 source "$here/lib.sh"
-pd_require_pico
+pd_require_pikoc
 pd_require_fixture "$fixture"
 pd_ensure_display "$0" "$@"
 scratch=$(mktemp -d)
@@ -39,7 +39,7 @@ stop() {
   exec 4>&-
 }
 
-pico build "$here/hang-backend/main.pi" -o "$scratch/hang" > "$scratch/build.log" 2>&1 \
+pikoc build "$here/hang-backend/main.pi" -o "$scratch/hang" > "$scratch/build.log" 2>&1 \
   || { cat "$scratch/build.log"; echo "FAIL: building the hang backend"; exit 1; }
 
 # 1. A hang.

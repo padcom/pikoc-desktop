@@ -12,7 +12,7 @@
 #include "include/wrapper/cef_closure_task.h"
 #include "include/wrapper/cef_helpers.h"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 namespace {
 
@@ -128,4 +128,4 @@ void create_app_window() {
   }
 }
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

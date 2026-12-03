@@ -120,9 +120,9 @@ export function notices(app: string, packages: Package[]): string {
     `Third-party software in ${app}`,
     '',
     'The frontend includes the packages below; their license texts follow. The runtime\'s',
-    'licenses (CEF, Chromium, Pico Desktop) are in runtime/licenses. The Pico backend\'s',
-    'statically linked runtime libraries aren\'t listed yet: pico has no way to report them',
-    '(https://github.com/padcom/pico-lang/issues/106).',
+    'licenses (CEF, Chromium, Pikoc Desktop) are in runtime/licenses. The Pikoc backend\'s',
+    'statically linked runtime libraries aren\'t listed yet: pikoc has no way to report them',
+    '(https://github.com/aplaline/pikoc/issues/106).',
   ]
   for (const p of packages) {
     parts.push('', '-'.repeat(78), `${p.name} ${p.version}${p.license ? ` (${p.license})` : ''}`, '-'.repeat(78), '')

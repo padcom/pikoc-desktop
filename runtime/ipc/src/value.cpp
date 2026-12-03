@@ -1,12 +1,12 @@
-#include "pico_desktop/ipc/value.hpp"
+#include "pikoc_desktop/ipc/value.hpp"
 
 #include <bit>
 #include <cmath>
 #include <cstring>
 
-#include "pico_desktop/ipc/cbor.hpp"
+#include "pikoc_desktop/ipc/cbor.hpp"
 
-namespace pico_desktop::ipc {
+namespace pikoc_desktop::ipc {
 
 namespace {
 
@@ -221,4 +221,4 @@ std::optional<Value> decode_value(std::span<const std::byte> bytes) {
   return value && d.done() ? value : std::nullopt;
 }
 
-}  // namespace pico_desktop::ipc
+}  // namespace pikoc_desktop::ipc

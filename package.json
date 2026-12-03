@@ -1,17 +1,17 @@
 {
-  "name": "pico-desktop-monorepo",
+  "name": "pikoc-desktop-monorepo",
   "version": "0.0.0",
   "private": true,
-  "description": "Pico Desktop: native desktop apps with a Pico backend and a TypeScript/Vite UI on CEF",
+  "description": "Pikoc Desktop: native desktop apps with a Pikoc backend and a TypeScript/Vite UI on CEF",
   "author": "Matthias Hryniszak <padcom@gmail.com>",
   "license": "MIT",
-  "homepage": "https://github.com/padcom/pico-desktop#readme",
+  "homepage": "https://github.com/padcom/pikoc-desktop#readme",
   "bugs": {
-    "url": "https://github.com/padcom/pico-desktop/issues"
+    "url": "https://github.com/padcom/pikoc-desktop/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/padcom/pico-desktop.git"
+    "url": "git+https://github.com/padcom/pikoc-desktop.git"
   },
   "type": "module",
   "packageManager": "pnpm@12.18.0",
@@ -30,12 +30,12 @@
     "cef:fetch": "node scripts/fetch-cef.mjs",
     "cef:configure": "PD_CEF_ROOT=$(node scripts/fetch-cef.mjs) cmake --preset cef",
     "cef:build": "cmake --build --preset cef",
-    "cef:test": "pnpm --filter @pico-desktop/host-fixture... build && ctest --preset cef",
+    "cef:test": "pnpm --filter @pikoc-desktop/host-fixture... build && ctest --preset cef",
     "cef": "pnpm cef:configure && pnpm cef:build && pnpm runtime:stage && pnpm cef:test",
     "runtime:stage": "node scripts/stage-runtime.mjs",
-    "pico:test": "pico test packages/communicator-pico && pnpm --filter @pico-desktop/hello-world backend:test",
-    "hello-world:self-test": "pnpm --filter @pico-desktop/hello-world... build && pnpm --filter @pico-desktop/hello-world self-test",
-    "check": "pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm native && pnpm pico:test"
+    "pikoc:test": "pikoc test packages/communicator-pikoc && pnpm --filter @pikoc-desktop/hello-world backend:test",
+    "hello-world:self-test": "pnpm --filter @pikoc-desktop/hello-world... build && pnpm --filter @pikoc-desktop/hello-world self-test",
+    "check": "pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm native && pnpm pikoc:test"
   },
   "devDependencies": {
     "@microsoft/api-extractor": "7.60.1",

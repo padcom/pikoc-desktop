@@ -1,6 +1,6 @@
 // Inspecting Chromium's helper processes on macOS from the browser process: their arguments
 // (`--type=`, KERN_PROCARGS2) and whether Seatbelt confines them (sandbox_check, #10).
-#include "pico_desktop/host/sandbox.hpp"
+#include "pikoc_desktop/host/sandbox.hpp"
 
 #if defined(__APPLE__)
 #include <sys/sysctl.h>
@@ -13,7 +13,7 @@
 extern "C" int sandbox_check(pid_t pid, const char* operation, int type, ...);
 #endif
 
-namespace pico_desktop::host {
+namespace pikoc_desktop::host {
 
 #if defined(__APPLE__)
 
@@ -87,4 +87,4 @@ std::vector<MacProcessSandbox> inspect_descendants_mac(int) { return {}; }
 
 #endif
 
-}  // namespace pico_desktop::host
+}  // namespace pikoc_desktop::host

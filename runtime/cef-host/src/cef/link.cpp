@@ -19,10 +19,10 @@
 #include "include/cef_values.h"
 #include "include/wrapper/cef_closure_task.h"
 #include "include/wrapper/cef_helpers.h"
-#include "pico_desktop/host/services.hpp"
-#include "pico_desktop/ipc/value.hpp"
+#include "pikoc_desktop/host/services.hpp"
+#include "pikoc_desktop/ipc/value.hpp"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 namespace {
 
@@ -319,7 +319,7 @@ void Link::host_request(std::uint64_t id, const std::string& name, std::optional
   }
   if (info.needs && !options_.capabilities.contains(*info.needs)) {
     refuse(call, "NOT_ALLOWED",
-           name + " needs the '" + capability_name(*info.needs) + "' capability (pico-desktop.config.ts: capabilities)");
+           name + " needs the '" + capability_name(*info.needs) + "' capability (pikoc-desktop.config.ts: capabilities)");
     return;
   }
   ipc::Value params;
@@ -553,4 +553,4 @@ void Link::write_loop(Process* process) {
   os::close_fd(process->child.to_child);
 }
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

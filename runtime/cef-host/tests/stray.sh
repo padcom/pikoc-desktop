@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # A backend that exits leaving a child that holds its pipes (tests/stray-backend): the host still
 # sees the exit and restarts it (#17), and quitting doesn't wait on the pipes (#16). Like part 3
-# of hang.sh, but the backend is a program and nothing needs pico or a fifo, so Windows runs it.
-# Usage: stray.sh <pico-desktop-host> <fixture dist> <stray-backend>. Exit 77 without a display
+# of hang.sh, but the backend is a program and nothing needs pikoc or a fifo, so Windows runs it.
+# Usage: stray.sh <pikoc-desktop-host> <fixture dist> <stray-backend>. Exit 77 without a display
 # or the fixture.
 set -uo pipefail
 host=$1 fixture=$2 backend=$3

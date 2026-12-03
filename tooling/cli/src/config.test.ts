@@ -3,8 +3,8 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { ConfigError, resolveConfig } from './config'
 
-// The table `isValidAppId` (packages/communicator-pico/app_dirs.pi) is tested with too: the two must agree.
-const APP_IDS = fileURLToPath(new URL('../../../packages/communicator-pico/app-ids.txt', import.meta.url))
+// The table `isValidAppId` (packages/communicator-pikoc/app_dirs.pi) is tested with too: the two must agree.
+const APP_IDS = fileURLToPath(new URL('../../../packages/communicator-pikoc/app-ids.txt', import.meta.url))
 
 /**
  * Whether the configuration accepts `id` as the app's ID.
@@ -25,7 +25,7 @@ function accepts(id: string): boolean {
 }
 
 describe('app.id', () => {
-  it('accepts and refuses the IDs of the table shared with the Pico backend library', () => {
+  it('accepts and refuses the IDs of the table shared with the Pikoc backend library', () => {
     const lines = readFileSync(APP_IDS, 'utf8').split('\n').filter(line => line !== '' && !line.startsWith('#'))
     expect(lines.length).toBeGreaterThan(10)
 
@@ -54,7 +54,7 @@ describe('resolveConfig', () => {
       contracts: [{
         source: '/app/packages/contracts/app.cddl',
         typescript: '/app/apps/frontend/src/generated/app.ts',
-        pico: '/app/apps/backend/generated/app.pi',
+        pikoc: '/app/apps/backend/generated/app.pi',
       }],
       host: undefined,
       runtime: undefined,
@@ -62,8 +62,8 @@ describe('resolveConfig', () => {
   })
 
   it('makes given paths absolute', () => {
-    const config = resolveConfig('/app', { app: { id: 'demo' }, backend: { root: 'pico' }, host: 'bin/host' })
-    expect(config.backend.root).toBe('/app/pico')
+    const config = resolveConfig('/app', { app: { id: 'demo' }, backend: { root: 'pikoc' }, host: 'bin/host' })
+    expect(config.backend.root).toBe('/app/pikoc')
     expect(config.host).toBe('/app/bin/host')
   })
 })

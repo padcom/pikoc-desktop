@@ -5,7 +5,7 @@
 //   - clicking a link to another site hands it to the system browser (a fake xdg-open records
 //     it), and the window stays on the app;
 //   - the driver's screenshot(path) gives a PNG of the real window.
-// Usage: node user-input.mjs <pico-desktop-host> <fixture dist dir> <the CLI's dist/index.js>
+// Usage: node user-input.mjs <pikoc-desktop-host> <fixture dist dir> <the CLI's dist/index.js>
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -21,7 +21,7 @@ for (const name of ['xdg-open', 'open']) {
   writeFileSync(join(bin, name), `#!/bin/sh\nprintf '%s\\n' "$1" >> '${opened}'\n`, { mode: 0o755 })
 }
 process.env.PATH = `${bin}:${process.env.PATH}`
-process.env.PICO_DESKTOP_E2E = JSON.stringify({ host, args: ['--dev', `--app-dir=${fixture}`, '--app-id=pd-user-input-test'] })
+process.env.PIKOC_DESKTOP_E2E = JSON.stringify({ host, args: ['--dev', `--app-dir=${fixture}`, '--app-id=pd-user-input-test'] })
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 const devtoolsWindows = async port => (await (await fetch(`http://127.0.0.1:${port}/json`)).json())

@@ -16,13 +16,13 @@
 #include "include/views/cef_browser_view.h"
 #include "include/views/cef_window.h"
 #include "link.hpp"
-#include "pico_desktop/ipc/cbor.hpp"
+#include "pikoc_desktop/ipc/cbor.hpp"
 
 #if !defined(_WIN32)
 extern char** environ;
 #endif
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 namespace {
 
@@ -239,4 +239,4 @@ void run_service(const ServiceCall& call, const std::string& name, const ipc::Va
   }
 }
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

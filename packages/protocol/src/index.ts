@@ -1,5 +1,5 @@
 /**
- * The Pico Desktop wire protocol (docs/protocol.md): the CBOR profile, envelopes and framing,
+ * The Pikoc Desktop wire protocol (docs/protocol.md): the CBOR profile, envelopes and framing,
  * shared by the TypeScript Communicator and the tools.
  */
 export { type CborMap, type CborObject, type CborValue, CborError, MAX_DEPTH, decode, encode } from './cbor'

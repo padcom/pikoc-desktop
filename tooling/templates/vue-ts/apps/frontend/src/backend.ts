@@ -1,5 +1,5 @@
 // The app's logic as a composable, without any markup, so it's testable with a fake backend.
-import { Communicator, CommunicatorError, type ConnectionState, type Transport } from '@pico-desktop/communicator'
+import { Communicator, CommunicatorError, type ConnectionState, type Transport } from '@pikoc-desktop/communicator'
 import { type Ref, onScopeDispose, ref, toValue } from 'vue'
 import { type Services, validate } from './generated/app'
 

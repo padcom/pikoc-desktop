@@ -1,5 +1,5 @@
-import { type Transport, memoryTransportPair } from '@pico-desktop/communicator'
-import { type Envelope, decodeEnvelope, encodeEnvelope } from '@pico-desktop/protocol'
+import { type Transport, memoryTransportPair } from '@pikoc-desktop/communicator'
+import { type Envelope, decodeEnvelope, encodeEnvelope } from '@pikoc-desktop/protocol'
 import { describe, expect, it } from 'vitest'
 import { HelloApp, type View } from './app'
 
@@ -87,9 +87,9 @@ function rig() {
 describe('the hello-world frontend', () => {
   it('greets through the backend and shows its event', async () => {
     const { app, view } = rig()
-    await app.greet('Pico')
+    await app.greet('Pikoc')
     await settle()
-    expect(view.messages).toEqual(['Hello, Pico!'])
+    expect(view.messages).toEqual(['Hello, Pikoc!'])
     expect(view.counts).toEqual([1])
     expect(view.states).toContain('ready:1')
   })
@@ -103,7 +103,7 @@ describe('the hello-world frontend', () => {
   it('refuses a response that breaks the contract', async () => {
     const { app, fake, view } = rig()
     fake.answers['greeting.hello'] = e => [{ k: 'response', id: e.id!, p: { message: 5, count: 1 } }]
-    await app.greet('Pico')
+    await app.greet('Pikoc')
     expect(view.messages[0]).toMatch(/^INVALID_PAYLOAD: .*\$\.message/u)
   })
 })

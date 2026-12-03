@@ -1,7 +1,7 @@
-// The hello-world frontend's logic, without the DOM (the View draws it): greet through Pico,
-// answer Pico's ui.confirm by asking the user, show greetings as Pico announces them, and a clock
+// The hello-world frontend's logic, without the DOM (the View draws it): greet through Pikoc,
+// answer Pikoc's ui.confirm by asking the user, show greetings as Pikoc announces them, and a clock
 // from a managed subscription (it resumes by itself after a backend restart).
-import { Communicator, CommunicatorError, type ConnectionState, type Transport } from '@pico-desktop/communicator'
+import { Communicator, CommunicatorError, type ConnectionState, type Transport } from '@pikoc-desktop/communicator'
 import { type Services, validate } from './generated/hello'
 
 export interface View {
@@ -41,10 +41,10 @@ export class HelloApp {
   }
 
   /**
-   * Greets `name` through Pico (`ask`: Pico asks the user first) and shows the answer.
+   * Greets `name` through Pikoc (`ask`: Pikoc asks the user first) and shows the answer.
    *
    * @param name who to greet
-   * @param ask whether Pico should ask first (greeting.ask)
+   * @param ask whether Pikoc should ask first (greeting.ask)
    */
   async greet(name: string, ask = false) {
     try {

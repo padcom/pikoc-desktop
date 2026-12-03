@@ -1,8 +1,8 @@
-#include "pico_desktop/host/policy.hpp"
+#include "pikoc_desktop/host/policy.hpp"
 
 #include <array>
 
-namespace pico_desktop::host {
+namespace pikoc_desktop::host {
 
 namespace {
 
@@ -85,4 +85,4 @@ bool permission_granted(const Policy& policy, std::string_view origin, bool clip
   return clipboard_only && clipboard_declared && is_trusted_url(policy, std::string(origin) + "/");
 }
 
-}  // namespace pico_desktop::host
+}  // namespace pikoc_desktop::host

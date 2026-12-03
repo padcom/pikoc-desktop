@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.28)
 
-project(pico_desktop_runtime
+project(pikoc_desktop_runtime
   VERSION 0.0.0
-  DESCRIPTION "Pico Desktop native runtime: the CEF host and its IPC layer"
+  DESCRIPTION "Pikoc Desktop native runtime: the CEF host and its IPC layer"
   LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)

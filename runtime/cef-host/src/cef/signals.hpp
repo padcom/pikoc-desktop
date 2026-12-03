@@ -3,7 +3,7 @@
 // at once. Windows: Ctrl+C, Ctrl+Break, and the console closing, logoff and shutdown, likewise.
 #pragma once
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 /// Starts handling them (browser process, after CEF is initialized).
 void start_signal_watch();
@@ -13,4 +13,4 @@ void start_signal_watch();
 /// once the handler returns (#18). POSIX: nothing.
 void signal_watch_shutdown_done();
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

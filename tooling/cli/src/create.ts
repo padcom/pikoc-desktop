@@ -1,4 +1,4 @@
-// `pico-desktop create <dir>`: a new app from a template (vanilla-ts, or vue-ts), its contract already
+// `pikoc-desktop create <dir>`: a new app from a template (vanilla-ts, or vue-ts), its contract already
 // generated. Until the packages are published, the app links them from a framework checkout
 // (`--framework`, by default the checkout this CLI runs from).
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
@@ -22,7 +22,7 @@ export interface CreateOptions {
 
 const NAME = /^[a-z0-9][a-z0-9-]*$/u
 
-const isFramework = (dir: string) => existsSync(join(dir, 'packages', 'communicator-pico', 'project.json'))
+const isFramework = (dir: string) => existsSync(join(dir, 'packages', 'communicator-pikoc', 'project.json'))
 
 /**
  * A pnpm `link:` to `to` from the package in `from`. Always forward slashes: it's written into
@@ -61,8 +61,9 @@ function toolVersions(dev: Record<string, string>): Record<string, string> {
  */
 export function placeholders(name: string, id: string, framework: string, target: string): Record<string, string> {
   const root = JSON.parse(readFileSync(join(framework, 'package.json'), 'utf8')) as { devDependencies: Record<string, string> }
-  const pico = JSON.parse(readFileSync(join(framework, 'packages/communicator-pico/project.json'), 'utf8')) as { version: string }
-  // The CLI and communicator-pico are linked from the app's package.json, the others from
+  const communicator = join(framework, 'packages/communicator-pikoc/project.json')
+  const pikoc = JSON.parse(readFileSync(communicator, 'utf8')) as { version: string }
+  // The CLI and communicator-pikoc are linked from the app's package.json, the others from
   // apps/frontend/package.json.
   const link = (path: string, from = target) => linkTo(from, join(framework, path))
   const frontend = join(target, 'apps', 'frontend')
@@ -73,9 +74,9 @@ export function placeholders(name: string, id: string, framework: string, target
     'appName': name,
     'dep:cli': link('tooling/cli'),
     'dep:communicator': link('packages/communicator-ts', frontend),
-    'dep:communicator-pico': link('packages/communicator-pico'),
+    'dep:communicator-pikoc': link('packages/communicator-pikoc'),
     'dep:protocol': link('packages/protocol', frontend),
-    'version:communicator-pico': pico.version,
+    'version:communicator-pikoc': pikoc.version,
     ...toolVersions(root.devDependencies),
   }
 }
@@ -107,7 +108,7 @@ function problemWith(target: string, name: string, framework: string | null, tem
     [existsSync(target) && readdirSync(target).length > 0, `${target} isn't empty`],
     [!NAME.test(name), `'${name}' isn't a valid app name: use lowercase letters, digits and '-'`],
     [!(TEMPLATES as readonly string[]).includes(template), `'${template}' isn't a template: use ${TEMPLATES.join(' or ')}`],
-    [framework === null, 'the framework packages aren\'t published yet: pass --framework=<a pico-desktop checkout>'],
+    [framework === null, 'the framework packages aren\'t published yet: pass --framework=<a pikoc-desktop checkout>'],
   ]
 
   return problems.find(([bad]) => bad)?.[1] ?? null
@@ -135,7 +136,7 @@ export function create(options: CreateOptions, io: Output): number {
   const template = options.template ?? 'vanilla-ts'
   const problem = problemWith(target, name, framework, template)
   if (problem !== null) {
-    io.err(`pico-desktop create: ${problem}`)
+    io.err(`pikoc-desktop create: ${problem}`)
 
     return 1
   }

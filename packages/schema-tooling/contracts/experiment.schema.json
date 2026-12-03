@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pico-desktop.dev/contracts/experiment.schema.json",
+  "$id": "https://pikoc-desktop.dev/contracts/experiment.schema.json",
   "$comment": "The ADR-0005 experiment contract in JSON Schema (+ experiment.services.json). JSON Schema has no byte strings or 64-bit integers: `x-cbor` marks them (`bytes`, `uint64`); integer sizes use minimum/maximum.",
   "$defs": {
     "serial-port": {

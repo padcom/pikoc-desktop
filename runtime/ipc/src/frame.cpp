@@ -1,6 +1,6 @@
-#include "pico_desktop/ipc/frame.hpp"
+#include "pikoc_desktop/ipc/frame.hpp"
 
-namespace pico_desktop::ipc {
+namespace pikoc_desktop::ipc {
 
 std::array<std::byte, frame_header_bytes> encode_frame_header(std::uint32_t length) {
   return {
@@ -22,4 +22,4 @@ std::optional<std::uint32_t> decode_frame_header(std::span<const std::byte> byte
   return length;
 }
 
-}  // namespace pico_desktop::ipc
+}  // namespace pikoc_desktop::ipc

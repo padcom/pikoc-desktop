@@ -1,5 +1,5 @@
 // The host runtime an app's bundle carries (scripts/stage-runtime.mjs in the framework makes it):
-// pico-desktop-host and CEF's files, with runtime.json listing every file's SHA-256. It's used
+// pikoc-desktop-host and CEF's files, with runtime.json listing every file's SHA-256. It's used
 // only after every file checks out, so a tampered or incomplete runtime is refused by name.
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
@@ -15,7 +15,7 @@ export interface RuntimeManifest {
   host: string
   cef: { version: string, chromium: string }
   protocol: number
-  pico: { minimum: string }
+  pikoc: { minimum: string }
   files: Record<string, string>
 }
 
@@ -50,7 +50,7 @@ function filesIn(dir: string): string[] {
 function readManifest(dir: string): RuntimeManifest {
   const path = join(dir, 'runtime.json')
   if (!existsSync(path)) {
-    throw new RuntimeError(`${dir} isn't a Pico Desktop runtime (no runtime.json)`)
+    throw new RuntimeError(`${dir} isn't a Pikoc Desktop runtime (no runtime.json)`)
   }
 
   return JSON.parse(readFileSync(path, 'utf8')) as RuntimeManifest
@@ -93,10 +93,10 @@ export function verifyRuntime(dir: string, target: string): RuntimeManifest {
  * Where unpacked runtimes are kept.
  *
  * @param env the environment
- * @returns `$XDG_CACHE_HOME/pico-desktop/runtimes` (or under ~/.cache)
+ * @returns `$XDG_CACHE_HOME/pikoc-desktop/runtimes` (or under ~/.cache)
  */
 export function runtimeCache(env: NodeJS.ProcessEnv = process.env): string {
-  return join(env.XDG_CACHE_HOME ?? join(homedir(), '.cache'), 'pico-desktop', 'runtimes')
+  return join(env.XDG_CACHE_HOME ?? join(homedir(), '.cache'), 'pikoc-desktop', 'runtimes')
 }
 
 function checkArchive(archive: string) {
@@ -179,7 +179,7 @@ function stagedRuntime(target: string): string {
     ? readdirSync(FRAMEWORK_RUNTIMES).filter(f => f.endsWith(`-${target}`)).sort().at(-1)
     : undefined
   if (!staged) {
-    throw new RuntimeError(`no Pico Desktop runtime for ${target}: set PICO_DESKTOP_RUNTIME (or \`runtime\` in the config) to `
+    throw new RuntimeError(`no Pikoc Desktop runtime for ${target}: set PIKOC_DESKTOP_RUNTIME (or \`runtime\` in the config) to `
       + 'a runtime directory or archive, or run `pnpm cef && pnpm runtime:stage` in a framework checkout')
   }
 
@@ -187,7 +187,7 @@ function stagedRuntime(target: string): string {
 }
 
 /**
- * The runtime to build with: `runtime` in the config or $PICO_DESKTOP_RUNTIME (a directory, a
+ * The runtime to build with: `runtime` in the config or $PIKOC_DESKTOP_RUNTIME (a directory, a
  * .tar.gz, or an https:// URL of one), else the framework checkout's staged one for this target.
  *
  * @param configured the config's `runtime` (absolute), if any
@@ -196,5 +196,5 @@ function stagedRuntime(target: string): string {
  * @returns a directory or an archive
  */
 export function locateRuntime(configured: string | undefined, target: string, env: NodeJS.ProcessEnv = process.env): string {
-  return configured ?? env.PICO_DESKTOP_RUNTIME ?? stagedRuntime(target)
+  return configured ?? env.PIKOC_DESKTOP_RUNTIME ?? stagedRuntime(target)
 }

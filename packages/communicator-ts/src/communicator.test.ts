@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { type Envelope, decodeEnvelope, encodeEnvelope } from '@pico-desktop/protocol'
+import { type Envelope, decodeEnvelope, encodeEnvelope } from '@pikoc-desktop/protocol'
 import { Communicator, CommunicatorError, memoryTransportPair } from '.'
 
 /** The other end (host + backend), scripted by the tests. */

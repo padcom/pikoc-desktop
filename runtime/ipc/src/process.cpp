@@ -1,4 +1,4 @@
-#include "pico_desktop/ipc/process.hpp"
+#include "pikoc_desktop/ipc/process.hpp"
 
 #if defined(_WIN32)
 #ifndef WIN32_LEAN_AND_MEAN
@@ -26,7 +26,7 @@
 extern char** environ;
 #endif
 
-namespace pico_desktop::ipc {
+namespace pikoc_desktop::ipc {
 
 #if defined(_WIN32)
 
@@ -381,4 +381,4 @@ std::vector<std::byte> frame(std::span<const std::byte> message) {
   return out;
 }
 
-}  // namespace pico_desktop::ipc
+}  // namespace pikoc_desktop::ipc

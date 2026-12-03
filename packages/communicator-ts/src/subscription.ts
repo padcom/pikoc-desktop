@@ -1,6 +1,6 @@
 // Managed subscriptions: a stable object for the caller, whatever happens to the backend. After a
 // restart the Communicator subscribes again (missed values are never replayed).
-import type { CborValue } from '@pico-desktop/protocol'
+import type { CborValue } from '@pikoc-desktop/protocol'
 import type { CommunicatorError } from './errors'
 
 export interface Delivery {

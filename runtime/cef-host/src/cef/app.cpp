@@ -6,7 +6,7 @@
 #include "include/cef_scheme.h"
 #include "scheme.hpp"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 void HostApp::OnRegisterCustomSchemes(CefRawPtr<CefSchemeRegistrar> registrar) {
   // Every process registers the same schemes with the same options. `app:` is a standard,
@@ -82,4 +82,4 @@ bool HostApp::OnProcessMessageReceived(CefRefPtr<CefBrowser> browser, CefRefPtr<
   return bridge_ && source_process == PID_BROWSER && bridge_->on_reply(frame, message);
 }
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

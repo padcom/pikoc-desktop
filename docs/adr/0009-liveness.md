@@ -18,6 +18,6 @@ must not break older peers (docs/versioning.md).
 - The timings are host options (`--liveness`); tests use shorter ones.
 
 ## Consequences
-- The Pico Communicator answers pings in its event loop. A handler that blocks the loop for more
+- The Pikoc Communicator answers pings in its event loop. A handler that blocks the loop for more
   than 15 s now gets its backend restarted, which is the point, so long CPU-bound work has to yield.
 - Pages are never pinged; a page that hangs is Chromium's business.

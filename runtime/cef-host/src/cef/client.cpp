@@ -23,11 +23,11 @@
 #include "include/views/cef_browser_view.h"
 #include "include/views/cef_window.h"
 #include "include/wrapper/cef_helpers.h"
-#include "pico_desktop/host/policy.hpp"
-#include "pico_desktop/host/services.hpp"
-#include "pico_desktop/host/sandbox.hpp"
+#include "pikoc_desktop/host/policy.hpp"
+#include "pikoc_desktop/host/services.hpp"
+#include "pikoc_desktop/host/sandbox.hpp"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 namespace {
 
@@ -304,4 +304,4 @@ bool HostClient::OnShowPermissionPrompt(CefRefPtr<CefBrowser> /*browser*/, uint6
   return true;
 }
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

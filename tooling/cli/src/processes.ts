@@ -1,4 +1,4 @@
-// Running the tools the CLI drives (pico, the host, test runners), with their output prefixed.
+// Running the tools the CLI drives (pikoc, the host, test runners), with their output prefixed.
 import { spawn } from 'node:child_process'
 import type { Output } from './io'
 

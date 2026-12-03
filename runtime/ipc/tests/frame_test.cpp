@@ -4,9 +4,9 @@
 #include <cstdlib>
 #include <vector>
 
-#include "pico_desktop/ipc/frame.hpp"
+#include "pikoc_desktop/ipc/frame.hpp"
 
-namespace ipc = pico_desktop::ipc;
+namespace ipc = pikoc_desktop::ipc;
 
 static int failures = 0;
 

@@ -1,5 +1,5 @@
 // Reading the shared test vectors (vectors/*.json) into TypeScript values. Used by the tests; the
-// Pico codec reads the same files.
+// Pikoc codec reads the same files.
 import type { CborMap, CborObject, CborValue } from './cbor'
 
 export type Notation = number | string | boolean | null | Notation[] | { [key: string]: Notation }

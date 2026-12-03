@@ -41,12 +41,12 @@ describe('the arguments of test', () => {
 describe('test --e2e', () => {
   it('runs the built app in development mode, under its own ID, with its capabilities', () => {
     const config = resolveConfig('/app', { app: { id: 'com.example.x' }, capabilities: ['dialogs'] })
-    const args = e2eHostArgs(config, '/app/.pico-desktop/e2e')
+    const args = e2eHostArgs(config, '/app/.pikoc-desktop/e2e')
     expect(args.slice(0, 4)).toEqual([
       '--dev',
-      '--app-dir=/app/.pico-desktop/e2e/app',
+      '--app-dir=/app/.pikoc-desktop/e2e/app',
       '--app-id=com.example.x.e2e',
-      '--backend=/app/.pico-desktop/e2e/backend',
+      '--backend=/app/.pikoc-desktop/e2e/backend',
     ])
     expect(args).toContain('--capabilities=dialogs')
   })
@@ -82,6 +82,6 @@ describe('test --e2e without tests or outside it', () => {
 
   it('launchApp outside test --e2e says how to run it', async () => {
     await expect(launchApp()).rejects.toThrow(E2eError)
-    await expect(launchApp()).rejects.toThrow('pico-desktop test --e2e')
+    await expect(launchApp()).rejects.toThrow('pikoc-desktop test --e2e')
   })
 })

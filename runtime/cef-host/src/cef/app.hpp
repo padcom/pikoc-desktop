@@ -7,7 +7,7 @@
 #include "bridge.hpp"
 #include "include/cef_app.h"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 class HostApp : public CefApp, public CefBrowserProcessHandler, public CefRenderProcessHandler {
  public:
@@ -41,4 +41,4 @@ class HostApp : public CefApp, public CefBrowserProcessHandler, public CefRender
   IMPLEMENT_REFCOUNTING(HostApp);
 };
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

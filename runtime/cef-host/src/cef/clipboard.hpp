@@ -10,7 +10,7 @@
 #include <optional>
 #include <string>
 
-namespace pico_desktop::host::cef::clipboard {
+namespace pikoc_desktop::host::cef::clipboard {
 
 /// The most text either way (the protocol's messages are bounded; the clipboard isn't).
 constexpr std::size_t kMaxText = std::size_t{1} << 20;
@@ -35,4 +35,4 @@ void read_text(Done done);
 /// (otherwise X11 text goes away with its owner), and ends the thread.
 void shutdown();
 
-}  // namespace pico_desktop::host::cef::clipboard
+}  // namespace pikoc_desktop::host::cef::clipboard

@@ -3,12 +3,12 @@
   "configurations": [
     {
       // Start this first, then `pnpm dev --debug`: it attaches to the next backend that starts.
-      // After a rebuild, start it again and save a Pico file. Needs lldb-dap (on Linux with
-      // kernel.yama.ptrace_scope 0); pico ≥ 0.4.3 shows strings and arrays as values.
-      "type": "pico",
+      // After a rebuild, start it again and save a Pikoc file. Needs lldb-dap (on Linux with
+      // kernel.yama.ptrace_scope 0); pikoc ≥ 0.4.3 shows strings and arrays as values.
+      "type": "pikoc",
       "request": "attach",
       "name": "Debug the backend",
-      "program": "${workspaceFolder}/.pico-desktop/dev/backend",
+      "program": "${workspaceFolder}/.pikoc-desktop/dev/backend",
       "waitFor": true
     }
   ]

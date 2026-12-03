@@ -1,6 +1,6 @@
 // Inspecting Chromium's child processes on Windows from the browser process: their command line
 // (`--type=`), their token's integrity level, and whether they're in a job object (#11).
-#include "pico_desktop/host/sandbox.hpp"
+#include "pikoc_desktop/host/sandbox.hpp"
 
 #if defined(_WIN32)
 #ifndef WIN32_LEAN_AND_MEAN
@@ -16,7 +16,7 @@
 #include <memory>
 #endif
 
-namespace pico_desktop::host {
+namespace pikoc_desktop::host {
 
 #if defined(_WIN32)
 
@@ -148,4 +148,4 @@ std::vector<WindowsProcessSandbox> inspect_descendants_windows(unsigned long) { 
 
 #endif
 
-}  // namespace pico_desktop::host
+}  // namespace pikoc_desktop::host

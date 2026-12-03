@@ -1,5 +1,5 @@
 {
-  "name": "pico-desktop/probes",
+  "name": "pikoc-desktop/probes",
   "version": "0.1.0",
   "entry": "src/main.pi",
   "dependencies": {}

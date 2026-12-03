@@ -1,4 +1,4 @@
-// The pico-desktop CLI (PROJECT_DESCRIPTION.md §7): create, generate, dev, test, build and package.
+// The pikoc-desktop CLI (PROJECT_DESCRIPTION.md §7): create, generate, dev, test, build and package.
 import { parseArgs } from 'node:util'
 import pkg from '../package.json' with { type: 'json' }
 import { ConfigError, type ResolvedConfig, loadConfig } from './config'
@@ -24,14 +24,14 @@ export type Command = typeof COMMANDS[number]
 
 type Handler = (args: string[], io: Output) => Promise<number>
 
-const usage = `Usage: pico-desktop <command> [options]
+const usage = `Usage: pikoc-desktop <command> [options]
 
 Commands:
   create <dir> [--id <app-id>] [--template vanilla-ts|vue-ts] [--framework <checkout>]   a new app
-  dev [--trace-ipc] [--debug]   the app with HMR; Pico edits rebuild and restart the backend in the same window
+  dev [--trace-ipc] [--debug]   the app with HMR; Pikoc edits rebuild and restart the backend in the same window
              (--debug: for a debugger attached to the backend; see the template's launch.json)
-  generate   the contracts → TypeScript and Pico
-  test [--e2e [files...] [-t pattern]]   Vitest and pico test (--e2e: the end-to-end tests, frontend/e2e/*.e2e.ts, in the
+  generate   the contracts → TypeScript and Pikoc
+  test [--e2e [files...] [-t pattern]]   Vitest and pikoc test (--e2e: the end-to-end tests, frontend/e2e/*.e2e.ts, in the
              real app; files... are Vitest file filters and -t a test name pattern: only those run)
   build      a portable bundle for this machine (dist/<name>-<version>-<target>/)
   package    that bundle as dist/<name>-<version>-<target>.tar.gz (+ .sha256), and an AppDir
@@ -59,7 +59,7 @@ const createCommand: Handler = (args, io) => {
     options: { id: { type: 'string' }, framework: { type: 'string' }, template: { type: 'string' } },
   })
   if (positionals.length !== 1) {
-    io.err('Usage: pico-desktop create <dir> [--id <app-id>] [--template vanilla-ts|vue-ts]\n  [--framework <checkout>]')
+    io.err('Usage: pikoc-desktop create <dir> [--id <app-id>] [--template vanilla-ts|vue-ts]\n  [--framework <checkout>]')
 
     return Promise.resolve(1)
   }
@@ -78,8 +78,8 @@ const say = (text: string): Handler => (_args, io) => {
 const handlers: Record<string, Handler> = {
   '-h': say(usage),
   '--help': say(usage),
-  '-V': say(`pico-desktop ${pkg.version}`),
-  '--version': say(`pico-desktop ${pkg.version}`),
+  '-V': say(`pikoc-desktop ${pkg.version}`),
+  '--version': say(`pikoc-desktop ${pkg.version}`),
   'create': createCommand,
   'dev': async (args, io) => {
     const { values } = parseArgs({ args, options: { 'trace-ipc': { type: 'boolean' }, 'debug': { type: 'boolean' } } })
@@ -99,7 +99,7 @@ const handlers: Record<string, Handler> = {
 }
 
 const unknown: Handler = ([first], io) => {
-  io.err(first === undefined ? usage : `pico-desktop: unknown command '${first}'\n\n${usage}`)
+  io.err(first === undefined ? usage : `pikoc-desktop: unknown command '${first}'\n\n${usage}`)
 
   return Promise.resolve(1)
 }
@@ -111,7 +111,7 @@ async function reportingConfigErrors(run: () => Promise<number>, io: Output): Pr
     if (!(error instanceof ConfigError)) {
       throw error
     }
-    io.err(`pico-desktop: ${error.message}`)
+    io.err(`pikoc-desktop: ${error.message}`)
 
     return 1
   }

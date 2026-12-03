@@ -1,5 +1,5 @@
 {
- "$comment": "Pico Desktop CBOR profile vectors (docs/protocol.md §3). Notation: JSON numbers are integers unless wrapped as {\"$float\": n | \"NaN\" | \"Infinity\" | \"-Infinity\" | \"-0\"}; {\"$int\": \"…\"} is an integer beyond 2^53; {\"$bytes\": \"hex\"} a byte string; {\"$map\": [[uint, value], …]} a uint-keyed map; JSON objects are text-keyed maps (in order). Hex bytes come from RFC 8949 Appendix A where it has them. `diag` is the value in a language-neutral form (integers in decimal, floats as their IEEE double bits, h'..' bytes, quoted text, maps in order) for implementations that can't read the notation.",
+ "$comment": "Pikoc Desktop CBOR profile vectors (docs/protocol.md §3). Notation: JSON numbers are integers unless wrapped as {\"$float\": n | \"NaN\" | \"Infinity\" | \"-Infinity\" | \"-0\"}; {\"$int\": \"…\"} is an integer beyond 2^53; {\"$bytes\": \"hex\"} a byte string; {\"$map\": [[uint, value], …]} a uint-keyed map; JSON objects are text-keyed maps (in order). Hex bytes come from RFC 8949 Appendix A where it has them. `diag` is the value in a language-neutral form (integers in decimal, floats as their IEEE double bits, h'..' bytes, quoted text, maps in order) for implementations that can't read the notation.",
  "roundtrip": [
   {
    "name": "0",

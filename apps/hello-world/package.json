@@ -1,8 +1,8 @@
 {
-  "name": "@pico-desktop/hello-world",
+  "name": "@pikoc-desktop/hello-world",
   "version": "0.0.0",
   "private": true,
-  "description": "The F3 vertical slice: a Vite frontend and a Pico backend talking typed CBOR through the CEF host",
+  "description": "The F3 vertical slice: a Vite frontend and a Pikoc backend talking typed CBOR through the CEF host",
   "author": "Matthias Hryniszak <padcom@gmail.com>",
   "license": "MIT",
   "type": "module",
@@ -10,18 +10,18 @@
     "generate": "node scripts/generate.mjs",
     "build": "vite build frontend",
     "build:self-test": "vite build frontend --mode self-test",
-    "backend": "cd backend && pico build --release main.pi -o ../dist/backend",
-    "backend:test": "cd backend && pico test . && pico lint .",
-    "start": "pnpm build && pnpm backend && ../../build/cef/runtime/cef-host/pico-desktop-host --app-dir=dist/frontend --app-id=dev.pico-desktop.hello-world --backend=dist/backend --capabilities=window",
-    "self-test": "pnpm build:self-test && pnpm backend && scripts/self-test.sh ../../build/cef/runtime/cef-host/pico-desktop-host",
+    "backend": "cd backend && pikoc build --release main.pi -o ../dist/backend",
+    "backend:test": "cd backend && pikoc test . && pikoc lint .",
+    "start": "pnpm build && pnpm backend && ../../build/cef/runtime/cef-host/pikoc-desktop-host --app-dir=dist/frontend --app-id=dev.pikoc-desktop.hello-world --backend=dist/backend --capabilities=window",
+    "self-test": "pnpm build:self-test && pnpm backend && scripts/self-test.sh ../../build/cef/runtime/cef-host/pikoc-desktop-host",
     "typecheck": "tsc -p frontend",
     "test": "vitest run --root frontend"
   },
   "dependencies": {
-    "@pico-desktop/communicator": "workspace:*",
-    "@pico-desktop/protocol": "workspace:*"
+    "@pikoc-desktop/communicator": "workspace:*",
+    "@pikoc-desktop/protocol": "workspace:*"
   },
   "devDependencies": {
-    "@pico-desktop/schema-tooling": "workspace:*"
+    "@pikoc-desktop/schema-tooling": "workspace:*"
   }
 }

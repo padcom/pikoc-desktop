@@ -13,9 +13,9 @@
 #include "include/wrapper/cef_closure_task.h"
 #include "include/wrapper/cef_helpers.h"
 #include "link.hpp"
-#include "pico_desktop/host/options.hpp"
+#include "pikoc_desktop/host/options.hpp"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 namespace {
 
@@ -72,4 +72,4 @@ void start_control_reader() {
   std::thread(read_commands).detach();
 }
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

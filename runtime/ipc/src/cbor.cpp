@@ -1,10 +1,10 @@
-#include "pico_desktop/ipc/cbor.hpp"
+#include "pikoc_desktop/ipc/cbor.hpp"
 
 #include <algorithm>
 #include <array>
 #include <utility>
 
-namespace pico_desktop::ipc {
+namespace pikoc_desktop::ipc {
 
 namespace {
 
@@ -604,4 +604,4 @@ std::string to_hex(std::span<const std::byte> bytes) {
   return out;
 }
 
-}  // namespace pico_desktop::ipc
+}  // namespace pikoc_desktop::ipc

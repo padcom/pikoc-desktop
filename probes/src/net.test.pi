@@ -1,4 +1,4 @@
-// Probe: TCP and UDP sockets (needed by pico-mavlink, not by the framework).
+// Probe: TCP and UDP sockets (needed by pikoc-mavlink, not by the framework).
 import { describe, it, expect } from "std/test"
 import { listen, connect, bind, Conn, NetError } from "std/net"
 

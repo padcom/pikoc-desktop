@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Unit tests for lib.sh, the helper the host's end-to-end scripts source. Each case runs in a fresh
 # bash with an empty environment and a PATH of its own: real tools linked in, fakes (uname,
-# xvfb-run, pico) written per case, and nothing else, so `timeout` and xvfb-run are absent unless
+# xvfb-run, pikoc) written per case, and nothing else, so `timeout` and xvfb-run are absent unless
 # a case adds them. No display or CEF needed.
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -108,23 +108,23 @@ fake "$withtimeout" timeout 'shift; exec "$@"'
 run "$withtimeout" 'type -t timeout'
 check "with timeout(1), it's left alone" is "$out" file
 
-# --- pd_require_pico
-run "$bin" 'pd_require_pico; echo found'
-check "no pico on the PATH: skipped" is "$code/$out" "77/skipped: no Pico compiler on the PATH"
+# --- pd_require_pikoc
+run "$bin" 'pd_require_pikoc; echo found'
+check "no pikoc on the PATH: skipped" is "$code/$out" "77/skipped: no Pikoc compiler on the PATH"
 nano=$(new_bin)
-fake "$nano" pico 'echo "GNU nano, version 7.2"'
-run "$nano" 'pd_require_pico; echo found'
-check "Debian's pico (nano) isn't the compiler" is "$code" 77
+fake "$nano" pikoc 'echo "GNU nano, version 7.2"'
+run "$nano" 'pd_require_pikoc; echo found'
+check "Debian's pikoc (nano) isn't the compiler" is "$code" 77
 compiler=$(new_bin)
-fake "$compiler" pico 'echo "pico 0.4.2"'
-run "$compiler" 'pd_require_pico; echo found'
-check "the Pico compiler is found" is "$code/$out" "0/found"
+fake "$compiler" pikoc 'echo "pikoc 0.4.2"'
+run "$compiler" 'pd_require_pikoc; echo found'
+check "the Pikoc compiler is found" is "$code/$out" "0/found"
 
 # --- pd_require_fixture
 mkdir -p "$scratch/fixture"
 run "$bin" "pd_require_fixture '$scratch/fixture'; echo found"
 check "an unbuilt fixture: skipped" is "$code/$out" \
-  "77/skipped: the fixture isn't built (pnpm --filter @pico-desktop/host-fixture build)"
+  "77/skipped: the fixture isn't built (pnpm --filter @pikoc-desktop/host-fixture build)"
 touch "$scratch/fixture/index.html"
 run "$bin" "pd_require_fixture '$scratch/fixture'; echo found"
 check "a built fixture is found" is "$code/$out" "0/found"

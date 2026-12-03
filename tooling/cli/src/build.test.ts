@@ -18,7 +18,7 @@ describe('the bundle', () => {
   it('starts the host with the app, its ID and its capabilities', () => {
     const script = launcher(config)
     expect(script.startsWith('#!/bin/sh\n')).toBe(true)
-    expect(script).toContain('exec "$here/runtime/pico-desktop-host" --app-dir="$here/app" --app-id=\'com.example.my-app\'')
+    expect(script).toContain('exec "$here/runtime/pikoc-desktop-host" --app-dir="$here/app" --app-id=\'com.example.my-app\'')
     expect(script).toContain(`--backend="$here/backend/backend" '--window-size=1024x768' '--close-grace=3000' `
       + `'--capabilities=window' "$@"`)
     expect(launcher(resolveConfig('/app', { app: { id: 'x' } }))).not.toContain('--capabilities')
@@ -34,8 +34,8 @@ describe('the launcher, run by sh', () => {
   it('passes the host exactly its arguments, whatever the title holds', () => {
     const dir = mkdtempSync(join(tmpdir(), 'pd-launcher-'))
     mkdirSync(join(dir, 'runtime'))
-    writeFileSync(join(dir, 'runtime', 'pico-desktop-host'), '#!/bin/sh\nfor a in "$@"; do echo "$a"; done\n')
-    chmodSync(join(dir, 'runtime', 'pico-desktop-host'), 0o755)
+    writeFileSync(join(dir, 'runtime', 'pikoc-desktop-host'), '#!/bin/sh\nfor a in "$@"; do echo "$a"; done\n')
+    chmodSync(join(dir, 'runtime', 'pikoc-desktop-host'), 0o755)
     const config = resolveConfig('/app', { app: { id: 'x' }, window: { title: "Bob's $HOME `app`" }, capabilities: ['window'] })
     writeFileSync(join(dir, 'app'), launcher(config))
     chmodSync(join(dir, 'app'), 0o755)

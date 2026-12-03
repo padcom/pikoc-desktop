@@ -1,5 +1,5 @@
 {
- "$comment": "Envelope vectors (docs/protocol.md §4). `envelope` uses the field names of the spec (v, k, id, n, p, err, w, e, s, d); payload values use the notation of cbor.json. Hex computed by an encoder independent of the TypeScript and Pico ones. `diag` is the decoded map in the form cbor.json describes.",
+ "$comment": "Envelope vectors (docs/protocol.md §4). `envelope` uses the field names of the spec (v, k, id, n, p, err, w, e, s, d); payload values use the notation of cbor.json. Hex computed by an encoder independent of the TypeScript and Pikoc ones. `diag` is the decoded map in the form cbor.json describes.",
  "valid": [
   {
    "name": "a request",
