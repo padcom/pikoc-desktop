@@ -14,11 +14,11 @@ commit, saying why.
 | ESLint, Vite, Vitest | 10.14.0, 8.3.6, 5.1.0 | `package.json` | pnpm; style from `@padcom/eslint-config-typescript` |
 | CMake | ≥ 3.28 (developed with 4.4.5) | `CMakeLists.txt`, `CMakePresets.json` | Kitware's `cmake-4.4.5-linux-aarch64.tar.gz` in `~/.local/opt`, SHA-256 checked against `cmake-4.4.5-SHA-256.txt` from the GitHub release |
 | C++ compiler | C++20 (developed with g++ 14.2.0) | `CMakeLists.txt` | distribution package |
-| Pikoc | 0.15.0 (CI's pin and the oldest the communicator builds with) | `toolchain.json` | see below |
+| Pikoc | 0.15.1 (CI's pin; 0.15.0 is the oldest the communicator builds with) | `toolchain.json` | see below |
 
 ### Pikoc
 
-**Pikoc 0.15.0** is what CI uses and the oldest the communicator builds with: the compiler was renamed from
+**Pikoc 0.15.1** is what CI uses (0.15.0 plus `is` narrowing an `unknown`, pikoc#417). **0.15.0** is the oldest the communicator builds with: the compiler was renamed from
 `pico` to `pikoc` (the binary, its release assets and the repository, now aplaline/pikoc), and the communicator
 takes padcom/pikoc-cbor 0.2.0, which needs it. Before it, CI used **0.10.1**: 0.10.0 plus git dependencies fetched safely from parallel `pikoc test` workers (pikoc#195; the
 communicator depends on padcom/pikoc-cbor). **0.10.0** is the oldest the communicator builds with: it takes the CBOR codec from
@@ -61,7 +61,7 @@ To try pikoc changes before a release, put a compiler built from the `pikoc` clo
 to this repository first on `PATH`: `export PATH=~/projects/padcom/pico/pikoc/target/release:$PATH`.
 
 Newer Pikoc is stricter than 0.4.1 in two ways the code handles: `TextDecoder`'s constructor
-`throws RangeError` (#26), and later declarations in a block shadow earlier uses. CI uses the 0.15.0
+`throws RangeError` (#26), and later declarations in a block shadow earlier uses. CI uses the 0.15.1
 release (`toolchain.json`'s `pikoc.minimum`; see `.github/workflows/ci.yml`): its Pikoc job, and the CEF job's `cli.dev-loop` and
 `cli.bundle`, run with it. Release archives are
 named `pikoc-<version>-<host>.tar.gz|zip` (linux-arm64, linux-x64, macos-arm64, windows-arm64,
