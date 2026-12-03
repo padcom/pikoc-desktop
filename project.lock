@@ -3,18 +3,18 @@
   "packages": [
     {
       "name": "padcom/pikoc-cbor",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "git": "https://github.com/aplaline/pikoc-cbor",
-      "ref": "tag:v0.1.0",
-      "commit": "3b9daee89a577466c800545d15584f6fcc31d8e0",
-      "hash": "sha256:1eeba5e542b2dd481582a0cde2bea230c2fc4f50d80d90e8c2598d4f9ef0f549"
+      "ref": "tag:v0.2.0",
+      "commit": "72a2f54018eb97a4175bd8db7b9faff8fddf6e7f",
+      "hash": "sha256:d70d5d6019b96c2995f8ea92663fafb82093e519a52b7666ca90bc81e9b818e3"
     },
     {
       "name": "pikoc-desktop/communicator",
       "version": "0.0.0",
       "path": "packages/communicator-pikoc",
       "dependencies": {
-        "padcom/pikoc-cbor": "padcom/pikoc-cbor@0.1.0"
+        "padcom/pikoc-cbor": "padcom/pikoc-cbor@0.2.0"
       }
     },
     {
