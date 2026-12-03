@@ -46,9 +46,7 @@ class FrameReader {
     if (this.end - s < 4) {
       return null
     }
-    const n = (this.buf.get(s) << 24) | (
-      this.buf.get(s + 1) << 16
-    ) | (this.buf.get(s + 2) << 8) | this.buf.get(s + 3)
+    const n = (this.buf.get(s) << 24) | (this.buf.get(s + 1) << 16) | (this.buf.get(s + 2) << 8) | this.buf.get(s + 3)
     if (n > MAX_FRAME) {
       panic(`frame too large: ${n}`)
     }

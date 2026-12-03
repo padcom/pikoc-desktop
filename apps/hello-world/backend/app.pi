@@ -167,9 +167,8 @@ class Bench {
 function benchEvents(params: Cbor?, sink: Sink): void throws Error {
   const p = decodeBenchParams(params ?? Cbor.Null, "$")
   // The timer runs in whole milliseconds, so only a rate that divides 1000 is the rate asked for.
-  if (p.perSecond < 1 || p.perSecond > 1000 || 1000 % (
-    p.perSecond as int
-  ) != 0 || p.count < 1 || p.bytes > 2097152) {
+  if (p.perSecond < 1 || p.perSecond > 1000 || 1000 % (p.perSecond as int) != 0 || p.count < 1 ||
+      p.bytes > 2097152) {
     throw new CommunicatorError(
       "INVALID_VALUE",
       "the benchmark wants a rate that divides 1000 (50, 100, ...), at least one event and at most 2 MiB each"

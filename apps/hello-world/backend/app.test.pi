@@ -106,9 +106,8 @@ async function asksFirst(): Promise<void> throws Error {
   no.p = encodeConfirmResponse(ConfirmResponse { ok: false })
   await f.send(no)
   const answer = await f.next()
-  expect(
-    answer.id == 1 && decodeGreeting(answer.p ?? Cbor.Null, "$").message == "Maybe later, Ada."
-  ).toBe(true)
+  expect(answer.id == 1 &&
+      decodeGreeting(answer.p ?? Cbor.Null, "$").message == "Maybe later, Ada.").toBe(true)
 }
 
 async function ticks(): Promise<void> throws Error {
@@ -146,9 +145,8 @@ async function benchEventsArrive(): Promise<void> throws Error {
     expect(e.k == "event" && e.n == "bench.events" && e.s == accepted.s).toBe(true)
     expect(event.n as int).toBe(want)
     expect(event.data.length).toBe(100)
-    expect(
-      (event.sentAt as int) >= before && (event.sentAt as int) <= (Date.now() as int)
-    ).toBe(true)
+    expect((event.sentAt as int) >= before &&
+        (event.sentAt as int) <= (Date.now() as int)).toBe(true)
   }
   // The timer ended by itself, before anyone unsubscribed: after a pause (60 intervals), the first
   // thing to arrive for a new request is that request's own event, not one more of the load. (A
