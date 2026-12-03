@@ -1,12 +1,12 @@
 # hello-world
 
-The F3 vertical slice: a Vite + TypeScript frontend and a compiled Pico backend. They talk typed CBOR through the CEF host, with no MAVLink involved.
+The F3 vertical slice: a Vite + TypeScript frontend and a compiled Pikoc backend. They talk typed CBOR through the CEF host, with no MAVLink involved.
 
 | | |
 |---|---|
 | `contracts/hello.cddl` | the contract (ADR-0005), the single source of truth |
 | `frontend/src/generated/hello.ts` | generated types, validators, `Services` and the Communicator's `validate` hook |
-| `backend/generated/hello.pi` | generated Pico structs, decoders and encoders |
+| `backend/generated/hello.pi` | generated Pikoc structs, decoders and encoders |
 | `frontend/src/app.ts` | the app's logic, without the DOM, unit-tested against a scripted backend (`app.test.ts`) |
 | `frontend/src/view.ts` | the page (it asks in an in-page panel, never a native dialog) |
 | `frontend/src/self-test.ts` | the end-to-end checks, compiled only into `--mode self-test` builds |
@@ -15,26 +15,26 @@ The F3 vertical slice: a Vite + TypeScript frontend and a compiled Pico backend.
 
 ## What it shows
 
-- **A button → typed RPC → a Pico handler → the response → the UI.** `greeting.hello` returns `{message, count}`.
-- **A call from Pico to a TypeScript handler.** `greeting.ask` calls `ui.confirm` in the window that asked, before it answers.
+- **A button → typed RPC → a Pikoc handler → the response → the UI.** `greeting.hello` returns `{message, count}`.
+- **A call from Pikoc to a TypeScript handler.** `greeting.ask` calls `ui.confirm` in the window that asked, before it answers.
 - **A one-way event.** After each greeting the backend emits `greeting.greeted`, and the count on the page comes from it.
 - **A managed subscription.** `clock.ticks` ticks every `intervalMs`. After a backend restart it re-subscribes by itself, with nothing replayed.
-- **Native services from Pico.** `window.retitle` sets the window title through the host and reads it back. The app declares only the `window` capability, so `files.pick`, which needs `dialogs`, is refused with `NOT_ALLOWED`.
+- **Native services from Pikoc.** `window.retitle` sets the window title through the host and reads it back. The app declares only the `window` capability, so `files.pick`, which needs `dialogs`, is refused with `NOT_ALLOWED`.
 - **Typed errors.**
   - `EMPTY_NAME` comes from the handler.
-  - `INVALID_PAYLOAD` comes from the generated Pico decoder, and from the TS validators for answers that break the contract.
+  - `INVALID_PAYLOAD` comes from the generated Pikoc decoder, and from the TS validators for answers that break the contract.
   - `UNKNOWN_METHOD` is returned for names nobody registered.
 
 ## Run it
 
-Run these from this directory. They need the CEF host built (`pnpm cef` at the root) and pico ≥ 0.4.3 on the `PATH`.
+Run these from this directory. They need the CEF host built (`pnpm cef` at the root) and pikoc ≥ 0.4.3 on the `PATH`.
 
 ```sh
 pnpm generate     # after changing contracts/hello.cddl
 pnpm start        # build the frontend and the backend, open the window
 pnpm self-test    # the end-to-end test in a real window (also a ctest: hello-world.self-test)
 pnpm test         # frontend unit tests (Vitest)
-pnpm backend:test # backend tests and lint (pico)
+pnpm backend:test # backend tests and lint (pikoc)
 ```
 
 The self-test runs the real host, the real backend and the real page. It checks:
@@ -43,4 +43,4 @@ The self-test runs the real host, the real backend and the real page. It checks:
 - the renderer sandbox;
 - that the backend exits by itself when the window closes, and that no process outlives the host (`scripts/self-test.sh`).
 
-The backend scripts pass absolute paths to `pico build` and `pico test`. A bare file name inside a workspace member misses the workspace (pico-lang #93).
+The backend scripts pass absolute paths to `pikoc build` and `pikoc test`. A bare file name inside a workspace member misses the workspace (pikoc #93).

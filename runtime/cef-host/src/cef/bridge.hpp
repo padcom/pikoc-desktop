@@ -1,4 +1,4 @@
-// The renderer side of the native bridge: `window.picoDesktop`, injected only into frames the
+// The renderer side of the native bridge: `window.pikocDesktop`, injected only into frames the
 // policy trusts (the app's origin, main frame), and removed with the context. It carries protocol
 // envelopes as ArrayBuffers: `send(buffer)` and `onmessage(buffer, liveContexts)`.
 #pragma once
@@ -8,9 +8,9 @@
 #include <string>
 
 #include "include/cef_v8.h"
-#include "pico_desktop/host/policy.hpp"
+#include "pikoc_desktop/host/policy.hpp"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 class RendererBridge {
  public:
@@ -47,4 +47,4 @@ class RendererBridge {
   bool ack_scheduled_ = false;
 };
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

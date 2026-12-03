@@ -1,4 +1,4 @@
-// Building the Pico backend. A build goes to a temporary file that replaces the backend only once
+// Building the Pikoc backend. A build goes to a temporary file that replaces the backend only once
 // it succeeded, so a broken edit leaves the running backend (and the next restart) alone.
 import { mkdirSync, renameSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -13,7 +13,7 @@ import { capture } from './processes'
  * @returns the executable's path
  */
 export function devBackend(config: ResolvedConfig): string {
-  return join(config.root, '.pico-desktop', 'dev', 'backend')
+  return join(config.root, '.pikoc-desktop', 'dev', 'backend')
 }
 
 /**
@@ -27,9 +27,9 @@ export function devBackend(config: ResolvedConfig): string {
 export async function buildBackend(config: ResolvedConfig, out: string, io: Output): Promise<boolean> {
   mkdirSync(dirname(out), { recursive: true })
   const next = `${out}.next`
-  const { code, output } = await capture('pico', ['build', config.backend.entry, '-o', next], config.backend.root)
+  const { code, output } = await capture('pikoc', ['build', config.backend.entry, '-o', next], config.backend.root)
   if (code !== 0) {
-    output.trimEnd().split('\n').forEach(line => io.err(`pico │ ${line}`))
+    output.trimEnd().split('\n').forEach(line => io.err(`pikoc │ ${line}`))
 
     return false
   }

@@ -17,13 +17,13 @@
 #include <unistd.h>
 #endif
 
-#include "pico_desktop/host/temp_dir.hpp"
+#include "pikoc_desktop/host/temp_dir.hpp"
 
 namespace fs = std::filesystem;
-using pico_desktop::host::make_private_temp_dir;
-using pico_desktop::host::process_alive;
-using pico_desktop::host::remove_ended_instances;
-using pico_desktop::host::remove_temp_dir;
+using pikoc_desktop::host::make_private_temp_dir;
+using pikoc_desktop::host::process_alive;
+using pikoc_desktop::host::remove_ended_instances;
+using pikoc_desktop::host::remove_temp_dir;
 using namespace std::chrono_literals;
 
 static int failures = 0;

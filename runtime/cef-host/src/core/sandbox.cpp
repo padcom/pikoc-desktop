@@ -1,4 +1,4 @@
-#include "pico_desktop/host/sandbox.hpp"
+#include "pikoc_desktop/host/sandbox.hpp"
 
 #if defined(__linux__)
 #include <sched.h>
@@ -16,7 +16,7 @@
 #include <map>
 #include <sstream>
 
-namespace pico_desktop::host {
+namespace pikoc_desktop::host {
 
 namespace {
 
@@ -256,4 +256,4 @@ std::string sandbox_unavailable_message(const std::string& helper) {
          "(see docs/platform-linux.md)";
 }
 
-}  // namespace pico_desktop::host
+}  // namespace pikoc_desktop::host

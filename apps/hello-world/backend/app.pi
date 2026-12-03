@@ -1,7 +1,15 @@
 // The hello-world backend: greets (counting greetings), asks the frontend before greeting when
-// told to, tells the window after each greeting, and publishes a clock. Pico 0.4 has no async
+// told to, tells the window after each greeting, and publishes a clock. Pikoc 0.4 has no async
 // closures, so handlers are named async functions sharing the module's state.
-import { Cbor, Communicator, CommunicatorError, Host, RequestContext, Sink, Transport } from "pico-desktop/communicator"
+import {
+  Cbor,
+  Communicator,
+  CommunicatorError,
+  Host,
+  RequestContext,
+  Sink,
+  Transport
+} from "pikoc-desktop/communicator"
 import {
   BenchEvent,
   BytesEcho,
@@ -67,7 +75,11 @@ async function greet(name: string, window: u64?): Promise<Greeting> throws Error
   }
   state.greetings += 1
   const greeting = Greeting { message: `Hello, ${trimmed}!`, count: state.greetings }
-  await communicator().emit("greeting.greeted", encodeGreeted(Greeted { name: trimmed, count: greeting.count }), window)
+  await communicator().emit(
+    "greeting.greeted",
+    encodeGreeted(Greeted { name: trimmed, count: greeting.count }),
+    window
+  )
   return greeting
 }
 
@@ -80,7 +92,10 @@ async function hello(payload: Cbor?, ctx: RequestContext): Promise<Cbor?> throws
 async function ask(payload: Cbor?, ctx: RequestContext): Promise<Cbor?> throws Error {
   const request = decodeHelloRequest(payload ?? Cbor.Null, "$")
   const question = encodeConfirmRequest(ConfirmRequest { question: `Say hello to ${request.name}?` })
-  const answer = decodeConfirmResponse((await communicator().request("ui.confirm", question, ctx.window)) ?? Cbor.Null, "$")
+  const answer = decodeConfirmResponse(
+    (await communicator().request("ui.confirm", question, ctx.window)) ?? Cbor.Null,
+    "$"
+  )
   if (!answer.ok) {
     return encodeGreeting(Greeting { message: `Maybe later, ${request.name}.`, count: state.greetings })
   }
@@ -107,15 +122,21 @@ async function pick(_payload: Cbor?, _ctx: RequestContext): Promise<Cbor?> throw
   encodePicked(Picked { paths: await host().openFile() })
 }
 
-/// Gives the bytes back, with how many there were and their sum modulo 2^32, counted here in Pico:
-/// proof of what arrived, byte for byte (a byte string is bytes in Pico, not text).
+/// Gives the bytes back, with how many there were and their sum modulo 2^32, counted here in Pikoc:
+/// proof of what arrived, byte for byte (a byte string is bytes in Pikoc, not text).
 async function echoBytes(payload: Cbor?, _ctx: RequestContext): Promise<Cbor?> throws Error {
   const request = decodeBytesMessage(payload ?? Cbor.Null, "$")
   let sum: int = 0
   for (let i = 0; i < request.data.length; i++) {
     sum += request.data.get(i) as int
   }
-  encodeBytesEcho(BytesEcho { data: request.data, length: request.data.length as u32, sum: (sum % 4294967296) as u32 })
+  encodeBytesEcho(
+    BytesEcho {
+      data: request.data,
+      length: request.data.length as u32,
+      sum: (sum % 4294967296) as u32
+    }
+  )
 }
 
 /// The benchmark's load (docs/ipc-benchmark.md): `count` events, `perSecond` each second, each with
@@ -146,8 +167,13 @@ class Bench {
 function benchEvents(params: Cbor?, sink: Sink): void throws Error {
   const p = decodeBenchParams(params ?? Cbor.Null, "$")
   // The timer runs in whole milliseconds, so only a rate that divides 1000 is the rate asked for.
-  if (p.perSecond < 1 || p.perSecond > 1000 || 1000 % (p.perSecond as int) != 0 || p.count < 1 || p.bytes > 2097152) {
-    throw new CommunicatorError("INVALID_VALUE", "the benchmark wants a rate that divides 1000 (50, 100, ...), at least one event and at most 2 MiB each")
+  if (p.perSecond < 1 || p.perSecond > 1000 || 1000 % (
+    p.perSecond as int
+  ) != 0 || p.count < 1 || p.bytes > 2097152) {
+    throw new CommunicatorError(
+      "INVALID_VALUE",
+      "the benchmark wants a rate that divides 1000 (50, 100, ...), at least one event and at most 2 MiB each"
+    )
   }
   const bench = new Bench(sink, p.count, p.bytes as int)
   bench.timer = setInterval(() => bench.tick(), (1000 / p.perSecond) as int)

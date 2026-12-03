@@ -1,8 +1,8 @@
 /**
  * The TypeScript side of the Communicator: typed string-keyed RPC, events and managed
- * subscriptions to the Pico backend (docs/protocol.md, docs/architecture.md).
+ * subscriptions to the Pikoc backend (docs/protocol.md, docs/architecture.md).
  */
-export { PROTOCOL_VERSION } from '@pico-desktop/protocol'
+export { PROTOCOL_VERSION } from '@pikoc-desktop/protocol'
 
 export {
   type CommunicatorOptions,

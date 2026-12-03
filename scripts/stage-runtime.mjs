@@ -1,9 +1,9 @@
 // Stages the host runtime for this machine's target (linux-arm64, linux-x64, darwin-arm64):
 // `cmake --install` of the CEF build, the Linux shared libraries stripped (libcef.so: 2.5 GB with
-// debug info, 280 MB without; macOS: the app bundle pico-desktop-host.app as built, not touched),
+// debug info, 280 MB without; macOS: the app bundle pikoc-desktop-host.app as built, not touched),
 // every file hashed into runtime.json, then archived:
-//   build/runtime/pico-desktop-runtime-<version>-<target>/            (the runtime)
-//   build/runtime/pico-desktop-runtime-<version>-<target>.tar.gz      (+ .sha256)
+//   build/runtime/pikoc-desktop-runtime-<version>-<target>/            (the runtime)
+//   build/runtime/pikoc-desktop-runtime-<version>-<target>.tar.gz      (+ .sha256)
 // Usage: node scripts/stage-runtime.mjs [--no-archive]
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -19,9 +19,9 @@ if (!target) {
   throw new Error(`no runtime staging for ${process.platform}-${process.arch} yet`)
 }
 
-const version = /project\(pico_desktop_runtime\s+VERSION\s+([\d.]+)/u.exec(readFileSync(join(root, 'CMakeLists.txt'), 'utf8'))[1]
+const version = /project\(pikoc_desktop_runtime\s+VERSION\s+([\d.]+)/u.exec(readFileSync(join(root, 'CMakeLists.txt'), 'utf8'))[1]
 const toolchain = JSON.parse(readFileSync(join(root, 'toolchain.json'), 'utf8'))
-const name = `pico-desktop-runtime-${version}-${target}`
+const name = `pikoc-desktop-runtime-${version}-${target}`
 const out = join(root, 'build', 'runtime')
 const dir = join(out, name)
 
@@ -49,13 +49,13 @@ for (const lib of process.platform === 'linux' ? files(dir).filter(f => /\.so(\.
 
 const sha256 = path => createHash('sha256').update(readFileSync(path)).digest('hex')
 const manifest = {
-  name: 'pico-desktop-runtime',
+  name: 'pikoc-desktop-runtime',
   version,
   target,
-  host: 'pico-desktop-host',
+  host: 'pikoc-desktop-host',
   cef: { version: toolchain.cef.version, chromium: toolchain.cef.chromium },
   protocol: 1,
-  pico: { minimum: toolchain.pico.minimum },
+  pikoc: { minimum: toolchain.pikoc.minimum },
   files: Object.fromEntries(files(dir).sort().map(f => [relative(dir, f), sha256(f)])),
 }
 writeFileSync(join(dir, 'runtime.json'), `${JSON.stringify(manifest, null, 2)}\n`)

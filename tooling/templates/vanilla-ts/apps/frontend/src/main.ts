@@ -1,18 +1,18 @@
 import './style.css'
-import { type NativeBridge, bridgeTransport } from '@pico-desktop/communicator'
+import { type NativeBridge, bridgeTransport } from '@pikoc-desktop/communicator'
 import { App } from './app'
 import { mockBackend } from './mock-backend'
 
 declare global {
   interface Window {
-    picoDesktop?: NativeBridge
+    pikocDesktop?: NativeBridge
   }
 }
 
 const byId = (id: string) => document.getElementById(id)!
 
-// In Pico Desktop the native bridge; in a plain browser (`pnpm ui`) the mock backend.
-const bridge = window.picoDesktop
+// In Pikoc Desktop the native bridge; in a plain browser (`pnpm ui`) the mock backend.
+const bridge = window.pikocDesktop
 const app = new App(bridge ? bridgeTransport(bridge) : mockBackend(), {
   state: state => { byId('state').textContent = bridge ? state : `${state} (mock backend)` },
   message: text => { byId('message').textContent = text },

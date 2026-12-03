@@ -1,5 +1,5 @@
-import { type Transport, memoryTransportPair } from '@pico-desktop/communicator'
-import { decodeEnvelope, encodeEnvelope } from '@pico-desktop/protocol'
+import { type Transport, memoryTransportPair } from '@pikoc-desktop/communicator'
+import { decodeEnvelope, encodeEnvelope } from '@pikoc-desktop/protocol'
 import { describe, expect, it } from 'vitest'
 import { effectScope } from 'vue'
 import { useBackend } from './backend'
@@ -36,9 +36,9 @@ describe('useBackend', () => {
   it('greets and reports the connection', async () => {
     const scope = effectScope()
     const backend = scope.run(() => useBackend(mockBackend()))!
-    await backend.greet('Pico')
+    await backend.greet('Pikoc')
 
-    expect(backend.message.value).toBe('Hello, Pico! (from the mock backend)')
+    expect(backend.message.value).toBe('Hello, Pikoc! (from the mock backend)')
     await sleep(10)
     expect(backend.state.value).toBe('ready')
     scope.stop()

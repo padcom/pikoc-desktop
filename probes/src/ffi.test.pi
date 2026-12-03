@@ -1,11 +1,11 @@
-// Probe: C interop needed by pico-serialport (termios) — verified on Linux only.
+// Probe: C interop needed by pikoc-serialport (termios) — verified on Linux only.
 //
-// WORKAROUND (pico 0.4.0): `ptr.of(u8.buffer)` addresses the ArrayBuffer GC
+// WORKAROUND (pikoc 0.4.0): `ptr.of(u8.buffer)` addresses the ArrayBuffer GC
 // object ({class, handle, byteLength}), NOT its bytes — passing it to C
 // corrupts memory (segfault seen). And `int as ptr<T>` is rejected (E0305).
 // So buffers cross the FFI as their byte address (`usize`), taken from the
 // internal `ArrayBuffer.__handle` field (a calloc'd pointer) + byteOffset.
-// Upstream: https://github.com/padcom/pico-lang/issues/83
+// Upstream: https://github.com/aplaline/pikoc/issues/83
 import { describe, it, expect } from "std/test"
 import * as t from "c:termios.h"
 import * as u from "c:unistd.h"

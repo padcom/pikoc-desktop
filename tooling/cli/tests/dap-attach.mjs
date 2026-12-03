@@ -1,4 +1,4 @@
-// A debugger client for debug-attach.sh, in VS Code's place: it starts `pico dap`, asks it to
+// A debugger client for debug-attach.sh, in VS Code's place: it starts `pikoc dap`, asks it to
 // attach to the next process started from <backend> (what the template's "Debug the backend"
 // does), sets a breakpoint at <source>:<line>, and when the backend stops there checks the
 // frame and evaluates <expression> (whose value must contain <expected>). Then it continues and detaches,
@@ -10,7 +10,7 @@ import { spawn } from 'node:child_process'
 const [backend, source, line, expression, expected] = process.argv.slice(2)
 const TIMEOUT_MS = 120_000
 
-const adapter = spawn('pico', ['dap'], { stdio: ['pipe', 'pipe', 'inherit'] })
+const adapter = spawn('pikoc', ['dap'], { stdio: ['pipe', 'pipe', 'inherit'] })
 let buffer = Buffer.alloc(0)
 let seq = 0
 const waiting = []
@@ -22,7 +22,7 @@ function fail(message) {
   process.exit(1)
 }
 setTimeout(() => fail('timed out'), TIMEOUT_MS).unref()
-adapter.on('exit', code => waiting.length > 0 && fail(`pico dap exited (${code})`))
+adapter.on('exit', code => waiting.length > 0 && fail(`pikoc dap exited (${code})`))
 
 adapter.stdout.on('data', (chunk) => {
   buffer = Buffer.concat([buffer, chunk])
@@ -84,7 +84,7 @@ async function request(command, args) {
 
 const event = name => next(m => m.type === 'event' && m.event === name)
 
-await request('initialize', { adapterID: 'pico', linesStartAt1: true, columnsStartAt1: true, pathFormat: 'path' })
+await request('initialize', { adapterID: 'pikoc', linesStartAt1: true, columnsStartAt1: true, pathFormat: 'path' })
 const attach = send('attach', { program: backend, waitFor: true })
 console.log('dap: attaching')
 await event('initialized')

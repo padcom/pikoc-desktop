@@ -2,7 +2,7 @@
 # Without unprivileged user namespaces (and no setuid helper) the host refuses to start, saying
 # why and how to enable them, and never starts Chromium unsandboxed. Simulated without root:
 # inside a user namespace whose user.max_user_namespaces is 0, no nested one can be created.
-# Usage: no-userns.sh <pico-desktop-host> <fixture dist>. Exit 77 where unshare can't do that.
+# Usage: no-userns.sh <pikoc-desktop-host> <fixture dist>. Exit 77 where unshare can't do that.
 set -uo pipefail
 host=$1 fixture=$2
 source "$(dirname "$0")/lib.sh"

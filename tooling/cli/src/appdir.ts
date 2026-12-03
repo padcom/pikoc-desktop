@@ -1,6 +1,6 @@
 // The AppImage's directory (an AppDir, https://docs.appimage.org): the bundle, plus AppRun (the
 // launcher), a .desktop entry and an icon. `package` makes it next to the bundle and, when
-// `appimagetool` is on the PATH (or $PICO_DESKTOP_APPIMAGETOOL names it), squashes it into
+// `appimagetool` is on the PATH (or $PIKOC_DESKTOP_APPIMAGETOOL names it), squashes it into
 // <name>-<version>-<arch>.AppImage. The CLI downloads nothing for this.
 import { chmodSync, copyFileSync, cpSync, existsSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { basename, dirname, extname, join } from 'node:path'

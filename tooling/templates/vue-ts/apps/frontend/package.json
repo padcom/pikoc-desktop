@@ -11,8 +11,8 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@pico-desktop/communicator": "{{dep:communicator}}",
-    "@pico-desktop/protocol": "{{dep:protocol}}",
+    "@pikoc-desktop/communicator": "{{dep:communicator}}",
+    "@pikoc-desktop/protocol": "{{dep:protocol}}",
     "vue": "3.5.45"
   },
   "devDependencies": {

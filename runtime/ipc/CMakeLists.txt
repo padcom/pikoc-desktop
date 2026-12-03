@@ -12,8 +12,8 @@ target_link_libraries(pd_ipc_cbor_test PRIVATE pd_ipc)
 pd_warnings(pd_ipc_cbor_test)
 add_test(NAME ipc.cbor COMMAND pd_ipc_cbor_test ${PROJECT_SOURCE_DIR}/packages/protocol/vectors)
 
-# The IPC benchmark (ADR-0004): needs the Pico echo backend
-# (`pico build --release packages/communicator-pico/bench/echo.pi -o build/bench/echo`).
+# The IPC benchmark (ADR-0004): needs the Pikoc echo backend
+# (`pikoc build --release packages/communicator-pikoc/bench/echo.pi -o build/bench/echo`).
 if(NOT WIN32)  # POSIX (it compares pipes with Unix-domain sockets)
   add_executable(pd_ipc_bench bench/ipc_bench.cpp)
   target_link_libraries(pd_ipc_bench PRIVATE pd_ipc)
@@ -38,7 +38,7 @@ target_link_libraries(pd_ipc_fuzz_test PRIVATE pd_ipc)
 pd_warnings(pd_ipc_fuzz_test)
 add_test(NAME ipc.fuzz COMMAND pd_ipc_fuzz_test)
 
-# A soak of the Pico side: 600 × 1 MiB echoes, the backend's peak memory bounded (needs pico and
+# A soak of the Pikoc side: 600 × 1 MiB echoes, the backend's peak memory bounded (needs pikoc and
 # the built protocol package; skipped otherwise).
 if(NOT WIN32)  # a bash script
   add_test(NAME ipc.soak COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tests/soak.sh)

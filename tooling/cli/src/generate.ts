@@ -1,12 +1,12 @@
-// `pico-desktop generate`: the contracts → the frontend's TypeScript and the backend's Pico. A
+// `pikoc-desktop generate`: the contracts → the frontend's TypeScript and the backend's Pikoc. A
 // file is only written when it changes, so watchers don't rebuild for nothing.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, relative } from 'node:path'
-import { generatePico, generateTypeScript, readCddl } from '@pico-desktop/schema-tooling'
+import { generatePikoc, generateTypeScript, readCddl } from '@pikoc-desktop/schema-tooling'
 import type { ContractConfig, ResolvedConfig } from './config'
 
-/** Where the generated Pico code finds the runtime: communicator-pico, as a package. */
-export const PICO_RUNTIME = 'pico-desktop/communicator'
+/** Where the generated Pikoc code finds the runtime: communicator-pikoc, as a package. */
+export const PIKOC_RUNTIME = 'pikoc-desktop/communicator'
 
 function writeIfChanged(path: string, text: string): boolean {
   if (existsSync(path) && readFileSync(path, 'utf8') === text) {
@@ -23,7 +23,7 @@ function generateOne(root: string, c: ContractConfig): string[] {
   const source = relative(root, c.source)
   const outputs: [string, string][] = [
     [c.typescript, generateTypeScript(contract)],
-    [c.pico, generatePico(contract, { source, runtime: PICO_RUNTIME, dispatchers: false })],
+    [c.pikoc, generatePikoc(contract, { source, runtime: PIKOC_RUNTIME, dispatchers: false })],
   ]
 
   return outputs.filter(([path, text]) => writeIfChanged(path, text)).map(([path]) => relative(root, path))

@@ -1,6 +1,6 @@
 // Payloads for the ADR-0005 experiment contract: valid and invalid ones per type. The TypeScript
-// validators and the generated Pico decoders must both accept exactly the valid ones.
-import type { CborValue } from '@pico-desktop/protocol'
+// validators and the generated Pikoc decoders must both accept exactly the valid ones.
+import type { CborValue } from '@pikoc-desktop/protocol'
 
 export interface Case {
   name: string

@@ -1,8 +1,8 @@
-#include "pico_desktop/host/exit_code.hpp"
+#include "pikoc_desktop/host/exit_code.hpp"
 
 #include <cstdio>
 
-namespace pico_desktop::host {
+namespace pikoc_desktop::host {
 
 std::string describe_windows_exit_code(std::uint32_t code) {
   if (code == windows_killed_exit_code) {
@@ -16,4 +16,4 @@ std::string describe_windows_exit_code(std::uint32_t code) {
   return "exit code " + std::to_string(code);
 }
 
-}  // namespace pico_desktop::host
+}  // namespace pikoc_desktop::host

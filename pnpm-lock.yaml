@@ -204,22 +204,22 @@ importers:
 
   apps/hello-world:
     dependencies:
-      '@pico-desktop/communicator':
+      '@pikoc-desktop/communicator':
         specifier: workspace:*
         version: link:../../packages/communicator-ts
-      '@pico-desktop/protocol':
+      '@pikoc-desktop/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
     devDependencies:
-      '@pico-desktop/schema-tooling':
+      '@pikoc-desktop/schema-tooling':
         specifier: workspace:*
         version: link:../../packages/schema-tooling
 
-  packages/communicator-pico: {}
+  packages/communicator-pikoc: {}
 
   packages/communicator-ts:
     dependencies:
-      '@pico-desktop/protocol':
+      '@pikoc-desktop/protocol':
         specifier: workspace:*
         version: link:../protocol
 
@@ -235,19 +235,19 @@ importers:
         specifier: 0.23.0
         version: 0.23.0
     devDependencies:
-      '@pico-desktop/protocol':
+      '@pikoc-desktop/protocol':
         specifier: workspace:*
         version: link:../protocol
 
   tests/host-fixture:
     dependencies:
-      '@pico-desktop/protocol':
+      '@pikoc-desktop/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
 
   tooling/cli:
     dependencies:
-      '@pico-desktop/schema-tooling':
+      '@pikoc-desktop/schema-tooling':
         specifier: workspace:*
         version: link:../../packages/schema-tooling
 

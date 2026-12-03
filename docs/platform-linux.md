@@ -5,7 +5,7 @@ Verified on Debian 13 (trixie), Linux 6.12, arm64, X11, CEF 156.0.15 (2026-11-06
 ## Building
 
 ```sh
-pnpm cef:fetch        # downloads and verifies the pinned CEF (toolchain.json) into ~/.cache/pico-desktop/cef
+pnpm cef:fetch        # downloads and verifies the pinned CEF (toolchain.json) into ~/.cache/pikoc-desktop/cef
 pnpm cef              # configure (preset `cef`), build, build the fixture, ctest (including the self-tests)
 ```
 

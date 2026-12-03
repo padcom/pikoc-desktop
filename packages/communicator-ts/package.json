@@ -1,8 +1,8 @@
 {
-  "name": "@pico-desktop/communicator",
+  "name": "@pikoc-desktop/communicator",
   "version": "0.0.0",
   "private": true,
-  "description": "TypeScript Communicator: typed RPC, events and subscriptions to the Pico backend",
+  "description": "TypeScript Communicator: typed RPC, events and subscriptions to the Pikoc backend",
   "author": "Matthias Hryniszak <padcom@gmail.com>",
   "license": "MIT",
   "type": "module",
@@ -22,6 +22,6 @@
     "test": "vitest run --root ."
   },
   "dependencies": {
-    "@pico-desktop/protocol": "workspace:*"
+    "@pikoc-desktop/protocol": "workspace:*"
   }
 }

@@ -1,0 +1,37 @@
+// CBOR (RFC 8949) restricted to the Pikoc Desktop profile (docs/protocol.md §3): definite lengths,
+// no tags, simple values false/true/null, text-keyed maps in payloads (uint-keyed in envelopes),
+// no duplicate keys, bounded nesting. Encoding uses the preferred serialization; the bytes match
+// the TypeScript codec's for the same value (packages/protocol/vectors).
+//
+// The codec is padcom/pikoc-cbor's, with its PIKOC_DESKTOP preset: this module fixes the options, so
+// what crosses the protocol can't be anything else.
+import {
+  Cbor,
+  CborError,
+  PIKOC_DESKTOP,
+  decode as decodeWith,
+  diagnostic as diagnosticWith,
+  encode as encodeWith,
+  integer,
+} from "padcom/pikoc-cbor"
+
+export { Cbor, CborError, integer }
+
+/// The deepest nesting of arrays and maps a message may have.
+export const MAX_DEPTH: int = PIKOC_DESKTOP.maxDepth ?? 32
+
+/// Encodes `v` with the preferred serialization.
+export function encode(v: Cbor): Uint8Array throws CborError {
+  return encodeWith(v, PIKOC_DESKTOP)
+}
+
+/// Decodes one complete CBOR item that follows the profile.
+export function decode(bytes: Uint8Array): Cbor throws CborError {
+  return decodeWith(bytes, PIKOC_DESKTOP)
+}
+
+/// `v` in the language-neutral form the test vectors use (`diag`): integers in decimal, floats as
+/// their IEEE double bits (NaN canonical), `h'..'` bytes, quoted text, maps in order.
+export function diagnostic(v: Cbor): string {
+  return diagnosticWith(v, { floatBits: true })
+}

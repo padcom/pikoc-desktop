@@ -16,7 +16,7 @@ async function roundTrip(): Promise<Outcome> {
 
 async function main() {
   await runInOrder([
-    ['bridge again after navigation', () => typeof window.picoDesktop === 'object' || 'no bridge'],
+    ['bridge again after navigation', () => typeof window.pikocDesktop === 'object' || 'no bridge'],
     ['bridge round trip after navigation', roundTrip],
     ['the previous page\'s context was released', () => {
       const contexts = inbox.find(r => r.envelope.id === 1)?.liveContexts

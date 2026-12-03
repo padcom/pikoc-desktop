@@ -10,10 +10,10 @@
 #include <string>
 #include <vector>
 
-#include "pico_desktop/ipc/cbor.hpp"
-#include "pico_desktop/ipc/value.hpp"
+#include "pikoc_desktop/ipc/cbor.hpp"
+#include "pikoc_desktop/ipc/value.hpp"
 
-using namespace pico_desktop::ipc;
+using namespace pikoc_desktop::ipc;
 using Bytes = std::vector<std::byte>;
 
 static int failures = 0;

@@ -1,7 +1,7 @@
-// A soak test of the Pico side of the link (needs Node and a built protocol package): N
+// A soak test of the Pikoc side of the link (needs Node and a built protocol package): N
 // sequential echo requests of SIZE bytes to the compiled echo backend
-// (packages/communicator-pico/bench/echo.pi), then the backend's peak resident memory, which must
-// stay under LIMIT_KB. A runtime that keeps per-message state (pico-lang #97: the event loop's io
+// (packages/communicator-pikoc/bench/echo.pi), then the backend's peak resident memory, which must
+// stay under LIMIT_KB. A runtime that keeps per-message state (pikoc #97: the event loop's io
 // map kept every read's chunk) grows with N and fails this.
 // Usage: node soak.mjs <echo> [n=600] [size=1048576] [limitKb=153600]
 import { execFileSync, spawn } from 'node:child_process'

@@ -13,13 +13,13 @@
 #include "include/cef_application_mac.h"
 #include "include/wrapper/cef_library_loader.h"
 
-@interface PicoDesktopApplication : NSApplication <CefAppProtocol> {
+@interface PikocDesktopApplication : NSApplication <CefAppProtocol> {
  @private
   BOOL handlingSendEvent_;
 }
 @end
 
-@implementation PicoDesktopApplication
+@implementation PikocDesktopApplication
 - (BOOL)isHandlingSendEvent {
   return handlingSendEvent_;
 }
@@ -33,7 +33,7 @@
 // Cmd+Q (or the Dock's Quit): close the window the orderly way, as its close button does; the
 // message loop ends once it's gone.
 - (void)terminate:(id)sender {
-  pico_desktop::host::cef::close_app_window();
+  pikoc_desktop::host::cef::close_app_window();
 }
 @end
 
@@ -43,7 +43,7 @@ int main(int argc, char* argv[]) {
     return 1;
   }
   @autoreleasepool {
-    [PicoDesktopApplication sharedApplication];
-    return pico_desktop::host::cef::run_browser(argc, argv);
+    [PikocDesktopApplication sharedApplication];
+    return pikoc_desktop::host::cef::run_browser(argc, argv);
   }
 }

@@ -1,5 +1,5 @@
 ; The app's contract (CDDL, RFC 8610): methods, events and subscriptions, and their types.
-; `pico-desktop generate` turns it into apps/frontend/src/generated/app.ts and
+; `pikoc-desktop generate` turns it into apps/frontend/src/generated/app.ts and
 ; apps/backend/generated/app.pi.
 services = {
   "greeting.hello": ["method", hello-request, greeting],

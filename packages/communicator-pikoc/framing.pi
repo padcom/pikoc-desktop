@@ -1,0 +1,56 @@
+// Framing for byte streams (docs/protocol.md §2): a u32 big-endian length, then the message.
+// The reader accepts any chunking and checks the limit before buffering. It is std/streams'
+// framing; this module adds the protocol's limits and reports failures as `ProtocolError`s.
+import { FrameError, FrameReader as Frames, encodeFrame as frame } from "std/streams"
+import { ProtocolError } from "./envelope"
+
+export { FRAME_HEADER_BYTES } from "std/streams"
+
+export const DEFAULT_MAX_MESSAGE_BYTES: int = 4 * 1024 * 1024
+
+export const ABSOLUTE_MAX_MESSAGE_BYTES: int = 16 * 1024 * 1024
+
+/// The protocol's error for a frame std/streams refused.
+function protocolError(e: FrameError): ProtocolError {
+  return new ProtocolError(
+    if (e.kind == "TooLarge") "MESSAGE_TOO_LARGE" else "INVALID_MESSAGE",
+    e.message
+  )
+}
+
+/// One frame for `message` (1 … 16 MiB).
+export function encodeFrame(message: Uint8Array): Uint8Array throws ProtocolError {
+  try {
+    return frame(message, { maxBytes: ABSOLUTE_MAX_MESSAGE_BYTES })
+  } catch (e: FrameError) {
+    throw new ProtocolError("MESSAGE_TOO_LARGE", `a frame holds 1 to ${ABSOLUTE_MAX_MESSAGE_BYTES} bytes`)
+  }
+}
+
+/// Splits a byte stream back into messages; after an error the stream is unusable.
+export class FrameReader {
+  frames: Frames
+
+  constructor(max: int = DEFAULT_MAX_MESSAGE_BYTES) {
+    this.frames = new Frames({ maxBytes: max })
+  }
+
+  /// Adds received bytes.
+  public push(chunk: Uint8Array): void {
+    frames.push(chunk)
+  }
+
+  /// The next complete message, or null until more bytes arrive.
+  public next(): Uint8Array? throws ProtocolError {
+    try {
+      return frames.next()
+    } catch (e: FrameError) {
+      throw protocolError(e)
+    }
+  }
+
+  /// Bytes of an unfinished frame (non-zero at end of stream: it was cut off).
+  public get pending(): int {
+    return frames.pending
+  }
+}

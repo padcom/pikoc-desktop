@@ -1,6 +1,6 @@
 // The page: draws what HelloApp reports and asks the user in an in-page panel (never a native
 // dialog: it would block the window).
-import type { ConnectionState } from '@pico-desktop/communicator'
+import type { ConnectionState } from '@pikoc-desktop/communicator'
 import type { View } from './app'
 
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T

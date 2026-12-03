@@ -1,11 +1,11 @@
-#include "pico_desktop/host/assets.hpp"
+#include "pikoc_desktop/host/assets.hpp"
 
 #include <array>
 #include <cctype>
 #include <system_error>
 #include <utility>
 
-namespace pico_desktop::host {
+namespace pikoc_desktop::host {
 
 namespace fs = std::filesystem;
 
@@ -144,4 +144,4 @@ std::string mime_type_for(const fs::path& file) {
   return "application/octet-stream";
 }
 
-}  // namespace pico_desktop::host
+}  // namespace pikoc_desktop::host

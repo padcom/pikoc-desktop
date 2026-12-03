@@ -1,8 +1,8 @@
 {
-  "name": "@pico-desktop/schema-tooling",
+  "name": "@pikoc-desktop/schema-tooling",
   "version": "0.0.0",
   "private": true,
-  "description": "Contract schema tooling: generates TypeScript and Pico types and validators",
+  "description": "Contract schema tooling: generates TypeScript and Pikoc types and validators",
   "author": "Matthias Hryniszak <padcom@gmail.com>",
   "license": "MIT",
   "type": "module",
@@ -25,6 +25,6 @@
     "cddl": "0.23.0"
   },
   "devDependencies": {
-    "@pico-desktop/protocol": "workspace:*"
+    "@pikoc-desktop/protocol": "workspace:*"
   }
 }

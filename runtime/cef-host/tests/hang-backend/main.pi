@@ -1,6 +1,6 @@
 // A test backend that answers the host's liveness pings for 1.5 s and then hangs in a busy loop
 // (its event loop never runs again): the host must notice and restart it (tests/hang.sh).
-import { Communicator, StdioTransport } from "../../../../packages/communicator-pico/index"
+import { Communicator, StdioTransport } from "../../../../packages/communicator-pikoc/index"
 
 class Spinner {
   public spins: int = 0

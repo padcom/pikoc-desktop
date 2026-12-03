@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { isBackendSource, worthShowing } from './dev'
-import { compareVersions, frameworkHosts, picoVersionIn } from './tools'
+import { compareVersions, frameworkHosts, pikocVersionIn } from './tools'
 
 describe('compareVersions', () => {
   it('orders x.y.z versions numerically', () => {
@@ -12,19 +12,19 @@ describe('compareVersions', () => {
 
 describe('frameworkHosts', () => {
   it('knows where each system\'s build puts the host', () => {
-    expect(frameworkHosts('linux')).toEqual([expect.stringMatching(/cef-host\/pico-desktop-host$/u)])
+    expect(frameworkHosts('linux')).toEqual([expect.stringMatching(/cef-host\/pikoc-desktop-host$/u)])
     expect(frameworkHosts('darwin')).toEqual([
-      expect.stringMatching(/cef-host\/pico-desktop-host\.app\/Contents\/MacOS\/pico-desktop-host$/u),
+      expect.stringMatching(/cef-host\/pikoc-desktop-host\.app\/Contents\/MacOS\/pikoc-desktop-host$/u),
     ])
     expect(frameworkHosts('win32')).toEqual([
-      expect.stringMatching(/cef-host\/Release\/pico-desktop-host\.exe$/u),
-      expect.stringMatching(/cef-host\/pico-desktop-host\.exe$/u),
+      expect.stringMatching(/cef-host\/Release\/pikoc-desktop-host\.exe$/u),
+      expect.stringMatching(/cef-host\/pikoc-desktop-host\.exe$/u),
     ])
   })
 })
 
 describe('isBackendSource', () => {
-  it('is Pico sources and manifests, not tests', () => {
+  it('is Pikoc sources and manifests, not tests', () => {
     expect(isBackendSource('app.pi')).toBe(true)
     expect(isBackendSource('generated/app.pi')).toBe(true)
     expect(isBackendSource('project.json')).toBe(true)
@@ -42,9 +42,9 @@ describe('worthShowing', () => {
   })
 })
 
-describe('picoVersionIn', () => {
-  it('reads the Pico compiler\'s version, not nano\'s', () => {
-    expect(picoVersionIn('pico 0.4.1\n')).toBe('0.4.1')
-    expect(picoVersionIn(' GNU nano, version 8.4.1\n')).toBeUndefined()
+describe('pikocVersionIn', () => {
+  it('reads the Pikoc compiler\'s version, not nano\'s', () => {
+    expect(pikocVersionIn('pikoc 0.4.1\n')).toBe('0.4.1')
+    expect(pikocVersionIn(' GNU nano, version 8.4.1\n')).toBeUndefined()
   })
 })

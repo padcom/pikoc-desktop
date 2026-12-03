@@ -14,24 +14,26 @@ commit, saying why.
 | ESLint, Vite, Vitest | 10.14.0, 8.3.6, 5.1.0 | `package.json` | pnpm; style from `@padcom/eslint-config-typescript` |
 | CMake | ≥ 3.28 (developed with 4.4.5) | `CMakeLists.txt`, `CMakePresets.json` | Kitware's `cmake-4.4.5-linux-aarch64.tar.gz` in `~/.local/opt`, SHA-256 checked against `cmake-4.4.5-SHA-256.txt` from the GitHub release |
 | C++ compiler | C++20 (developed with g++ 14.2.0) | `CMakeLists.txt` | distribution package |
-| Pico | 0.10.1 (CI's pin; 0.10.0 is the oldest the communicator builds with) | `toolchain.json` | see below |
+| Pikoc | 0.15.0 (CI's pin and the oldest the communicator builds with) | `toolchain.json` | see below |
 
-### Pico
+### Pikoc
 
-**Pico 0.10.1** is what CI uses: 0.10.0 plus git dependencies fetched safely from parallel `pico test` workers (pico-lang#195; the
-communicator depends on padcom/pico-cbor). **0.10.0** is the oldest the communicator builds with: it takes the CBOR codec from
-padcom/pico-cbor (with its `PICO_DESKTOP` preset), framing and `Channel` from `std/streams`, the per-user directories from
+**Pikoc 0.15.0** is what CI uses and the oldest the communicator builds with: the compiler was renamed from
+`pico` to `pikoc` (the binary, its release assets and the repository, now aplaline/pikoc), and the communicator
+takes padcom/pikoc-cbor 0.2.0, which needs it. Before it, CI used **0.10.1**: 0.10.0 plus git dependencies fetched safely from parallel `pikoc test` workers (pikoc#195; the
+communicator depends on padcom/pikoc-cbor). **0.10.0** is the oldest the communicator builds with: it takes the CBOR codec from
+padcom/pikoc-cbor (with its `PIKOC_DESKTOP` preset), framing and `Channel` from `std/streams`, the per-user directories from
 `std/os` and `Promise.withResolvers`, all new in 0.10.0, which also fixes lowering's memory use (#134: a test file's build
 needs a few hundred MB, not several GB). Before it, CI used 0.5.1, which added to 0.4.3:
 - 0.5.0: lint rules from the author's ESLint configuration, `explicitReturn` (W0006: write `return` before the result of a
   function, also a variable, a literal or an operation) on by default among them, with `"overrides"` for per-file rules in
-  `project.json`'s `lint`. `pico lint` exits 1 on any warning, so the code (and the generator's output) writes `return`: valid on
+  `project.json`'s `lint`. `pikoc lint` exits 1 on any warning, so the code (and the generator's output) writes `return`: valid on
   0.4.3 as well;
-- 0.5.1: `pico lint` is 30-180x faster (it no longer lowers, and lints files in parallel): an 80-file backend takes about
-  2 s, not 6 minutes. Errors only a build finds (a constant that always panics, failing `comptime` code) are `pico build`'s
+- 0.5.1: `pikoc lint` is 30-180x faster (it no longer lowers, and lints files in parallel): an 80-file backend takes about
+  2 s, not 6 minutes. Errors only a build finds (a constant that always panics, failing `comptime` code) are `pikoc build`'s
   and the tests', not lint's.
 
-**Pico 0.4.3** (released 2026-11-08) has every fix the framework needs:
+**Pikoc 0.4.3** (released 2026-11-08) has every fix the framework needs:
 - stdout flushed to a pipe (#82) and bulk byte copies (#84);
 - finalizers and buffer memory (#90, PR #91), and workspace imports from relative paths
   (#93, PR #94);
@@ -41,28 +43,28 @@ needs a few hundred MB, not several GB). Before it, CI used 0.5.1, which added t
 - release backends built for the architecture's baseline CPU, not the build machine's (#117,
   PR #120). With 0.4.2 a linux-x64 bundle could die with SIGILL (signal 4) on another CPU, so
   CI's linux-x64 "Packaged app on a clean machine" job wasn't required; now it is;
-- `pico dap` loads pico's formatters when it attaches too (#99, PR #101), so **Debug the
+- `pikoc dap` loads pikoc's formatters when it attaches too (#99, PR #101), so **Debug the
   backend** (`pnpm dev --debug`) shows strings and arrays as values. ctest `cli.debug-attach`
   checks attaching: a breakpoint in the backend that the host starts, a variable read, the
   backend held past the hang timeout, and a detach. CI skips it (no lldb-dap there);
 - `Reader.close()` (#100) cancels a waiting read: padcom/serialport needs it to close a port
   while a read waits;
 - a subclass's fields after `instanceof` narrowing no longer panic the compiler (#102, PR #103):
-  pico-mavlink's decoded messages need it;
+  pikoc-mavlink's decoded messages need it;
 - a field named `target` is the field in async methods, not the build constant (#104, PR #105):
-  pico-mavlink uses plain `target` again;
-- `pico doc` follows an `index.pi`'s re-exports (#107, PR #108).
+  pikoc-mavlink uses plain `target` again;
+- `pikoc doc` follows an `index.pi`'s re-exports (#107, PR #108).
 
 The absolute-path workaround for #93 is gone: the CLI and hello-world pass relative paths again.
 
-To try pico-lang changes before a release, put a compiler built from the `pico-lang` clone next
-to this repository first on `PATH`: `export PATH=~/projects/padcom/pico/pico-lang/target/release:$PATH`.
+To try pikoc changes before a release, put a compiler built from the `pikoc` clone next
+to this repository first on `PATH`: `export PATH=~/projects/padcom/pico/pikoc/target/release:$PATH`.
 
-Newer Pico is stricter than 0.4.1 in two ways the code handles: `TextDecoder`'s constructor
-`throws RangeError` (#26), and later declarations in a block shadow earlier uses. CI uses the 0.10.1
-release (`toolchain.json`'s `pico.minimum`; see `.github/workflows/ci.yml`): its Pico job, and the CEF job's `cli.dev-loop` and
+Newer Pikoc is stricter than 0.4.1 in two ways the code handles: `TextDecoder`'s constructor
+`throws RangeError` (#26), and later declarations in a block shadow earlier uses. CI uses the 0.15.0
+release (`toolchain.json`'s `pikoc.minimum`; see `.github/workflows/ci.yml`): its Pikoc job, and the CEF job's `cli.dev-loop` and
 `cli.bundle`, run with it. Release archives are
-named `pico-<version>-<host>.tar.gz|zip` (linux-arm64, linux-x64, macos-arm64, windows-arm64,
+named `pikoc-<version>-<host>.tar.gz|zip` (linux-arm64, linux-x64, macos-arm64, windows-arm64,
 windows-x64, and macos-x64 since 0.4.3).
 
 ## Native runtime inputs
@@ -76,14 +78,14 @@ windows-x64, and macos-x64 since 0.4.3).
 - **Integrity:** the index publishes SHA-1 per archive (recorded in `toolchain.json`).
   `scripts/fetch-cef.mjs` (`pnpm cef:fetch`) refuses an archive whose SHA-1 differs, and records
   its SHA-256; linux-arm64's (`806663a9…feb8`) is pinned in `toolchain.json`, and becomes the
-  basis of the runtime archives Pico Desktop publishes (F6).
+  basis of the runtime archives Pikoc Desktop publishes (F6).
 - **linux-arm64:** the prebuilt minimal archive (431 MB, 2.6 GB unpacked) works: the host
   builds against it and passes its self-tests (F1, `docs/platform-linux.md`).
-- The CEF revision is pinned per Pico Desktop release and not updated opportunistically
+- The CEF revision is pinned per Pikoc Desktop release and not updated opportunistically
   (PROJECT_DESCRIPTION.md §8).
 
 ### Published runtime archives (F6)
 
 Each target's runtime archive will be listed in a versioned manifest with SHA-256 digests, the
-compatible Pico/compiler version, the CEF revision and the protocol version; the CLI refuses
+compatible Pikoc/compiler version, the CEF revision and the protocol version; the CLI refuses
 archives that don't match.

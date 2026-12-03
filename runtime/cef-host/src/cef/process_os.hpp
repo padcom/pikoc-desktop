@@ -10,10 +10,10 @@
 #include <string>
 #include <thread>
 
-#include "pico_desktop/host/interruptible_io.hpp"
-#include "pico_desktop/ipc/process.hpp"
+#include "pikoc_desktop/host/interruptible_io.hpp"
+#include "pikoc_desktop/ipc/process.hpp"
 
-namespace pico_desktop::host::cef::os {
+namespace pikoc_desktop::host::cef::os {
 
 /// A process's end: POSIX the wait status, Windows the whole 32-bit exit code; -1 when unknown.
 using Status = std::int64_t;
@@ -59,4 +59,4 @@ std::thread watch_exit(const ipc::ChildProcess& child, std::function<void()> on_
 
 void close_fd(int fd);
 
-}  // namespace pico_desktop::host::cef::os
+}  // namespace pikoc_desktop::host::cef::os

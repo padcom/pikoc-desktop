@@ -1,8 +1,8 @@
-// `vite build --mode self-test`: the page drives the real app through the host and the real Pico
+// `vite build --mode self-test`: the page drives the real app through the host and the real Pikoc
 // backend, then reports `pd-test:` lines (the host counts them and exits with the result). It
 // covers the F3 slice: typed RPC both ways, events, a managed subscription, typed errors, and a
 // backend crash and restart in the same window (host.killBackend exists only in --self-test).
-import { type Communicator, CommunicatorError, type Subscription } from '@pico-desktop/communicator'
+import { type Communicator, CommunicatorError, type Subscription } from '@pikoc-desktop/communicator'
 import { LOADS, type Load, type Sample, describe, summarize, verdict } from './bench'
 import type { Services } from './generated/hello'
 import type { HelloApp } from './app'
@@ -83,14 +83,14 @@ async function ready({ c }: Context): Promise<Outcome> {
 }
 
 async function clickToGreet({ view }: Context): Promise<Outcome> {
-  view.name.value = 'Pico'
+  view.name.value = 'Pikoc'
   document.getElementById('hello')!.click()
-  const shown = await until(() => text('message') === 'Hello, Pico!' && text('count') === '1')
+  const shown = await until(() => text('message') === 'Hello, Pikoc!' && text('count') === '1')
 
   return shown || `message '${text('message')}', count ${text('count')}`
 }
 
-async function picoAsks({ view }: Context): Promise<Outcome> {
+async function pikocAsks({ view }: Context): Promise<Outcome> {
   view.ask.click()
 
   if (!(await until(() => !view.confirmPanel.hidden))) {
@@ -100,13 +100,13 @@ async function picoAsks({ view }: Context): Promise<Outcome> {
   view.yes.click()
   const greeted = await until(() => text('count') === '2')
 
-  return (greeted && question === 'Say hello to Pico?') || `question '${question}', count ${text('count')}`
+  return (greeted && question === 'Say hello to Pikoc?') || `question '${question}', count ${text('count')}`
 }
 
 async function retitles({ c }: Context): Promise<Outcome> {
-  const { title } = await c.request('window.retitle', { title: 'Hello from Pico' })
+  const { title } = await c.request('window.retitle', { title: 'Hello from Pikoc' })
 
-  return title === 'Hello from Pico' || `the window says '${title}'`
+  return title === 'Hello from Pikoc' || `the window says '${title}'`
 }
 
 /**
@@ -181,18 +181,18 @@ const total = (bytes: Uint8Array) => bytes.reduce((sum, byte) => sum + byte, 0)
 const same = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((byte, i) => byte === b[i])
 
 /**
- * Whether the echo is the bytes that were sent, and Pico counted what it received.
+ * Whether the echo is the bytes that were sent, and Pikoc counted what it received.
  *
  * @param sent what the page sent
  * @param echo what came back
  * @param echo.data the bytes
- * @param echo.length how many bytes Pico counted
- * @param echo.sum their sum modulo 2^32, counted in Pico
+ * @param echo.length how many bytes Pikoc counted
+ * @param echo.sum their sum modulo 2^32, counted in Pikoc
  * @returns true, or what differs
  */
 function sameBytes(sent: Uint8Array, echo: { data: Uint8Array, length: number, sum: number }): Outcome {
   if (echo.length !== sent.length || echo.sum !== total(sent) % 2 ** 32) {
-    return `Pico counted ${echo.length} bytes (sum ${echo.sum}), ${sent.length} were sent (sum ${total(sent)})`
+    return `Pikoc counted ${echo.length} bytes (sum ${echo.sum}), ${sent.length} were sent (sum ${total(sent)})`
   }
 
   return same(sent, echo.data) || `the ${sent.length} bytes came back different`
@@ -214,8 +214,8 @@ async function echoed(c: Communicator<Services>, n: number): Promise<Outcome> {
   return echo.data instanceof Uint8Array ? sameBytes(sent, echo) : `${n} bytes came back as ${typeof echo.data}`
 }
 
-// A byte string (CDDL `bstr`) is bytes from the page to Pico and back: same content and count, as
-// Pico itself counted them, with no text encoding in between (docs/protocol.md, "Binary payloads").
+// A byte string (CDDL `bstr`) is bytes from the page to Pikoc and back: same content and count, as
+// Pikoc itself counted them, with no text encoding in between (docs/protocol.md, "Binary payloads").
 function bytesArrive({ c }: Context): Promise<Outcome> {
   const from = async (i: number): Promise<Outcome> => {
     const size = BYTE_SIZES[i]
@@ -231,7 +231,7 @@ function bytesArrive({ c }: Context): Promise<Outcome> {
 }
 
 /**
- * Plays one of the benchmark's loads: the Pico backend publishes it, the page records when each event
+ * Plays one of the benchmark's loads: the Pikoc backend publishes it, the page records when each event
  * arrives. Reported as a `pd-info` line, and failed only outside the (generous) limits of bench.ts,
  * with all the numbers in the message.
  *
@@ -256,7 +256,7 @@ async function benchmark(c: Communicator<Services>, load: Load): Promise<Outcome
 }
 
 /**
- * Round trips through the whole path (page → host → Pico → host → page): 1000 one after another,
+ * Round trips through the whole path (page → host → Pikoc → host → page): 1000 one after another,
  * then 1000 at once. Reported as `pd-info` lines (docs/ipc-benchmark.md).
  *
  * @param t the context
@@ -288,19 +288,19 @@ async function throughput(t: Context): Promise<Outcome> {
 
 const CHECKS: [string, Check][] = [
   ['the backend becomes ready', ready],
-  ['a click greets through Pico; Pico\'s event updates the count', clickToGreet],
-  ['a typed error from Pico', ({ c }) => expectCode(c.request('greeting.hello', { name: ' ' }), 'EMPTY_NAME')],
-  ['the generated Pico decoder refuses a bad payload',
+  ['a click greets through Pikoc; Pikoc\'s event updates the count', clickToGreet],
+  ['a typed error from Pikoc', ({ c }) => expectCode(c.request('greeting.hello', { name: ' ' }), 'EMPTY_NAME')],
+  ['the generated Pikoc decoder refuses a bad payload',
     ({ untyped }) => expectCode(untyped.request('greeting.hello', { name: 5 }), 'INVALID_PAYLOAD')],
   ['an unregistered method is refused', ({ untyped }) => expectCode(untyped.request('fs.delete', null), 'UNKNOWN_METHOD')],
-  ['Pico asks the page (ui.confirm) and greets after a yes', picoAsks],
-  ['Pico sets the window title through the host (the window capability)', retitles],
+  ['Pikoc asks the page (ui.confirm) and greets after a yes', pikocAsks],
+  ['Pikoc sets the window title through the host (the window capability)', retitles],
   ['the host refuses a service the app didn\'t declare (dialogs)',
     ({ c }) => expectCode(c.request('files.pick', null), 'NOT_ALLOWED')],
   ['a permission the app didn\'t declare (clipboard read) is denied, not left pending', permissionAnswered],
   ['a managed subscription ticks', subscribes],
   ['byte strings cross the whole path as bytes, up to a megabyte, byte for byte', bytesArrive],
-  ['Pico refuses text where bytes belong',
+  ['Pikoc refuses text where bytes belong',
     ({ untyped }) => expectCode(untyped.request('data.echo', { data: 'AAEC' }), 'INVALID_PAYLOAD')],
   ['2000 round trips through the bridge (measured)', throughput],
   ...LOADS.map((load): [string, Check] => [

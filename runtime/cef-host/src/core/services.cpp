@@ -1,9 +1,9 @@
-#include "pico_desktop/host/services.hpp"
+#include "pikoc_desktop/host/services.hpp"
 
 #include <array>
 #include <utility>
 
-namespace pico_desktop::host {
+namespace pikoc_desktop::host {
 
 namespace {
 
@@ -59,4 +59,4 @@ ServiceInfo service_info(std::string_view name) {
   return {};
 }
 
-}  // namespace pico_desktop::host
+}  // namespace pikoc_desktop::host

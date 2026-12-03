@@ -1,7 +1,16 @@
 // The hello-world backend against a scripted frontend on an in-memory link.
 import { describe, it, expect } from "std/test"
 import { delay } from "std/timers"
-import { Cbor, Envelope, MemoryEnd, decodeEnvelope, encodeEnvelope, envelope, integer, memoryPair } from "pico-desktop/communicator"
+import {
+  Cbor,
+  Envelope,
+  MemoryEnd,
+  decodeEnvelope,
+  encodeEnvelope,
+  envelope,
+  integer,
+  memoryPair
+} from "pikoc-desktop/communicator"
 import { createBackend } from "./app"
 import {
   BenchParams,
@@ -44,7 +53,12 @@ class Frontend {
     await peer.send(encodeEnvelope(e))
   }
 
-  public async call(kind: string, id: u64, name: string, payload: Cbor?): Promise<void> throws Error {
+  public async call(
+    kind: string,
+    id: u64,
+    name: string,
+    payload: Cbor?
+  ): Promise<void> throws Error {
     const e = envelope(if (kind == "subscribe") "subscribe" else "request")
     e.id = id
     e.n = name
@@ -62,13 +76,13 @@ async function connected(): Promise<Frontend> throws Error {
 
 async function greets(): Promise<void> throws Error {
   const f = await connected()
-  await f.call("request", 1, "greeting.hello", encodeHelloRequest(HelloRequest { name: " Pico " }))
+  await f.call("request", 1, "greeting.hello", encodeHelloRequest(HelloRequest { name: " Pikoc " }))
   const event = await f.next()
   expect(event.k == "event" && event.n == "greeting.greeted" && event.w == 1).toBe(true)
   expect(decodeGreeted(event.p ?? Cbor.Null, "$").count as int).toBe(1)
   const response = await f.next()
   const greeting = decodeGreeting(response.p ?? Cbor.Null, "$")
-  expect(response.id == 1 && greeting.message == "Hello, Pico!" && greeting.count == 1).toBe(true)
+  expect(response.id == 1 && greeting.message == "Hello, Pikoc!" && greeting.count == 1).toBe(true)
 
   await f.call("request", 2, "greeting.hello", encodeHelloRequest(HelloRequest { name: "  " }))
   expect((await f.next()).err?.code ?? "").toBe("EMPTY_NAME")
@@ -92,7 +106,9 @@ async function asksFirst(): Promise<void> throws Error {
   no.p = encodeConfirmResponse(ConfirmResponse { ok: false })
   await f.send(no)
   const answer = await f.next()
-  expect(answer.id == 1 && decodeGreeting(answer.p ?? Cbor.Null, "$").message == "Maybe later, Ada.").toBe(true)
+  expect(
+    answer.id == 1 && decodeGreeting(answer.p ?? Cbor.Null, "$").message == "Maybe later, Ada."
+  ).toBe(true)
 }
 
 async function ticks(): Promise<void> throws Error {
@@ -116,7 +132,12 @@ async function ticks(): Promise<void> throws Error {
 async function benchEventsArrive(): Promise<void> throws Error {
   const f = await connected()
   const before = Date.now() as int
-  await f.call("subscribe", 1, "bench.events", encodeBenchParams(BenchParams { perSecond: 1000, count: 3, bytes: 100 }))
+  await f.call(
+    "subscribe",
+    1,
+    "bench.events",
+    encodeBenchParams(BenchParams { perSecond: 1000, count: 3, bytes: 100 })
+  )
   const accepted = await f.next()
   expect(accepted.k == "response" && accepted.s != null).toBe(true)
   for (let want = 1; want <= 3; want++) {
@@ -125,13 +146,15 @@ async function benchEventsArrive(): Promise<void> throws Error {
     expect(e.k == "event" && e.n == "bench.events" && e.s == accepted.s).toBe(true)
     expect(event.n as int).toBe(want)
     expect(event.data.length).toBe(100)
-    expect((event.sentAt as int) >= before && (event.sentAt as int) <= (Date.now() as int)).toBe(true)
+    expect(
+      (event.sentAt as int) >= before && (event.sentAt as int) <= (Date.now() as int)
+    ).toBe(true)
   }
   // The timer ended by itself, before anyone unsubscribed: after a pause (60 intervals), the first
   // thing to arrive for a new request is that request's own event, not one more of the load. (A
   // greeting sends its event before its answer.)
   await delay(60)
-  await f.call("request", 2, "greeting.hello", encodeHelloRequest(HelloRequest { name: "Pico" }))
+  await f.call("request", 2, "greeting.hello", encodeHelloRequest(HelloRequest { name: "Pikoc" }))
   const next = await f.next()
   expect(next.k == "event" && next.n == "greeting.greeted").toBe(true)
   const stop = envelope("unsubscribe")
@@ -145,7 +168,12 @@ async function benchEventsArrive(): Promise<void> throws Error {
 /// it is refused: the subscription is accepted and ended at once with the reason.
 async function benchRefusesAnInexactRate(): Promise<void> throws Error {
   const f = await connected()
-  await f.call("subscribe", 1, "bench.events", encodeBenchParams(BenchParams { perSecond: 3, count: 3, bytes: 10 }))
+  await f.call(
+    "subscribe",
+    1,
+    "bench.events",
+    encodeBenchParams(BenchParams { perSecond: 3, count: 3, bytes: 10 })
+  )
   const accepted = await f.next()
   expect(accepted.k).toBe("response")
   const ended = await f.next()
@@ -164,7 +192,7 @@ function counting(n: int): Uint8Array {
   return bytes
 }
 
-/// Bytes are bytes: a byte string of any size arrives in Pico as the same bytes, and goes back the
+/// Bytes are bytes: a byte string of any size arrives in Pikoc as the same bytes, and goes back the
 /// same. 0 and 23 bytes (a one-byte CBOR head), 24 and 255 (two bytes), 256 and 30 000 (a tile,
 /// three bytes), 70 000 and a megabyte (five bytes).
 async function echoesBytes(): Promise<void> throws Error {

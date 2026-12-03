@@ -22,7 +22,7 @@
 extern char** environ;
 #endif
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 void open_external(const std::string& url) {
   if (!browser_state().options.open_external) {
@@ -63,4 +63,4 @@ void open_external(const std::string& url) {
 #endif
 }
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

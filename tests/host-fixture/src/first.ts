@@ -25,7 +25,7 @@ function sameOriginFrame(): Promise<Outcome> {
     const timer = setTimeout(() => resolve('the subframe never reported'), 3000)
     window.addEventListener('message', (event: MessageEvent<{ frame: string, bridge: string }>) => {
       clearTimeout(timer)
-      resolve(event.data.bridge === 'undefined' || `the subframe sees picoDesktop as ${event.data.bridge}`)
+      resolve(event.data.bridge === 'undefined' || `the subframe sees pikocDesktop as ${event.data.bridge}`)
     }, { once: true })
     const frame = document.createElement('iframe')
     frame.src = './frame.html'
@@ -39,8 +39,8 @@ function srcdocFrame(): Promise<Outcome> {
     frame.srcdoc = '<p>srcdoc</p>'
 
     frame.onload = () => {
-      const bridge = (frame.contentWindow as Window | null)?.picoDesktop
-      resolve(bridge === undefined || 'the srcdoc frame has picoDesktop')
+      const bridge = (frame.contentWindow as Window | null)?.pikocDesktop
+      resolve(bridge === undefined || 'the srcdoc frame has pikocDesktop')
     }
     document.body.append(frame)
   })
@@ -114,7 +114,7 @@ async function malformedIgnored(): Promise<Outcome> {
 
 function oversizedRefused(): Outcome {
   try {
-    window.picoDesktop!.send(new ArrayBuffer((4 * 1024 * 1024) + 1))
+    window.pikocDesktop!.send(new ArrayBuffer((4 * 1024 * 1024) + 1))
 
     return 'it was accepted'
   } catch (error) {
@@ -123,15 +123,15 @@ function oversizedRefused(): Outcome {
 }
 
 function bridgeReadOnly(): Outcome {
-  const before = window.picoDesktop
+  const before = window.pikocDesktop
   try {
     // @ts-expect-error -- trying to replace the bridge on purpose
-    window.picoDesktop = { send: () => undefined }
+    window.pikocDesktop = { send: () => undefined }
   } catch {
     // expected in strict mode
   }
 
-  return window.picoDesktop === before || 'the page replaced picoDesktop'
+  return window.pikocDesktop === before || 'the page replaced pikocDesktop'
 }
 
 async function bundledJson(): Promise<Outcome> {
@@ -141,7 +141,7 @@ async function bundledJson(): Promise<Outcome> {
 }
 
 function bridgePresent(): Outcome {
-  const bridge = window.picoDesktop
+  const bridge = window.pikocDesktop
 
   return (typeof bridge === 'object' && typeof bridge.hostVersion === 'string') || 'no bridge'
 }

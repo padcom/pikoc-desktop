@@ -1,4 +1,4 @@
-// End-to-end tests' view of the app (`pico-desktop test --e2e`): the real host, the built
+// End-to-end tests' view of the app (`pikoc-desktop test --e2e`): the real host, the built
 // frontend and the compiled backend, the page driven over the DevTools protocol. A test calls
 // `launchApp()`, which starts the app that `test --e2e` built, and `close()` when it's done.
 import { type ChildProcessWithoutNullStreams, spawn } from 'node:child_process'
@@ -7,16 +7,16 @@ import { createServer } from 'node:net'
 import { dirname } from 'node:path'
 import { lines } from './processes'
 
-/** What `test --e2e` hands its tests (in `PICO_DESKTOP_E2E`, as JSON). */
+/** What `test --e2e` hands its tests (in `PIKOC_DESKTOP_E2E`, as JSON). */
 export interface E2eSetup {
-  /** pico-desktop-host. */
+  /** pikoc-desktop-host. */
   host: string
   /** Its arguments: the built app, its ID and capabilities, development mode. */
   args: string[]
 }
 
 /** The environment variable that carries the setup. */
-export const E2E_SETUP = 'PICO_DESKTOP_E2E'
+export const E2E_SETUP = 'PIKOC_DESKTOP_E2E'
 
 export interface LaunchOptions {
   /** More host arguments, after the app's (the host takes the last of a repeated option). */
@@ -432,14 +432,14 @@ const hostArgs = (setup: E2eSetup, port: number, more: string[] = []) => [
 function e2eSetup(): E2eSetup {
   const raw = process.env[E2E_SETUP]
   if (!raw) {
-    throw new E2eError(`no ${E2E_SETUP}: run end-to-end tests with \`pico-desktop test --e2e\``)
+    throw new E2eError(`no ${E2E_SETUP}: run end-to-end tests with \`pikoc-desktop test --e2e\``)
   }
 
   return JSON.parse(raw) as E2eSetup
 }
 
 /**
- * Starts the app that `pico-desktop test --e2e` built, and connects to its page.
+ * Starts the app that `pikoc-desktop test --e2e` built, and connects to its page.
  *
  * @param options more host arguments, and how long the window may take
  * @returns the app

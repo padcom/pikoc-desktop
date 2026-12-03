@@ -7,9 +7,9 @@
 #include "include/cef_scheme.h"
 #include "include/cef_stream.h"
 #include "include/wrapper/cef_stream_resource_handler.h"
-#include "pico_desktop/host/assets.hpp"
+#include "pikoc_desktop/host/assets.hpp"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 namespace {
 
@@ -76,4 +76,4 @@ void register_asset_scheme(const Options& options) {
   CefRegisterSchemeHandlerFactory(scheme, trusted_host(options.policy), new AssetHandlerFactory(options.app_dir));
 }
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

@@ -1,5 +1,5 @@
-// IPC benchmark for ADR-0004: the host side of the backend link, driving the Pico echo backend
-// (packages/communicator-pico/bench/echo.pi) over stdin/stdout pipes and over loopback TCP.
+// IPC benchmark for ADR-0004: the host side of the backend link, driving the Pikoc echo backend
+// (packages/communicator-pikoc/bench/echo.pi) over stdin/stdout pipes and over loopback TCP.
 // Usage: pd_ipc_bench <echo executable> [--quick]
 // Prints Markdown tables (docs/ipc-benchmark.md records the results).
 #include <fcntl.h>
@@ -21,10 +21,10 @@
 #include <string>
 #include <vector>
 
-#include "pico_desktop/ipc/cbor.hpp"
-#include "pico_desktop/ipc/process.hpp"
+#include "pikoc_desktop/ipc/cbor.hpp"
+#include "pikoc_desktop/ipc/process.hpp"
 
-namespace ipc = pico_desktop::ipc;
+namespace ipc = pikoc_desktop::ipc;
 using Clock = std::chrono::steady_clock;
 
 namespace {

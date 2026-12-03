@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { type Envelope, decodeEnvelope, encodeEnvelope } from '@pico-desktop/protocol'
+import { type Envelope, decodeEnvelope, encodeEnvelope } from '@pikoc-desktop/protocol'
 import { Communicator, memoryTransportPair } from '.'
 
 /**

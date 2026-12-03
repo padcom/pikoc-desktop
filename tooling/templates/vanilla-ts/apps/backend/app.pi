@@ -1,6 +1,13 @@
-// The backend's handlers. Pico has no async closures yet, so handlers are named async functions.
-import { Cbor, Communicator, RequestContext, Sink, Transport } from "pico-desktop/communicator"
-import { Greeting, Tick, decodeClockParams, decodeHelloRequest, encodeGreeting, encodeTick } from "./generated/app"
+// The backend's handlers. Pikoc has no async closures yet, so handlers are named async functions.
+import { Cbor, Communicator, RequestContext, Sink, Transport } from "pikoc-desktop/communicator"
+import {
+  Greeting,
+  Tick,
+  decodeClockParams,
+  decodeHelloRequest,
+  encodeGreeting,
+  encodeTick
+} from "./generated/app"
 
 /// The backend on `transport` (the app runs it on stdio; tests on a memory link).
 export function createBackend(transport: Transport): Communicator {

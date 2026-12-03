@@ -11,11 +11,11 @@
 #include "include/cef_process_message.h"
 #include "include/cef_values.h"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 namespace {
 
-/// `picoDesktop.send(buffer)`: hands one envelope (an ArrayBuffer of CBOR) to the browser
+/// `pikocDesktop.send(buffer)`: hands one envelope (an ArrayBuffer of CBOR) to the browser
 /// process, tagged with this context. The host checks it; the renderer only bounds its size.
 class SendHandler : public CefV8Handler {
  public:
@@ -24,19 +24,19 @@ class SendHandler : public CefV8Handler {
   bool Execute(const CefString& name, CefRefPtr<CefV8Value> object, const CefV8ValueList& arguments,
                CefRefPtr<CefV8Value>& retval, CefString& exception) override {
     if (arguments.size() != 1 || !arguments[0]->IsArrayBuffer()) {
-      exception = "picoDesktop.send(buffer) takes one ArrayBuffer";
+      exception = "pikocDesktop.send(buffer) takes one ArrayBuffer";
       return true;
     }
     CefRefPtr<CefV8Value> buffer = arguments[0];
     const std::size_t size = buffer->GetArrayBufferByteLength();
     if (size == 0 || size > kMaxBridgeMessage) {
-      exception = "picoDesktop.send: a message is 1 byte to 4 MiB";
+      exception = "pikocDesktop.send: a message is 1 byte to 4 MiB";
       return true;
     }
     CefRefPtr<CefV8Context> context = CefV8Context::GetCurrentContext();
     CefRefPtr<CefFrame> frame = context ? context->GetFrame() : nullptr;
     if (!frame) {
-      exception = "picoDesktop.send: no frame";
+      exception = "pikocDesktop.send: no frame";
       return true;
     }
     CefRefPtr<CefProcessMessage> message = CefProcessMessage::Create(kBridgeSend);
@@ -79,7 +79,7 @@ void RendererBridge::on_context_created(CefRefPtr<CefFrame> frame, CefRefPtr<Cef
   bridge->SetValue("hostVersion", CefV8Value::CreateString(PD_VERSION), fixed);
   bridge->SetValue("send", CefV8Value::CreateFunction("send", new SendHandler(id)), fixed);
   bridge->SetValue("onmessage", CefV8Value::CreateNull(), V8_PROPERTY_ATTRIBUTE_DONTDELETE);
-  context->GetGlobal()->SetValue("picoDesktop", bridge, fixed);
+  context->GetGlobal()->SetValue("pikocDesktop", bridge, fixed);
 }
 
 void RendererBridge::on_context_released(CefRefPtr<CefFrame> frame, CefRefPtr<CefV8Context> context) {
@@ -114,7 +114,7 @@ bool RendererBridge::on_reply(CefRefPtr<CefFrame> frame, CefRefPtr<CefProcessMes
   CefRefPtr<CefV8Context> context = it->second.context;
   const std::int32_t id = it->first;
   if (context->Enter()) {
-    CefRefPtr<CefV8Value> bridge = context->GetGlobal()->GetValue("picoDesktop");
+    CefRefPtr<CefV8Value> bridge = context->GetGlobal()->GetValue("pikocDesktop");
     CefRefPtr<CefV8Value> handler = bridge ? bridge->GetValue("onmessage") : nullptr;
     if (handler && handler->IsFunction()) {
       std::vector<std::byte> data(bytes->GetSize());
@@ -150,4 +150,4 @@ void RendererBridge::send_acks() {
   unacked_.clear();
 }
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

@@ -1,9 +1,9 @@
 import './style.css'
-import { bridgeTransport } from '@pico-desktop/communicator'
+import { bridgeTransport } from '@pikoc-desktop/communicator'
 import { HelloApp } from './app'
 import { DomView } from './view'
 
-const bridge = window.picoDesktop
+const bridge = window.pikocDesktop
 
 if (bridge) {
   const view = new DomView()
@@ -20,5 +20,5 @@ if (bridge) {
     await selfTest(app, view)
   }
 } else {
-  document.getElementById('state')!.textContent = 'not running in Pico Desktop (no native bridge)'
+  document.getElementById('state')!.textContent = 'not running in Pikoc Desktop (no native bridge)'
 }

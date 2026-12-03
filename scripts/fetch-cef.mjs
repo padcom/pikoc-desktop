@@ -4,7 +4,7 @@
 // prints its path (the CEF_ROOT for CMake). Re-running is a no-op once it's unpacked.
 //
 // Usage: node scripts/fetch-cef.mjs [--target linux-arm64] [--print-root]
-// Cache: $PD_CEF_CACHE, else $XDG_CACHE_HOME/pico-desktop/cef, else ~/.cache/pico-desktop/cef.
+// Cache: $PD_CEF_CACHE, else $XDG_CACHE_HOME/pikoc-desktop/cef, else ~/.cache/pikoc-desktop/cef.
 import { createHash } from 'node:crypto'
 import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -32,7 +32,7 @@ const argValue = (name) => {
 }
 
 const cacheDir = () => process.env.PD_CEF_CACHE
-  ?? join(process.env.XDG_CACHE_HOME ?? join(homedir(), '.cache'), 'pico-desktop', 'cef')
+  ?? join(process.env.XDG_CACHE_HOME ?? join(homedir(), '.cache'), 'pikoc-desktop', 'cef')
 
 const hashFile = async (path, algorithm) => {
   const hash = createHash(algorithm)

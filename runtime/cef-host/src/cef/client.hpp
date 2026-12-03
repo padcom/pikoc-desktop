@@ -4,7 +4,7 @@
 
 #include "include/cef_client.h"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 class HostClient : public CefClient,
                    public CefDisplayHandler,
@@ -67,4 +67,4 @@ class HostClient : public CefClient,
   IMPLEMENT_REFCOUNTING(HostClient);
 };
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

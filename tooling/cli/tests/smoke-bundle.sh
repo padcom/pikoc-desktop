@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # A packaged app on a clean machine (F6): only what docs/platform-linux.md says a desktop has (the
-# runtime libraries and a display), no build tree, no Node, pnpm, Pico or CMake. The archive
+# runtime libraries and a display), no build tree, no Node, pnpm, Pikoc or CMake. The archive
 # matches its .sha256, nothing the host or the backend links is missing, and unpacked it starts
 # with a bare environment, its backend gets ready, and SIGTERM closes it in order.
 # Usage: smoke-bundle.sh <app>-<version>-<target>.tar.gz (its .sha256 beside it)
@@ -29,7 +29,7 @@ bundle=${bundle%/}
 launcher=$(find "$bundle" -maxdepth 1 -type f -perm -u+x | head -1)
 echo "bundle: $(basename "$bundle"), launcher: $(basename "$launcher")"
 
-for binary in "$bundle/runtime/pico-desktop-host" "$bundle/backend/backend"; do
+for binary in "$bundle/runtime/pikoc-desktop-host" "$bundle/backend/backend"; do
   missing=$(LD_LIBRARY_PATH="$bundle/runtime" ldd "$binary" 2>&1 | grep 'not found')
   [[ -z "$missing" ]] || fail "$(basename "$binary") needs libraries this machine lacks: $missing"
 done

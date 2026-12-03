@@ -6,9 +6,9 @@
 #include <string>
 
 #include "include/cef_browser.h"
-#include "pico_desktop/host/options.hpp"
+#include "pikoc_desktop/host/options.hpp"
 
-namespace pico_desktop::host::cef {
+namespace pikoc_desktop::host::cef {
 
 // Process messages between a renderer's bridge and the browser process. Each carries the
 // sending V8 context's ID first, so a reply can't reach a page that replaced the sender. Messages
@@ -67,4 +67,4 @@ void focus_app_window();
 /// Fails the self-test with `reason` and closes the window.
 void fail_self_test(CefRefPtr<CefBrowser> browser, const std::string& reason);
 
-}  // namespace pico_desktop::host::cef
+}  // namespace pikoc_desktop::host::cef

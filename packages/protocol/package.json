@@ -1,8 +1,8 @@
 {
-  "name": "@pico-desktop/protocol",
+  "name": "@pikoc-desktop/protocol",
   "version": "0.0.0",
   "private": true,
-  "description": "Pico Desktop wire protocol: envelope kinds, versions and framing constants",
+  "description": "Pikoc Desktop wire protocol: envelope kinds, versions and framing constants",
   "author": "Matthias Hryniszak <padcom@gmail.com>",
   "license": "MIT",
   "type": "module",

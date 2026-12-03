@@ -1,4 +1,4 @@
-// CBOR (RFC 8949) restricted to the Pico Desktop profile (docs/protocol.md §3): definite lengths,
+// CBOR (RFC 8949) restricted to the Pikoc Desktop profile (docs/protocol.md §3): definite lengths,
 // no tags, simple values false/true/null, text-keyed maps in payloads (uint-keyed in envelopes),
 // no duplicate keys, bounded nesting. Encoding uses the preferred serialization.
 

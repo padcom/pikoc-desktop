@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# The Vue template (`pico-desktop create --template vue-ts`): create, install, unit and component
+# The Vue template (`pikoc-desktop create --template vue-ts`): create, install, unit and component
 # tests, the vue-tsc typecheck, the production build (whose CSP test runs with the unit tests), and
 # `pnpm e2e` in a real window, which fails on any CSP violation in the page's console.
-# Usage: vue-template.sh <pico-desktop-host>. Exit 77 (ctest SKIP) without pico, a display or the host.
+# Usage: vue-template.sh <pikoc-desktop-host>. Exit 77 (ctest SKIP) without pikoc, a display or the host.
 set -uo pipefail
 host=$1
 framework=$(cd "$(dirname "$0")/../../.." && pwd)
-cli=$framework/tooling/cli/bin/pico-desktop.mjs
+cli=$framework/tooling/cli/bin/pikoc-desktop.mjs
 
-pico --version 2> /dev/null | grep -q '^pico [0-9]' || { echo "skipped: no Pico compiler on the PATH"; exit 77; }
+pikoc --version 2> /dev/null | grep -q '^pikoc [0-9]' || { echo "skipped: no Pikoc compiler on the PATH"; exit 77; }
 [[ -e "$host" ]] || { echo "skipped: $host isn't built"; exit 77; }
 [[ -f "$framework/tooling/cli/dist/index.js" ]] || { echo "skipped: the CLI isn't built (pnpm build)"; exit 77; }
 if [[ "$(uname)" == Linux && -z "${DISPLAY:-}" && -z "${WAYLAND_DISPLAY:-}" ]]; then
@@ -18,10 +18,10 @@ fi
 
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
-unset PICO_DESKTOP_HOST
+unset PIKOC_DESKTOP_HOST
 
 cd "$scratch" || exit 1
-node "$cli" create demo --template vue-ts --id="dev.pico-desktop.vue-$$" > /dev/null || { echo "FAIL: create"; exit 1; }
+node "$cli" create demo --template vue-ts --id="dev.pikoc-desktop.vue-$$" > /dev/null || { echo "FAIL: create"; exit 1; }
 cd demo || exit 1
 # As in e2e.sh: the pnpm running is the one packageManager names, and pnpm 12 would resolve that
 # pin as a config dependency.

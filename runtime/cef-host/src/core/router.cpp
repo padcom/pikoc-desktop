@@ -1,10 +1,10 @@
-#include "pico_desktop/host/router.hpp"
+#include "pikoc_desktop/host/router.hpp"
 
-#include "pico_desktop/ipc/cbor.hpp"
+#include "pikoc_desktop/ipc/cbor.hpp"
 
-namespace pico_desktop::host {
+namespace pikoc_desktop::host {
 
-namespace ipc = pico_desktop::ipc;
+namespace ipc = pikoc_desktop::ipc;
 using ipc::Kind;
 
 namespace {
@@ -477,4 +477,4 @@ bool Router::is_current(std::uint64_t session) const {
   return current != current_.end() && current->second == session;
 }
 
-}  // namespace pico_desktop::host
+}  // namespace pikoc_desktop::host

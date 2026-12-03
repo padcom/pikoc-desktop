@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { picoDesktop } from '.'
+import { pikocDesktop } from '.'
 
 describe('vite plugin', () => {
   it('has a name', () => {
-    expect(picoDesktop().name).toBe('pico-desktop')
+    expect(pikocDesktop().name).toBe('pikoc-desktop')
   })
 })

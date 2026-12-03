@@ -13,7 +13,7 @@ async function run(...args: string[]) {
 
 describe('cli', () => {
   it('prints its version', async () => {
-    expect(await run('--version')).toEqual({ code: 0, out: `pico-desktop ${pkg.version}`, err: '' })
+    expect(await run('--version')).toEqual({ code: 0, out: `pikoc-desktop ${pkg.version}`, err: '' })
   })
 
   it('prints help with every command', async () => {

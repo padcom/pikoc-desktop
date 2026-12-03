@@ -1,7 +1,7 @@
 // A test backend for tests/clipboard.mjs: it puts text on the clipboard, reads it back, then
 // watches the clipboard and says on stderr whenever its text changes (what the page writes).
 import { stderr } from "std/process"
-import { Communicator, CommunicatorError, Host, StdioTransport } from "../../../../packages/communicator-pico/index"
+import { Communicator, CommunicatorError, Host, StdioTransport } from "../../../../packages/communicator-pikoc/index"
 
 const communicator = new Communicator(new StdioTransport())
 const host = new Host(communicator)

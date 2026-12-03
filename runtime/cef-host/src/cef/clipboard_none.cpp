@@ -2,7 +2,7 @@
 // clipboard API, both later): every call answers UNAVAILABLE.
 #include "clipboard.hpp"
 
-namespace pico_desktop::host::cef::clipboard {
+namespace pikoc_desktop::host::cef::clipboard {
 
 namespace {
 
@@ -18,4 +18,4 @@ void read_text(Done done) { done(unavailable()); }
 
 void shutdown() {}
 
-}  // namespace pico_desktop::host::cef::clipboard
+}  // namespace pikoc_desktop::host::cef::clipboard

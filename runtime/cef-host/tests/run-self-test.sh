@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs the host's self-test in a real window and checks what the page can't see from inside:
 # the host's policy log lines, the result, and that no Chromium process outlives the host.
-# Usage: run-self-test.sh <pico-desktop-host> <fixture dist dir> <app|https>
+# Usage: run-self-test.sh <pikoc-desktop-host> <fixture dist dir> <app|https>
 # Exit 77 (ctest SKIP) without a display or a built fixture.
 set -uo pipefail
 host=$1 fixture=$2 origin=$3
@@ -16,7 +16,7 @@ pd_display_runner
 stale=
 case "$(uname)" in
   MINGW* | MSYS* | CYGWIN*)
-    stale="$(cygpath -u "$LOCALAPPDATA")/pico-desktop/self-test/2147483647"
+    stale="$(cygpath -u "$LOCALAPPDATA")/pikoc-desktop/self-test/2147483647"
     mkdir -p "$stale/Default" && echo x > "$stale/Default/LOCK"
     ;;
 esac
@@ -32,7 +32,7 @@ info_of() { sed -n "s/^console: pd-info: $1=//p" "$log" | tail -n 1 | tr -d '\r'
 echo "graphics: $(info_of webgl.api), renderer '$(info_of webgl.renderer)', software rendering: $(info_of webgl.software)," \
   "WebGL $(info_of webgl.fps), 2D canvas $(info_of canvas2d.fps)"
 # A failed self-test keeps its profile: show the end of CEF's log, often the only clue on CI.
-kept=$(sed -n 's/^pico-desktop-host: the self-test failed; its CEF log is kept: //p' "$log" | tail -n 1 | tr -d '\r')
+kept=$(sed -n 's/^pikoc-desktop-host: the self-test failed; its CEF log is kept: //p' "$log" | tail -n 1 | tr -d '\r')
 if [[ -n "$kept" ]]; then
   case "$(uname)" in MINGW* | MSYS* | CYGWIN*) kept=$(cygpath -u "$kept") ;; esac
   echo "---- $kept (last 60 lines) ----"
@@ -62,9 +62,9 @@ expect "pd-host: blocked navigation to https://example.com/ (no user gesture)"
 # Nothing may outlive the host (renderers, GPU, zygotes, utilities).
 sleep 2
 # (macOS: Chromium's processes are the bundle's helper apps.)
-if pgrep -f -- "^$host " > /dev/null || pgrep -f -- "pico-desktop-host Helper" > /dev/null; then
+if pgrep -f -- "^$host " > /dev/null || pgrep -f -- "pikoc-desktop-host Helper" > /dev/null; then
   echo "FAIL: processes outlived the host:"
-  pgrep -lf -- "pico-desktop-host"
+  pgrep -lf -- "pikoc-desktop-host"
   failed=1
 fi
 

@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
-# The Pico debugger on the backend that the host starts, the way the template's "Debug the
+# The Pikoc debugger on the backend that the host starts, the way the template's "Debug the
 # backend" does it, on a freshly created app:
-#   a debugger client (dap-attach.mjs, in VS Code's place) asks `pico dap` to attach to the next
+#   a debugger client (dap-attach.mjs, in VS Code's place) asks `pikoc dap` to attach to the next
 #   backend that starts; `pnpm dev --debug` starts the app; the page's request stops the backend
-#   at a breakpoint in its handler, where a variable is read (as text with pico's formatters,
-#   which pico newer than 0.4.2 loads when attaching, pico-lang #99; else lldb's `0x… "…"`); the
+#   at a breakpoint in its handler, where a variable is read (as text with pikoc's formatters,
+#   which pikoc newer than 0.4.2 loads when attaching, pikoc #99; else lldb's `0x… "…"`); the
 #   backend stays stopped for longer than the host's hang timeout and isn't restarted; the
 #   debugger continues and detaches, and the page gets its answer from the same backend.
-# Usage: debug-attach.sh <pico-desktop-host>. Exit 77 (ctest SKIP) without pico, lldb-dap, a
+# Usage: debug-attach.sh <pikoc-desktop-host>. Exit 77 (ctest SKIP) without pikoc, lldb-dap, a
 # ptrace scope that allows attaching, a display or the host.
 set -uo pipefail
 host=$1
 framework=$(cd "$(dirname "$0")/../../.." && pwd)
-cli=$framework/tooling/cli/bin/pico-desktop.mjs
+cli=$framework/tooling/cli/bin/pikoc-desktop.mjs
 
-pico --version 2> /dev/null | grep -q '^pico [0-9]' || { echo "skipped: no Pico compiler on the PATH"; exit 77; }
-if [[ -z "${PICO_LLDB_DAP:-}" ]] && ! compgen -c lldb-dap | grep -q .; then
+pikoc --version 2> /dev/null | grep -q '^pikoc [0-9]' || { echo "skipped: no Pikoc compiler on the PATH"; exit 77; }
+if [[ -z "${PIKOC_LLDB_DAP:-}" ]] && ! compgen -c lldb-dap | grep -q .; then
   echo "skipped: no lldb-dap"; exit 77
 fi
 # Yama lets a debugger attach only to its own children unless ptrace_scope is 0.
@@ -64,7 +64,7 @@ wait_for() {
 }
 
 cd "$scratch" || exit 1
-node "$cli" create demo --id="dev.pico-desktop.debug-$$" > /dev/null || { echo "FAIL: create"; exit 1; }
+node "$cli" create demo --id="dev.pikoc-desktop.debug-$$" > /dev/null || { echo "FAIL: create"; exit 1; }
 cd demo || exit 1
 # As in dev-loop.sh: from the cache when it can, and without the packageManager pin.
 node -e 'const f="package.json",p=JSON.parse(require("fs").readFileSync(f));delete p.packageManager;require("fs").writeFileSync(f,JSON.stringify(p,null,2)+"\n")'
@@ -91,13 +91,13 @@ line=$(grep -n 'encodeGreeting(Greeting' "$source" | cut -d: -f1)
 # The debugger first, as the launch configuration's comment says; it holds the backend stopped
 # for 20 s, past the 15 s after which the host would otherwise count it as hung.
 PD_DAP_HOLD_MS=20000 node "$framework/tooling/cli/tests/dap-attach.mjs" \
-  "$PWD/.pico-desktop/dev/backend" "$source" "$line" request.name 'debugger' > "$scratch/dap.log" 2>&1 &
+  "$PWD/.pikoc-desktop/dev/backend" "$source" "$line" request.name 'debugger' > "$scratch/dap.log" 2>&1 &
 dap_pid=$!
 wait_for '^dap: attaching' 30 "$scratch/dap.log"
 
 mkfifo "$scratch/keys"
 exec 3<> "$scratch/keys"
-PICO_DESKTOP_HOST=$host script -qfec "pnpm dev --debug" /dev/null < "$scratch/keys" > "$log" 2>&1 &
+PIKOC_DESKTOP_HOST=$host script -qfec "pnpm dev --debug" /dev/null < "$scratch/keys" > "$log" 2>&1 &
 dev_pid=$!
 
 wait_for 'dev │ debugging: the host no longer pings the backend'

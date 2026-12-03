@@ -2,7 +2,7 @@
 // from contracts/hello.cddl (ADR-0005). Run after changing the contract: pnpm generate.
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { generatePico, generateTypeScript, readCddl } from '@pico-desktop/schema-tooling'
+import { generatePikoc, generateTypeScript, readCddl } from '@pikoc-desktop/schema-tooling'
 
 const here = path => resolve(import.meta.dirname, '..', path)
 const contract = readCddl(here('contracts/hello.cddl'))
@@ -10,5 +10,5 @@ const contract = readCddl(here('contracts/hello.cddl'))
 writeFileSync(here('frontend/src/generated/hello.ts'), generateTypeScript(contract))
 writeFileSync(
   here('backend/generated/hello.pi'),
-  generatePico(contract, { source: 'contracts/hello.cddl', runtime: 'pico-desktop/communicator', dispatchers: false }),
+  generatePikoc(contract, { source: 'contracts/hello.cddl', runtime: 'pikoc-desktop/communicator', dispatchers: false }),
 )

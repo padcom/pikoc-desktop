@@ -74,13 +74,13 @@ function block() {
   setTimeout(report, LISTEN_MS)
 }
 
-window.picoDesktop.onmessage = (buffer) => {
+window.pikocDesktop.onmessage = (buffer) => {
   if (reported) {
     return
   }
   const m = parse(buffer)
   if (m[1] === KIND_LIFECYCLE && m[3] === 'ready') {
-    window.picoDesktop.send(subscribe.buffer)
+    window.pikocDesktop.send(subscribe.buffer)
   } else if (m[1] === KIND_RESPONSE && m[2] === 1) {
     console.log('flood: subscribed; not reading for 2 s')
     setTimeout(block, 0)
@@ -91,4 +91,4 @@ window.picoDesktop.onmessage = (buffer) => {
   }
 }
 
-window.picoDesktop.send(hello.buffer)
+window.pikocDesktop.send(hello.buffer)

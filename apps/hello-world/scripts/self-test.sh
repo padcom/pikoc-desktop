@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # The end-to-end self-test: the real host, the self-test build of the frontend and the compiled
-# Pico backend, in a real window. The page drives the app (frontend/src/self-test.ts); this script
+# Pikoc backend, in a real window. The page drives the app (frontend/src/self-test.ts); this script
 # checks what the page can't see: the host's log, the exit code, the backend's clean exit, and
 # that no process outlives the host.
-# Usage: self-test.sh <pico-desktop-host> (after `pnpm build:self-test && pnpm backend`).
+# Usage: self-test.sh <pikoc-desktop-host> (after `pnpm build:self-test && pnpm backend`).
 # Exit 77 (ctest SKIP) without a display or the built artifacts.
 set -uo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -12,14 +12,14 @@ source "$here/../../runtime/cef-host/tests/lib.sh"
 
 for need in "$host" "$frontend/index.html" "$backend"; do
   if [[ ! -e "$need" ]]; then
-    pd_skip "$need isn't built (pnpm --filter @pico-desktop/hello-world build:self-test, backend)"
+    pd_skip "$need isn't built (pnpm --filter @pikoc-desktop/hello-world build:self-test, backend)"
   fi
 done
 pd_display_runner
 
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
-timeout 120 ${pd_runner[@]+"${pd_runner[@]}"} "$host" --app-dir="$frontend" --app-id=dev.pico-desktop.hello-world \
+timeout 120 ${pd_runner[@]+"${pd_runner[@]}"} "$host" --app-dir="$frontend" --app-id=dev.pikoc-desktop.hello-world \
   --backend="$backend" --capabilities=window --self-test --no-external-open > "$log" 2>&1
 code=$?
 grep -E '^(pd-|console: )' "$log"

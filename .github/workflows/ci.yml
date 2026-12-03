@@ -93,7 +93,7 @@ jobs:
       - name: Cache the pinned CEF
         uses: actions/cache@v4
         with:
-          path: ~/.cache/pico-desktop/cef
+          path: ~/.cache/pikoc-desktop/cef
           key: cef-${{ matrix.target }}-${{ hashFiles('toolchain.json') }}
       - name: Fetch and verify CEF
         run: pnpm cef:fetch
@@ -106,37 +106,37 @@ jobs:
       - name: Allow unprivileged user namespaces (the sandbox needs them; it's never disabled)
         # Ubuntu 24.04 restricts them through AppArmor by default (see docs/platform-linux.md).
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Resolve the pinned Pico release (hello-world's backend needs it)
-        id: pico
+      - name: Resolve the pinned Pikoc release (hello-world's backend needs it)
+        id: pikoc
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(jq -r .pico.minimum toolchain.json)
+          version=$(jq -r .pikoc.minimum toolchain.json)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          if gh release view "v$version" -R padcom/pico-lang > /dev/null 2>&1; then
+          if gh release view "v$version" -R aplaline/pikoc > /dev/null 2>&1; then
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::pico $version isn't released yet; the hello-world end-to-end test is skipped"
+            echo "::notice::pikoc $version isn't released yet; the hello-world end-to-end test is skipped"
           fi
-      - name: Install Pico
-        if: steps.pico.outputs.available == 'true'
+      - name: Install Pikoc
+        if: steps.pikoc.outputs.available == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          v=${{ steps.pico.outputs.version }}
-          gh release download "v$v" -R padcom/pico-lang -p "pico-$v-${{ matrix.target }}.tar.gz" -D "$RUNNER_TEMP"
-          mkdir -p "$RUNNER_TEMP/pico" && tar -xzf "$RUNNER_TEMP/pico-$v-${{ matrix.target }}.tar.gz" -C "$RUNNER_TEMP/pico"
-          bin=$(dirname "$(find "$RUNNER_TEMP/pico" -type f -name pico -perm -u+x | head -1)")
+          v=${{ steps.pikoc.outputs.version }}
+          gh release download "v$v" -R aplaline/pikoc -p "pikoc-$v-${{ matrix.target }}.tar.gz" -D "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/pikoc" && tar -xzf "$RUNNER_TEMP/pikoc-$v-${{ matrix.target }}.tar.gz" -C "$RUNNER_TEMP/pikoc"
+          bin=$(dirname "$(find "$RUNNER_TEMP/pikoc" -type f -name pikoc -perm -u+x | head -1)")
           echo "$bin" >> "$GITHUB_PATH"
-      - name: Build hello-world (self-test frontend, Pico backend) and the CLI (for the dev-loop test)
-        if: steps.pico.outputs.available == 'true'
+      - name: Build hello-world (self-test frontend, Pikoc backend) and the CLI (for the dev-loop test)
+        if: steps.pikoc.outputs.available == 'true'
         run: |
-          pnpm --filter pico-desktop... build
-          pnpm --filter @pico-desktop/hello-world... build
-          pnpm --filter @pico-desktop/hello-world build:self-test
-          pnpm --filter @pico-desktop/hello-world backend
-      - name: Build the host and run its self-tests (hello-world and the dev loop too, when pico is there)
+          pnpm --filter pikoc-desktop... build
+          pnpm --filter @pikoc-desktop/hello-world... build
+          pnpm --filter @pikoc-desktop/hello-world build:self-test
+          pnpm --filter @pikoc-desktop/hello-world backend
+      - name: Build the host and run its self-tests (hello-world and the dev loop too, when pikoc is there)
         env:
           PD_BUNDLE_OUT: ${{ runner.temp }}/bundle  # cli.bundle keeps its package for bundle-smoke
         run: pnpm cef
@@ -149,7 +149,7 @@ jobs:
         run: |
           ctest --preset cef -R 'hello-world.self-test|host.flood' -V | grep -E 'pd-info: (bench|bridge round trip|1000 concurrent)|flood: ' || true
       - name: Keep the packaged app (cli.bundle's) for the clean-machine smoke test
-        if: steps.pico.outputs.available == 'true'
+        if: steps.pikoc.outputs.available == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: bundle-${{ matrix.target }}
@@ -173,28 +173,28 @@ jobs:
       - name: Cache the pinned CEF
         uses: actions/cache@v4
         with:
-          path: ~/.cache/pico-desktop/cef
+          path: ~/.cache/pikoc-desktop/cef
           key: cef-macos-arm64-${{ hashFiles('toolchain.json') }}
       - name: Fetch, verify and configure CEF
         run: pnpm cef:configure
       - name: Build the host (the app bundle and its helpers)
         run: pnpm cef:build
-      - name: Install Pico (the macos-arm64 release)
+      - name: Install Pikoc (the macos-arm64 release)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          v=$(jq -r .pico.minimum toolchain.json)
-          gh release download "v$v" -R padcom/pico-lang -p "pico-$v-macos-arm64.tar.gz" -D "$RUNNER_TEMP"
-          mkdir -p "$RUNNER_TEMP/pico" && tar -xzf "$RUNNER_TEMP/pico-$v-macos-arm64.tar.gz" -C "$RUNNER_TEMP/pico"
-          bin=$(dirname "$(find "$RUNNER_TEMP/pico" -type f -name pico -perm -u+x | head -1)")
+          v=$(jq -r .pikoc.minimum toolchain.json)
+          gh release download "v$v" -R aplaline/pikoc -p "pikoc-$v-macos-arm64.tar.gz" -D "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/pikoc" && tar -xzf "$RUNNER_TEMP/pikoc-$v-macos-arm64.tar.gz" -C "$RUNNER_TEMP/pikoc"
+          bin=$(dirname "$(find "$RUNNER_TEMP/pikoc" -type f -name pikoc -perm -u+x | head -1)")
           echo "$bin" >> "$GITHUB_PATH"
       - name: The fixture, hello-world and the CLI
         run: |
-          pnpm --filter @pico-desktop/host-fixture... build
-          pnpm --filter pico-desktop... build
-          pnpm --filter @pico-desktop/hello-world... build
-          pnpm --filter @pico-desktop/hello-world build:self-test
-          pnpm --filter @pico-desktop/hello-world backend
+          pnpm --filter @pikoc-desktop/host-fixture... build
+          pnpm --filter pikoc-desktop... build
+          pnpm --filter @pikoc-desktop/hello-world... build
+          pnpm --filter @pikoc-desktop/hello-world build:self-test
+          pnpm --filter @pikoc-desktop/hello-world backend
       - name: The host's tests in a real window
         run: ctest --preset cef --output-on-failure
       - name: Which renderer drew WebGL and the canvas in the self-test (docs/graphics.md)
@@ -206,7 +206,7 @@ jobs:
           ctest --preset cef -R 'hello-world.self-test|host.flood' -V | grep -E 'pd-info: (bench|bridge round trip|1000 concurrent)|flood: ' || true
 
   cef-host-windows:
-    # F6: the CEF host on Windows x64: pico-desktop-host.dll run by CEF's console bootstrap
+    # F6: the CEF host on Windows x64: pikoc-desktop-host.dll run by CEF's console bootstrap
     # (the sandbox's way since CEF 138), built with MSVC and self-tested in a real window.
     name: CEF host, ${{ matrix.target }} (build, self-tests)
     strategy:
@@ -232,28 +232,28 @@ jobs:
       - name: Cache the pinned CEF
         uses: actions/cache@v4
         with:
-          path: ~/.cache/pico-desktop/cef
+          path: ~/.cache/pikoc-desktop/cef
           key: cef-${{ matrix.target }}-${{ hashFiles('toolchain.json') }}
       - name: Fetch, verify and configure CEF
         run: PD_CEF_ROOT=$(node scripts/fetch-cef.mjs) cmake --preset cef
       - name: Build the host
         run: cmake --build --preset cef
-      - name: Install Pico (its release for this target)
+      - name: Install Pikoc (its release for this target)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          v=$(jq -r .pico.minimum toolchain.json)
-          gh release download "v$v" -R padcom/pico-lang -p "pico-$v-${{ matrix.target }}.zip" -D "$RUNNER_TEMP"
-          mkdir -p "$RUNNER_TEMP/pico" && unzip -q "$RUNNER_TEMP/pico-$v-${{ matrix.target }}.zip" -d "$RUNNER_TEMP/pico"
-          bin=$(dirname "$(find "$RUNNER_TEMP/pico" -type f -name pico.exe | head -1)")
+          v=$(jq -r .pikoc.minimum toolchain.json)
+          gh release download "v$v" -R aplaline/pikoc -p "pikoc-$v-${{ matrix.target }}.zip" -D "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/pikoc" && unzip -q "$RUNNER_TEMP/pikoc-$v-${{ matrix.target }}.zip" -d "$RUNNER_TEMP/pikoc"
+          bin=$(dirname "$(find "$RUNNER_TEMP/pikoc" -type f -name pikoc.exe | head -1)")
           cygpath -w "$bin" >> "$GITHUB_PATH"
       - name: The fixture, hello-world and the CLI
         run: |
-          pnpm --filter @pico-desktop/host-fixture... build
-          pnpm --filter pico-desktop... build
-          pnpm --filter @pico-desktop/hello-world... build
-          pnpm --filter @pico-desktop/hello-world build:self-test
-          pnpm --filter @pico-desktop/hello-world backend
+          pnpm --filter @pikoc-desktop/host-fixture... build
+          pnpm --filter pikoc-desktop... build
+          pnpm --filter @pikoc-desktop/hello-world... build
+          pnpm --filter @pikoc-desktop/hello-world build:self-test
+          pnpm --filter @pikoc-desktop/hello-world backend
       - name: The host's tests in a real window
         run: ctest --preset cef --output-on-failure
       - name: Which renderer drew WebGL and the canvas in the self-test (docs/graphics.md)
@@ -267,7 +267,7 @@ jobs:
   bundle-smoke:
     # F6's clean-machine smoke: the packaged app on a fresh runner of its target, with only the
     # runtime libraries a desktop has (docs/platform-linux.md) and a display. No build tree, no
-    # Node, pnpm, Pico or CMake on the app's PATH.
+    # Node, pnpm, Pikoc or CMake on the app's PATH.
     name: Packaged app on a clean machine, ${{ matrix.target }}
     needs: cef-host
     strategy:
@@ -299,49 +299,49 @@ jobs:
       - name: Run it
         run: tooling/cli/tests/smoke-bundle.sh "$(ls "$RUNNER_TEMP"/bundle/*.tar.gz)"
 
-  pico:
-    name: Pico (communicator-pico, probes)
+  pikoc:
+    name: Pikoc (communicator-pikoc, probes)
     runs-on: ubuntu-24.04-arm
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - name: Resolve the pinned Pico release
-        id: pico
+      - name: Resolve the pinned Pikoc release
+        id: pikoc
         run: |
-          version=$(jq -r .pico.minimum toolchain.json)
+          version=$(jq -r .pikoc.minimum toolchain.json)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          if gh release view "v$version" -R padcom/pico-lang > /dev/null 2>&1; then
+          if gh release view "v$version" -R aplaline/pikoc > /dev/null 2>&1; then
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::pico $version isn't released yet (needs pico-lang #82); skipping the Pico job"
+            echo "::notice::pikoc $version isn't released yet (needs pikoc #82); skipping the Pikoc job"
           fi
-      - name: Install Pico
-        if: steps.pico.outputs.available == 'true'
+      - name: Install Pikoc
+        if: steps.pikoc.outputs.available == 'true'
         run: |
-          v=${{ steps.pico.outputs.version }}
-          gh release download "v$v" -R padcom/pico-lang -p "pico-$v-linux-arm64.tar.gz" -D "$RUNNER_TEMP"
-          mkdir -p "$RUNNER_TEMP/pico" && tar -xzf "$RUNNER_TEMP/pico-$v-linux-arm64.tar.gz" -C "$RUNNER_TEMP/pico"
-          bin=$(dirname "$(find "$RUNNER_TEMP/pico" -type f -name pico -perm -u+x | head -1)")
+          v=${{ steps.pikoc.outputs.version }}
+          gh release download "v$v" -R aplaline/pikoc -p "pikoc-$v-linux-arm64.tar.gz" -D "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/pikoc" && tar -xzf "$RUNNER_TEMP/pikoc-$v-linux-arm64.tar.gz" -C "$RUNNER_TEMP/pikoc"
+          bin=$(dirname "$(find "$RUNNER_TEMP/pikoc" -type f -name pikoc -perm -u+x | head -1)")
           echo "$bin" >> "$GITHUB_PATH"
-      - if: steps.pico.outputs.available == 'true'
-        run: pico --version
-      - if: steps.pico.outputs.available == 'true'
-        run: pico test packages/communicator-pico
+      - if: steps.pikoc.outputs.available == 'true'
+        run: pikoc --version
+      - if: steps.pikoc.outputs.available == 'true'
+        run: pikoc test packages/communicator-pikoc
       - name: hello-world backend tests and lint
-        if: steps.pico.outputs.available == 'true'
+        if: steps.pikoc.outputs.available == 'true'
         working-directory: apps/hello-world/backend
-        run: pico test . && pico lint .
-      - if: steps.pico.outputs.available == 'true'
+        run: pikoc test . && pikoc lint .
+      - if: steps.pikoc.outputs.available == 'true'
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
       - name: Capability probes
-        if: steps.pico.outputs.available == 'true'
+        if: steps.pikoc.outputs.available == 'true'
         working-directory: probes
         # The child the process probe talks to is built first.
         run: |
-          pico build --release src/stdio_echo.pi -o bin/stdio_echo
-          pico test
+          pikoc build --release src/stdio_echo.pi -o bin/stdio_echo
+          pikoc test
           node harness/stdio-harness.mjs

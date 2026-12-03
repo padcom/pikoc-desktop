@@ -25,9 +25,9 @@
 
 #include <cerrno>
 
-#include "pico_desktop/host/exit_code.hpp"
+#include "pikoc_desktop/host/exit_code.hpp"
 
-namespace pico_desktop::host::cef::os {
+namespace pikoc_desktop::host::cef::os {
 
 #if defined(_WIN32)
 
@@ -206,4 +206,4 @@ void close_fd(int fd) { ::close(fd); }
 
 #endif
 
-}  // namespace pico_desktop::host::cef::os
+}  // namespace pikoc_desktop::host::cef::os

@@ -1,6 +1,6 @@
 // Outgoing requests waiting for their answer: each settles exactly once (answer, error, timeout,
 // cancellation or disconnect), whichever comes first.
-import type { Envelope } from '@pico-desktop/protocol'
+import type { Envelope } from '@pikoc-desktop/protocol'
 import { CommunicatorError } from './errors'
 
 interface Entry {

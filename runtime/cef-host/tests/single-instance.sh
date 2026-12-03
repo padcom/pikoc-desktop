@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Single instance: a second launch of an app (the same app ID) brings the first one's window to
 # the front and exits 0; --multi-instance starts a separate instance with its own profile.
-# Usage: single-instance.sh <pico-desktop-host> <fixture dist dir>. Exit 77 without a display or
+# Usage: single-instance.sh <pikoc-desktop-host> <fixture dist dir>. Exit 77 without a display or
 # the fixture.
 set -uo pipefail
 host=$1 fixture=$2
@@ -60,7 +60,7 @@ grep -q 'no --backend' "$scratch/third.log" || fail "--multi-instance didn't sta
 grep -q 'quitting' "$scratch/third.log" || fail "--multi-instance didn't quit at the end of its input"
 # Its profile goes at exit, or (Windows: Chromium holds files in it until the process ends) with the
 # next --multi-instance run, #23.
-instances=$XDG_CACHE_HOME/pico-desktop/apps/pd-single-instance/instances
+instances=$XDG_CACHE_HOME/pikoc-desktop/apps/pd-single-instance/instances
 left=$(ls -A "$instances" 2> /dev/null)
 timeout 30 "$host" "${app[@]}" --multi-instance --dev --control=stdin < /dev/null > "$scratch/fourth.log" 2>&1
 for d in $left; do
@@ -76,7 +76,7 @@ first_pid=
 sleep 1
 host_running && { fail "processes outlived the test:"; $windows || pgrep -af -- "^$host "; }
 
-grep -h '^pd-\|^pico-desktop-host:' "$scratch/first.log" "$scratch/second.log" "$scratch/third.log" "$scratch/fourth.log"
+grep -h '^pd-\|^pikoc-desktop-host:' "$scratch/first.log" "$scratch/second.log" "$scratch/third.log" "$scratch/fourth.log"
 if [[ $failed -ne 0 ]]; then
   for f in first second third fourth; do echo "---- $f ----"; cat "$scratch/$f.log"; done
 fi

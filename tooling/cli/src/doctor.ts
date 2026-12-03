@@ -1,11 +1,11 @@
-// `pico-desktop doctor`: what the app's development and builds need, checked at once, with what
+// `pikoc-desktop doctor`: what the app's development and builds need, checked at once, with what
 // to do about each problem (docs/troubleshooting.md has more).
 import { readFileSync } from 'node:fs'
 import type { ResolvedConfig } from './config'
 import type { Output } from './io'
 import { capture } from './processes'
 import { currentTarget, locateRuntime } from './runtime'
-import { compareVersions, findHost, findPico } from './tools'
+import { compareVersions, findHost, findPikoc } from './tools'
 
 /** `error`: development can't work; `warning`: it can, but not everything. */
 export type Severity = 'ok' | 'warning' | 'error'
@@ -27,13 +27,13 @@ function nodeFinding(version: string): Finding {
     : finding('error', `Node ${version}`, `use Node ${MINIMUM_NODE} or newer (nvm install)`)
 }
 
-async function picoFinding(): Promise<Finding> {
-  const pico = await findPico()
-  if (!pico) {
-    return finding('error', 'no Pico compiler on the PATH', 'install Pico (https://github.com/padcom/pico-lang)')
+async function pikocFinding(): Promise<Finding> {
+  const pikoc = await findPikoc()
+  if (!pikoc) {
+    return finding('error', 'no Pikoc compiler on the PATH', 'install Pikoc (https://github.com/aplaline/pikoc)')
   }
 
-  return pico.warning ? finding('warning', `pico ${pico.version}`, pico.warning) : finding('ok', `pico ${pico.version}`)
+  return pikoc.warning ? finding('warning', `pikoc ${pikoc.version}`, pikoc.warning) : finding('ok', `pikoc ${pikoc.version}`)
 }
 
 function hostFinding(config: ResolvedConfig): Finding {
@@ -41,7 +41,7 @@ function hostFinding(config: ResolvedConfig): Finding {
 
   return host
     ? finding('ok', `host for dev: ${host}`)
-    : finding('error', 'no pico-desktop-host for dev', 'set PICO_DESKTOP_HOST or `host` in the config')
+    : finding('error', 'no pikoc-desktop-host for dev', 'set PIKOC_DESKTOP_HOST or `host` in the config')
 }
 
 function runtimeFinding(config: ResolvedConfig): Finding {
@@ -99,7 +99,7 @@ async function userNamespacesFinding(): Promise<Finding> {
  */
 export async function diagnose(config: ResolvedConfig): Promise<Finding[]> {
   return [nodeFinding(process.version),
-    await picoFinding(),
+    await pikocFinding(),
     hostFinding(config),
     runtimeFinding(config),
     await userNamespacesFinding()]
@@ -108,7 +108,7 @@ export async function diagnose(config: ResolvedConfig): Promise<Finding[]> {
 const MARKS: Record<Severity, string> = { ok: '✓', warning: '!', error: '✗' }
 
 /**
- * `pico-desktop doctor`.
+ * `pikoc-desktop doctor`.
  *
  * @param config the app
  * @param io where the report goes

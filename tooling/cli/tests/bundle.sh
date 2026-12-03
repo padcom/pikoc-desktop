@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # The F6 bundle on linux-arm64, from a freshly created app:
-#   build → run the bundle with a bare environment (PATH=/usr/bin:/bin: no Node, pnpm, Pico or
+#   build → run the bundle with a bare environment (PATH=/usr/bin:/bin: no Node, pnpm, Pikoc or
 #   CMake) → SIGTERM closes it in order; package → the archive matches its .sha256 → unpacked
 #   elsewhere it runs again; so does the AppDir's AppRun; a runtime with a file its manifest
 #   doesn't list is refused.
-# Usage: bundle.sh. Exit 77 without pico, a display, the built CLI or a staged runtime
+# Usage: bundle.sh. Exit 77 without pikoc, a display, the built CLI or a staged runtime
 # (`pnpm cef && pnpm runtime:stage` in the framework). With PD_BUNDLE_OUT set, the package (the
 # .tar.gz and its .sha256) is copied there: CI runs it on a clean machine (smoke-bundle.sh).
 set -uo pipefail
 framework=$(cd "$(dirname "$0")/../../.." && pwd)
-cli=$framework/tooling/cli/bin/pico-desktop.mjs
-runtime=$(ls -d "$framework"/build/runtime/pico-desktop-runtime-*-linux-* 2> /dev/null | grep -v '\.tar\.gz' | tail -1)
-# The Pico compiler, not Debian/Ubuntu's `pico` (nano).
-pico --version 2> /dev/null | grep -q '^pico [0-9]' || { echo "skipped: no Pico compiler on the PATH"; exit 77; }
+cli=$framework/tooling/cli/bin/pikoc-desktop.mjs
+runtime=$(ls -d "$framework"/build/runtime/pikoc-desktop-runtime-*-linux-* 2> /dev/null | grep -v '\.tar\.gz' | tail -1)
+# The Pikoc compiler, not Debian/Ubuntu's `pikoc` (nano).
+pikoc --version 2> /dev/null | grep -q '^pikoc [0-9]' || { echo "skipped: no Pikoc compiler on the PATH"; exit 77; }
 [[ -f "$framework/tooling/cli/dist/index.js" ]] || { echo "skipped: the CLI isn't built"; exit 77; }
 [[ -n "$runtime" ]] || { echo "skipped: no staged runtime (pnpm runtime:stage)"; exit 77; }
 if [[ -z "${DISPLAY:-}" && -z "${WAYLAND_DISPLAY:-}" ]]; then
@@ -47,20 +47,20 @@ for tool in node pnpm cmake; do
     echo "note: /usr/bin has $tool, so the bare environment doesn't prove the bundle works without it"
   fi
 done
-# (Debian's /usr/bin/pico is often nano; only the Pico compiler matters.)
-if env -i PATH=/usr/bin:/bin sh -c 'pico --version 2> /dev/null' | grep -q '^pico [0-9]'; then
-  echo "note: /usr/bin has the Pico compiler, so the bare environment doesn't prove the bundle works without it"
+# (Debian's /usr/bin/pikoc is often nano; only the Pikoc compiler matters.)
+if env -i PATH=/usr/bin:/bin sh -c 'pikoc --version 2> /dev/null' | grep -q '^pikoc [0-9]'; then
+  echo "note: /usr/bin has the Pikoc compiler, so the bare environment doesn't prove the bundle works without it"
 fi
 # The staged runtime must have this checkout's host (it's copied into the bundle as it is).
-host_build=$framework/build/cef/runtime/cef-host/pico-desktop-host
+host_build=$framework/build/cef/runtime/cef-host/pikoc-desktop-host
 build_id() { readelf -n "$1" 2> /dev/null | awk '/Build ID/ { print $3 }'; }
-if [[ -x "$host_build" && "$(build_id "$host_build")" != "$(build_id "$runtime/pico-desktop-host")" ]]; then
+if [[ -x "$host_build" && "$(build_id "$host_build")" != "$(build_id "$runtime/pikoc-desktop-host")" ]]; then
   echo "FAIL: $runtime has an older host than build/cef: run pnpm runtime:stage"
   exit 1
 fi
 
 cd "$scratch" || exit 1
-node "$cli" create demo --id="dev.pico-desktop.bundle-$$" > /dev/null || { echo "FAIL: create"; exit 1; }
+node "$cli" create demo --id="dev.pikoc-desktop.bundle-$$" > /dev/null || { echo "FAIL: create"; exit 1; }
 cd demo || exit 1
 # From the cache when it can, from the registry what's missing: CI's cache has packages but not
 # their metadata, and offline pnpm then skips optional platform packages (rolldown's native
@@ -69,21 +69,21 @@ cd demo || exit 1
 node -e 'const f="package.json",p=JSON.parse(require("fs").readFileSync(f));delete p.packageManager;require("fs").writeFileSync(f,JSON.stringify(p,null,2)+"\n")'
 pnpm install --prefer-offline > "$scratch/install.log" 2>&1 || { cat "$scratch/install.log"; echo "FAIL: install"; exit 1; }
 
-PICO_DESKTOP_RUNTIME=$runtime node "$cli" build > "$scratch/build.log" 2>&1 || { cat "$scratch/build.log"; echo "FAIL: build"; exit 1; }
+PIKOC_DESKTOP_RUNTIME=$runtime node "$cli" build > "$scratch/build.log" 2>&1 || { cat "$scratch/build.log"; echo "FAIL: build"; exit 1; }
 bundle=$(ls -d dist/demo-0.1.0-linux-*/ | head -1)
 bundle=${bundle%/}
-for f in demo manifest.json sbom.cdx.json THIRD-PARTY-NOTICES.txt app/index.html backend/backend runtime/pico-desktop-host runtime/runtime.json \
+for f in demo manifest.json sbom.cdx.json THIRD-PARTY-NOTICES.txt app/index.html backend/backend runtime/pikoc-desktop-host runtime/runtime.json \
          runtime/licenses/CEF-LICENSE.txt runtime/licenses/CHROMIUM-CREDITS.html; do
   [[ -e "$bundle/$f" ]] || fail "the bundle has no $f"
 done
 node -e 'const b = require(process.argv[1]); const names = b.components.map(c => c.name);
-  if (!names.includes("cef") || !names.includes("@pico-desktop/communicator")) process.exit(1)' "$PWD/$bundle/sbom.cdx.json" \
+  if (!names.includes("cef") || !names.includes("@pikoc-desktop/communicator")) process.exit(1)' "$PWD/$bundle/sbom.cdx.json" \
   || fail "the SBOM doesn't list CEF and the frontend's dependencies"
-grep -q '^@pico-desktop/communicator ' "$bundle/THIRD-PARTY-NOTICES.txt" \
+grep -q '^@pikoc-desktop/communicator ' "$bundle/THIRD-PARTY-NOTICES.txt" \
   || fail "THIRD-PARTY-NOTICES.txt doesn't list the frontend's dependencies"
 run_bundle "$PWD/$bundle/demo" "$scratch/run.log"
 
-PICO_DESKTOP_RUNTIME=$runtime node "$cli" package > "$scratch/package.log" 2>&1 || { cat "$scratch/package.log"; fail "package"; }
+PIKOC_DESKTOP_RUNTIME=$runtime node "$cli" package > "$scratch/package.log" 2>&1 || { cat "$scratch/package.log"; fail "package"; }
 (cd dist && sha256sum -c "$(basename "$bundle").tar.gz.sha256" > /dev/null) || fail "the archive doesn't match its .sha256"
 # The AppDir (the AppImage's contents): AppRun starts the app from it the same way.
 for f in AppRun demo.desktop demo.svg .DirIcon; do
@@ -99,7 +99,7 @@ run_bundle "$scratch/elsewhere/$(basename "$bundle")/demo" "$scratch/unpacked.lo
 # A runtime with something its manifest doesn't list (a symlinked copy plus one file).
 cp -rs "$runtime" "$scratch/tampered-runtime"
 echo "not CEF" > "$scratch/tampered-runtime/libinjected.so"
-PICO_DESKTOP_RUNTIME=$scratch/tampered-runtime node "$cli" build > "$scratch/tampered.log" 2>&1 && fail "a tampered runtime was used"
+PIKOC_DESKTOP_RUNTIME=$scratch/tampered-runtime node "$cli" build > "$scratch/tampered.log" 2>&1 && fail "a tampered runtime was used"
 grep -q "has a file runtime.json doesn't list: libinjected.so" "$scratch/tampered.log" || { cat "$scratch/tampered.log"; fail "no word about the tampered runtime"; }
 
 du -sh "$bundle" "$bundle.tar.gz" | sed 's/^/size: /'

@@ -11,13 +11,13 @@
 </template>
 
 <script setup lang="ts">
-import type { Transport } from '@pico-desktop/communicator'
+import type { Transport } from '@pikoc-desktop/communicator'
 import { computed, ref } from 'vue'
 import { useBackend } from './backend'
 
 const props = defineProps<{ transport: Transport, mock?: boolean }>()
 
 const { state, message, tick, greet } = useBackend(() => props.transport)
-const name = ref('Pico')
+const name = ref('Pikoc')
 const shownState = computed(() => (props.mock ? `${state.value} (mock backend)` : state.value))
 </script>

@@ -1,6 +1,6 @@
 // The host's CBOR checks against the shared vectors (packages/protocol/vectors): every valid
 // item passes the profile check, every invalid one fails it, and envelopes are read (or refused
-// with the same code) as the TypeScript and Pico sides do.
+// with the same code) as the TypeScript and Pikoc sides do.
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
@@ -8,9 +8,9 @@
 #include <string>
 #include <vector>
 
-#include "pico_desktop/ipc/cbor.hpp"
+#include "pikoc_desktop/ipc/cbor.hpp"
 
-namespace ipc = pico_desktop::ipc;
+namespace ipc = pikoc_desktop::ipc;
 
 static int failures = 0;
 

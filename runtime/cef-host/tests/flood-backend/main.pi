@@ -1,6 +1,6 @@
 // A test backend that publishes the topic "flood": a counter (1, 2, 3, …) every millisecond or so
 // until the subscriber leaves (tests/flood.sh: a page that stops reading for two seconds).
-import { Cbor, Communicator, Sink, StdioTransport } from "../../../../packages/communicator-pico/index"
+import { Cbor, Communicator, Sink, StdioTransport } from "../../../../packages/communicator-pikoc/index"
 
 class Counter {
   public n: int = 0

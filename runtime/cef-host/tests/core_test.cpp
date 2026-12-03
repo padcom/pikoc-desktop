@@ -9,17 +9,17 @@
 #include <variant>
 #include <vector>
 
-#include "pico_desktop/host/assets.hpp"
-#include "pico_desktop/host/console_event.hpp"
-#include "pico_desktop/host/options.hpp"
-#include "pico_desktop/host/policy.hpp"
-#include "pico_desktop/host/sandbox.hpp"
-#include "pico_desktop/host/services.hpp"
+#include "pikoc_desktop/host/assets.hpp"
+#include "pikoc_desktop/host/console_event.hpp"
+#include "pikoc_desktop/host/options.hpp"
+#include "pikoc_desktop/host/policy.hpp"
+#include "pikoc_desktop/host/sandbox.hpp"
+#include "pikoc_desktop/host/services.hpp"
 
 #include <set>
 
 namespace fs = std::filesystem;
-using namespace pico_desktop::host;
+using namespace pikoc_desktop::host;
 using namespace std::string_literals;
 
 static int failures = 0;
@@ -280,7 +280,7 @@ static void sandbox() {
   CHECK(plain.nspid_levels == 1);
   CHECK(parse_proc_status("Name: x\n").seccomp_mode == -1);
 
-  CHECK(parse_proc_stat_ppid("123 (pico-desktop-host) S 77 123 123 0") == 77);
+  CHECK(parse_proc_stat_ppid("123 (pikoc-desktop-host) S 77 123 123 0") == 77);
   CHECK(parse_proc_stat_ppid("9 (we ird) (name)) R 5 9") == 5);
   CHECK(!parse_proc_stat_ppid("garbage"));
 

@@ -1,6 +1,6 @@
 // Speaking the protocol to the host directly (no Communicator): the host answers `host.echo` in
 // self-test mode, so the bridge and the router are tested without a backend.
-import { type Envelope, decodeEnvelope, encodeEnvelope } from '@pico-desktop/protocol'
+import { type Envelope, decodeEnvelope, encodeEnvelope } from '@pikoc-desktop/protocol'
 import { waitFor } from './report'
 
 export interface Received {
@@ -13,15 +13,15 @@ export const inbox: Received[] = []
 
 /** Collects what the host sends (call once, first). */
 export function listen() {
-  if (window.picoDesktop) {
-    window.picoDesktop.onmessage = (buffer, liveContexts) => {
+  if (window.pikocDesktop) {
+    window.pikocDesktop.onmessage = (buffer, liveContexts) => {
       inbox.push({ envelope: decodeEnvelope(new Uint8Array(buffer)), liveContexts })
     }
   }
 }
 
 export function sendBytes(bytes: Uint8Array) {
-  window.picoDesktop!.send(bytes.slice().buffer as ArrayBuffer)
+  window.pikocDesktop!.send(bytes.slice().buffer as ArrayBuffer)
 }
 
 export function send(envelope: Omit<Envelope, 'v'>) {

@@ -1,5 +1,5 @@
 // The bundle's software bill of materials (CycloneDX 1.5 JSON, sbom.cdx.json): the app, the
-// runtime it carries (pico-desktop-host, CEF, Chromium), the Pico compiler that built its backend,
+// runtime it carries (pikoc-desktop-host, CEF, Chromium), the Pikoc compiler that built its backend,
 // and the frontend's runtime dependencies with their licenses.
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -27,19 +27,19 @@ const license = (id: string | undefined) => (id ? [{ license: /^[A-Za-z0-9.+-]+$
  *
  * @param config the app
  * @param runtime the runtime the bundle carries
- * @param pico the Pico compiler's version, if known
+ * @param pikoc the Pikoc compiler's version, if known
  * @param dependencies the frontend's runtime dependencies
  * @returns the CycloneDX document
  */
-export function sbom(config: ResolvedConfig, runtime: RuntimeManifest, pico: string | null, dependencies: Dependency[]) {
+export function sbom(config: ResolvedConfig, runtime: RuntimeManifest, pikoc: string | null, dependencies: Dependency[]) {
   const components: Component[] = [
-    { type: 'framework', name: 'pico-desktop-runtime', version: runtime.version, licenses: license('MIT') },
+    { type: 'framework', name: 'pikoc-desktop-runtime', version: runtime.version, licenses: license('MIT') },
     { type: 'library', name: 'cef', version: runtime.cef.version, licenses: license('BSD-3-Clause') },
     {
       type: 'library', name: 'chromium', version: runtime.cef.chromium,
       licenses: [{ license: { name: 'BSD-3-Clause and others: runtime/licenses/CHROMIUM-CREDITS.html' } }],
     },
-    ...(pico ? [{ type: 'application', name: 'pico (the compiler that built the backend)', version: pico }] : []),
+    ...(pikoc ? [{ type: 'application', name: 'pikoc (the compiler that built the backend)', version: pikoc }] : []),
     ...dependencies.map(d => ({ type: 'library', name: d.name, version: d.version, licenses: license(d.license) })),
   ]
 

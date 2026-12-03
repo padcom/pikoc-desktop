@@ -1,4 +1,4 @@
-// `pico-desktop package`: the bundle (built afresh) as a portable archive,
+// `pikoc-desktop package`: the bundle (built afresh) as a portable archive,
 // dist/<name>-<version>-<target>.tar.gz, with its SHA-256 next to it; on Linux also an AppDir and,
 // when appimagetool is available, the AppImage (appdir.ts).
 import { createHash } from 'node:crypto'
@@ -25,7 +25,7 @@ function sha256File(file: string) {
  */
 async function appImage(config: ResolvedConfig, bundle: Bundle, io: Output): Promise<boolean> {
   const appDir = makeAppDir(config, bundle)
-  const tool = process.env.PICO_DESKTOP_APPIMAGETOOL ?? 'appimagetool'
+  const tool = process.env.PIKOC_DESKTOP_APPIMAGETOOL ?? 'appimagetool'
   const out = appImagePath(bundle.dir)
   const arch = out.endsWith('-aarch64.AppImage') ? 'aarch64' : 'x86_64'
   const env = { ...process.env, ARCH: arch, APPIMAGE_EXTRACT_AND_RUN: '1' }
@@ -44,7 +44,7 @@ async function appImage(config: ResolvedConfig, bundle: Bundle, io: Output): Pro
     },
   }
   const failed = () => {
-    io.err(`pico-desktop package: appimagetool failed:\n${result.output.trim()}`)
+    io.err(`pikoc-desktop package: appimagetool failed:\n${result.output.trim()}`)
 
     return false
   }
@@ -56,7 +56,7 @@ async function archive(dir: string, io: Output): Promise<string | null> {
   const file = `${dir}.tar.gz`
   const { code, output } = await capture('tar', ['-C', dirname(dir), '-czf', file, basename(dir)], dirname(dir))
   if (code !== 0) {
-    io.err(`pico-desktop package: tar failed: ${output.trim()}`)
+    io.err(`pikoc-desktop package: tar failed: ${output.trim()}`)
 
     return null
   }
@@ -66,7 +66,7 @@ async function archive(dir: string, io: Output): Promise<string | null> {
 }
 
 /**
- * `pico-desktop package`.
+ * `pikoc-desktop package`.
  *
  * @param config the app
  * @param io where output goes

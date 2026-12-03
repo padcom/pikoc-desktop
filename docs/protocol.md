@@ -1,14 +1,14 @@
-# Pico Desktop wire protocol, version 1
+# Pikoc Desktop wire protocol, version 1
 
-This is the normative description of what the TypeScript Communicator, the C++ host and the Pico
-Communicator exchange (ADR-0002). `@pico-desktop/protocol` (TS), `communicator-pico` (Pico) and
+This is the normative description of what the TypeScript Communicator, the C++ host and the Pikoc
+Communicator exchange (ADR-0002). `@pikoc-desktop/protocol` (TS), `communicator-pikoc` (Pikoc) and
 `runtime/ipc` (C++) implement it and are tested against the same vectors
 (`packages/protocol/vectors/`).
 
 ## 1. Links
 
 ```text
-frontend (renderer)  ⇄  host  ⇄  backend (Pico process)
+frontend (renderer)  ⇄  host  ⇄  backend (Pikoc process)
         link "ui"                link "backend"
 ```
 
@@ -18,7 +18,7 @@ The host routes between the links and may answer some messages itself (host serv
 
 - **ui link:** CEF process messages, one envelope per message as a binary value. The host knows
   which window and frame sent it; envelopes on this link carry no window field.
-- **backend link:** the Pico process's stdin/stdout (ADR-0004), framed as below. The host adds the
+- **backend link:** the Pikoc process's stdin/stdout (ADR-0004), framed as below. The host adds the
   window field (`w`) to everything it forwards from a window, and routes the backend's messages by it.
   Replies carry the `w` of what they answer. A message the backend starts without `w` (an event, or
   a request to the frontend) goes to every window; in v1 that's the one window. The host refuses
@@ -57,7 +57,7 @@ the same value, and the test vectors compare bytes.
 
 ### Language mappings
 
-| CBOR | TypeScript | Pico |
+| CBOR | TypeScript | Pikoc |
 |---|---|---|
 | unsigned/negative integer | `number` when it's a safe integer (abs ≤ 2⁵³−1), else `bigint` | `Cbor.Uint(u64)` / `Cbor.Negative(u64)` (the value is −1 − n) |
 | byte string | `Uint8Array` | `Cbor.Bytes(Uint8Array)` |
@@ -113,7 +113,7 @@ most 256 bytes.
   the two directions never collide.
 - Only registered handlers are called. A request for an unregistered name is answered with
   `UNKNOWN_METHOD`, and an invalid payload with `INVALID_PAYLOAD`.
-- A `cancel` signals the handler (AbortSignal / its Pico equivalent). It doesn't promise
+- A `cancel` signals the handler (AbortSignal / its Pikoc equivalent). It doesn't promise
   rollback, and the request still ends with exactly one `response` or `error`.
 - Timeouts are the caller's: on timeout it stops waiting, sends `cancel`, and rejects locally with
   `TIMEOUT`. A late answer is dropped.
@@ -138,25 +138,25 @@ everything of that subscription lost before it, wherever it was lost (see Backpr
 
 ### Binary payloads
 
-A contract's `bstr` is a CBOR byte string and nothing else: a `Uint8Array` in the page and in Pico, never
+A contract's `bstr` is a CBOR byte string and nothing else: a `Uint8Array` in the page and in Pikoc, never
 base64 or an array of numbers, and the generated validators refuse text where bytes belong. On the
 wire it costs a head of 1, 2, 3 or 5 bytes (below 24, 256, 65 536 bytes, or more) plus the bytes
-themselves. Both codecs copy in bulk, not per byte. A payload from Pico to the page is copied about
+themselves. Both codecs copy in bulk, not per byte. A payload from Pikoc to the page is copied about
 five times (into the frame, out of the pipe, into the process message to the renderer, into the page's
 `ArrayBuffer`, out of the CBOR item): for a 30 KB map tile that is noise; for megabytes, count it.
 
 **The size limit applies to the whole message**, not to the byte string: 4 MiB for the envelope, its
 payload and every byte string in it (§2, §9). A message above it is refused at once, never cut off:
 the page's bridge throws before sending (the host fixture's self-test checks it: "a message over
-4 MiB is refused by the bridge"), and the frame reader on the Pico link rejects an
+4 MiB is refused by the bridge"), and the frame reader on the Pikoc link rejects an
 oversized frame (`framing.test.pi`). So a byte string needs room for its envelope (a few hundred
 bytes at most), and bulk data larger than about 4 MiB must be **chunked** by the app: a sequence of
 requests (offset and length) or events with a sequence number.
 
 Proof, all in CI: `cbor.test.ts` and `cbor.test.pi` (sizes up to 1 MiB, exact wire sizes), the
 hello-world backend's `data.echo` tests, and hello-world's self-test in a real window, which sends
-0, 1, 30 000 and 1 048 576 bytes through page, host and Pico and back and compares content, count and
-a sum Pico computed itself (the `pd-info` lines also give the round-trip times).
+0, 1, 30 000 and 1 048 576 bytes through page, host and Pikoc and back and compares content, count and
+a sum Pikoc computed itself (the `pd-info` lines also give the round-trip times).
 
 ### Backpressure
 
@@ -207,7 +207,7 @@ loop is stuck (a synchronous loop, a deadlock) can't answer. Once a backend has 
 the host treats 15 s without a `pong` as a hang: it kills the backend, and the restart policy takes
 over as after a crash. A backend that never answers a ping (an implementation without liveness) is
 never judged by it. The frontend is never pinged. The intervals are host options (`--liveness=<ms>/<ms>`);
-`--liveness=off` sends no pings at all, for a backend paused in a debugger (`pico-desktop dev --debug`).
+`--liveness=off` sends no pings at all, for a backend paused in a debugger (`pikoc-desktop dev --debug`).
 
 The host also bounds what waits to be written to the backend: 1024 messages or 16 MiB. While that's
 full, the host refuses new requests and subscriptions from pages with `BUSY` and drops their events.
@@ -231,7 +231,7 @@ answers from the old epoch are discarded. The host enforces both, so a frontend 
 | `CANCELLED` | the request was cancelled |
 | `BUSY` | a queue bound was reached; nothing was done |
 | `HANDLER_ERROR` | the handler failed; `err.data` may say more |
-| `INTERNAL` | a bug in Pico Desktop |
+| `INTERNAL` | a bug in Pikoc Desktop |
 
 Applications use their own codes as `HANDLER_ERROR` with structured `data`.
 

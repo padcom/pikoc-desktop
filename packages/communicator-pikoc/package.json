@@ -1,0 +1,15 @@
+{
+  "name": "@pikoc-desktop/communicator-pikoc",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The Pikoc Communicator as Pikoc sources: an app's Pikoc workspace lists node_modules/@pikoc-desktop/communicator-pikoc, so npm delivers it with matching TypeScript packages",
+  "author": "Matthias Hryniszak <padcom@gmail.com>",
+  "license": "MIT",
+  "files": [
+    "*.pi",
+    "!*.test.pi",
+    "generated/experiment.pi",
+    "generated/host.pi",
+    "project.json"
+  ]
+}

@@ -1,8 +1,8 @@
-#include "pico_desktop/host/interruptible_io.hpp"
+#include "pikoc_desktop/host/interruptible_io.hpp"
 
 #include <thread>
 
-namespace pico_desktop::host {
+namespace pikoc_desktop::host {
 
 // Both sides store, then load the other's flag (sequentially consistent): either the I/O thread
 // sees `interrupted_` and makes no call, or interrupt() sees `in_call_` and keeps cancelling until
@@ -34,4 +34,4 @@ bool InterruptibleIo::interrupt(const std::function<void()>& cancel, std::chrono
   return true;
 }
 
-}  // namespace pico_desktop::host
+}  // namespace pikoc_desktop::host

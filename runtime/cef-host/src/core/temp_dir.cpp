@@ -1,4 +1,4 @@
-#include "pico_desktop/host/temp_dir.hpp"
+#include "pikoc_desktop/host/temp_dir.hpp"
 
 #if defined(_WIN32)
 #define WIN32_LEAN_AND_MEAN
@@ -21,7 +21,7 @@
 #include <system_error>
 #include <thread>
 
-namespace pico_desktop::host {
+namespace pikoc_desktop::host {
 
 namespace fs = std::filesystem;
 
@@ -142,4 +142,4 @@ int remove_ended_instances(const std::filesystem::path& instances, long own_pid,
   return removed;
 }
 
-}  // namespace pico_desktop::host
+}  // namespace pikoc_desktop::host

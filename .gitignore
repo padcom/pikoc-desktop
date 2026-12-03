@@ -4,6 +4,6 @@ coverage/
 build/
 *.log
 .DS_Store
-# pico build outputs
+# pikoc build outputs
 probes/bin/
 **/target/

@@ -3,12 +3,12 @@
 # publishes a counter every millisecond; the page (tests/flood-page) subscribes and then does not
 # read for two seconds. The host must drop the new events beyond 256 unacknowledged ones and say
 # so in `d`: what the page received plus what it was told was dropped adds up to the last counter.
-# Usage: flood.sh <pico-desktop-host>. Exit 77 without pico or a display.
+# Usage: flood.sh <pikoc-desktop-host>. Exit 77 without pikoc or a display.
 set -uo pipefail
 host=$1
 here=$(cd "$(dirname "$0")" && pwd)
 source "$here/lib.sh"
-pd_require_pico
+pd_require_pikoc
 pd_ensure_display bash "$0" "$@"  # (re-run through bash: the script has no executable bit)
 scratch=$(mktemp -d)
 export XDG_CACHE_HOME=$scratch/cache
@@ -24,7 +24,7 @@ wait_for() {  # log pattern seconds
   return 1
 }
 
-pico build "$here/flood-backend/main.pi" -o "$scratch/backend" > "$scratch/build.log" 2>&1 \
+pikoc build "$here/flood-backend/main.pi" -o "$scratch/backend" > "$scratch/build.log" 2>&1 \
   || { cat "$scratch/build.log"; echo "FAIL: building the flood backend"; exit 1; }
 
 mkfifo "$scratch/in"

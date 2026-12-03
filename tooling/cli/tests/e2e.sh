@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # `pnpm e2e` on a freshly created app, on any system. The host isn't named: the CLI has to find
 # the framework's build by itself, and start the backend it built.
-# Usage: e2e.sh <pico-desktop-host>. Exit 77 (ctest SKIP) without pico, a display or the host.
+# Usage: e2e.sh <pikoc-desktop-host>. Exit 77 (ctest SKIP) without pikoc, a display or the host.
 set -uo pipefail
 host=$1
 framework=$(cd "$(dirname "$0")/../../.." && pwd)
-cli=$framework/tooling/cli/bin/pico-desktop.mjs
+cli=$framework/tooling/cli/bin/pikoc-desktop.mjs
 
-pico --version 2> /dev/null | grep -q '^pico [0-9]' || { echo "skipped: no Pico compiler on the PATH"; exit 77; }
+pikoc --version 2> /dev/null | grep -q '^pikoc [0-9]' || { echo "skipped: no Pikoc compiler on the PATH"; exit 77; }
 [[ -e "$host" ]] || { echo "skipped: $host isn't built"; exit 77; }
 [[ -f "$framework/tooling/cli/dist/index.js" ]] || { echo "skipped: the CLI isn't built (pnpm build)"; exit 77; }
 if [[ "$(uname)" == Linux && -z "${DISPLAY:-}" && -z "${WAYLAND_DISPLAY:-}" ]]; then
@@ -17,11 +17,11 @@ fi
 
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
-unset PICO_DESKTOP_HOST
+unset PIKOC_DESKTOP_HOST
 
 cd "$scratch" || exit 1
 # A fresh app ID: a host still running elsewhere can't share this run's Chromium profile.
-node "$cli" create demo --id="dev.pico-desktop.e2e-$$" > /dev/null || { echo "FAIL: create"; exit 1; }
+node "$cli" create demo --id="dev.pikoc-desktop.e2e-$$" > /dev/null || { echo "FAIL: create"; exit 1; }
 cd demo || exit 1
 # As in dev-loop.sh: the pnpm running is the one packageManager names, and pnpm 12 would resolve
 # that pin as a config dependency.
