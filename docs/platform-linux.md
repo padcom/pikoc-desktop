@@ -1,6 +1,6 @@
 # Linux: what the host needs and how it's verified
 
-Verified on Debian 13 (trixie), Linux 6.12, arm64, X11, CEF 156.0.15 (2026-11-06).
+Verified on Debian 13 (trixie), Linux 6.12, arm64, X11, CEF 158.0.7 (2026-12-04; first verified with 156.0.15 on 2026-11-06).
 
 ## Building
 

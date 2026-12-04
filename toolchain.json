@@ -18,37 +18,37 @@
     "$comment": "0.15.0: the compiler renamed from pico to pikoc (binary, release assets, aplaline/pikoc), with padcom/pikoc-cbor 0.2.0; library errors JavaScript throws (DataView, Uint8Array.set) are checked. Before it: 0.10.1: 0.10.0 plus parallel workers fetching git dependencies safely (pikoc#195; the communicator depends on padcom/pikoc-cbor). 0.10.0 is the first release with what the communicator now takes from the standard library (std/streams framing and Channel, std/os per-user directories, Promise.withResolvers) and the lowering that fits in memory (#134); padcom/pikoc-cbor needs it too. CI uses this pin. Before it: 0.5.1 (2026-11-15). 0.4.3 (2026-11-08) has every pikoc fix the framework needed, including backends built for the architecture's baseline CPU (#117, PR #120); 0.5.0 adds lint rules on by default (explicitReturn: write `return` before a function's result, which is valid on 0.4.3 too) and 0.5.1 makes `pikoc lint` 30-180x faster: docs/toolchain.md."
   },
   "cef": {
-    "status": "pinned for linux-arm64 (verified in F1) and linux-x64 (SHA-256 from CI's first verified download, 2026-11-07: built and all self-tests passed on a native x64 runner); provisional for the other targets",
-    "version": "156.0.15+gcf671c0+chromium-156.0.8078.80",
-    "chromium": "156.0.8078.80",
+    "status": "pinned for linux-arm64 and linux-x64 (SHA-1 from the CDN index, SHA-256 from our own download, 2026-12-04; linux-arm64 built and all self-tests passed); provisional for the other targets",
+    "version": "158.0.7+g8900448+chromium-158.0.8127.108",
+    "chromium": "158.0.8127.108",
     "source": "https://cef-builds.spotifycdn.com/index.json (Spotify Automated Builds, channel stable)",
     "distribution": "minimal",
     "archives": {
       "linux-arm64": {
-        "file": "cef_binary_156.0.15+gcf671c0+chromium-156.0.8078.80_linuxarm64_minimal.tar.bz2",
-        "sha1": "85602db8e813ad824b45ae54218476aa3d91d561",
-        "sha256": "806663a9eca2a8f7be185480ce7e779c5864b5cdd52bd77489053bdb1933feb8"
+        "file": "cef_binary_158.0.7+g8900448+chromium-158.0.8127.108_linuxarm64_minimal.tar.bz2",
+        "sha1": "3631929f252895b585ed044fa4c3ee26d1d6727d",
+        "sha256": "db98ffce22dc76d5cadc4a5ca3df0b861a17515d597d05112c7966511352e405"
       },
       "linux-x64": {
-        "file": "cef_binary_156.0.15+gcf671c0+chromium-156.0.8078.80_linux64_minimal.tar.bz2",
-        "sha1": "09235427222e026a4f34399742df27c5d98a4f8a",
-        "sha256": "6873f975bb047316680ea1839980ed5bd4c33c8cd4ce45761c94211856605388"
+        "file": "cef_binary_158.0.7+g8900448+chromium-158.0.8127.108_linux64_minimal.tar.bz2",
+        "sha1": "8254a68ce46a6eff19c76ad964dcab5f5d50b02d",
+        "sha256": "c3000d1c405d083ecc8607908a1c211a1ea069c208a129de32d1fdf462381085"
       },
       "windows-arm64": {
-        "file": "cef_binary_156.0.15+gcf671c0+chromium-156.0.8078.80_windowsarm64_minimal.tar.bz2",
-        "sha1": "446515cfaed802200749083ea64f8718e885c91f"
+        "file": "cef_binary_158.0.7+g8900448+chromium-158.0.8127.108_windowsarm64_minimal.tar.bz2",
+        "sha1": "070e9ff0131b1e973848aebaccf9711ce5491b08"
       },
       "windows-x64": {
-        "file": "cef_binary_156.0.15+gcf671c0+chromium-156.0.8078.80_windows64_minimal.tar.bz2",
-        "sha1": "b690e035689ee20ba9d2500ac8953815bc7ed46a"
+        "file": "cef_binary_158.0.7+g8900448+chromium-158.0.8127.108_windows64_minimal.tar.bz2",
+        "sha1": "2b5634cb982bdac9463a161e009240fcb2601726"
       },
       "macos-arm64": {
-        "file": "cef_binary_156.0.15+gcf671c0+chromium-156.0.8078.80_macosarm64_minimal.tar.bz2",
-        "sha1": "bcdd1877edb300b0fb91d8f71c0b14aae256cd0f"
+        "file": "cef_binary_158.0.7+g8900448+chromium-158.0.8127.108_macosarm64_minimal.tar.bz2",
+        "sha1": "065a3f6ef3b792f634a000043e66904435a40b9f"
       },
       "macos-x64": {
-        "file": "cef_binary_156.0.15+gcf671c0+chromium-156.0.8078.80_macosx64_minimal.tar.bz2",
-        "sha1": "13756e3029307720fe00898d54aef8a64c9b4043"
+        "file": "cef_binary_158.0.7+g8900448+chromium-158.0.8127.108_macosx64_minimal.tar.bz2",
+        "sha1": "7bbdda4e68b311ad5b62aa163b64e3afbfd870c1"
       }
     }
   }
