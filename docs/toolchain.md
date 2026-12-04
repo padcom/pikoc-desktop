@@ -71,15 +71,15 @@ windows-x64, and macos-x64 since 0.4.3).
 
 ### CEF (provisional, F1 confirms)
 
-- **Version:** `156.0.15+gcf671c0+chromium-156.0.8078.80` (Chromium 156.0.8078.80), the newest
-  stable build published for all six targets as of 2026-11-06.
+- **Version:** `158.0.7+g8900448+chromium-158.0.8127.108` (Chromium 158.0.8127.108), the newest
+  stable build published for all six targets as of 2026-12-04 (was 156.0.15 from 2026-11-06).
 - **Source:** Spotify's CEF automated builds (`https://cef-builds.spotifycdn.com/`), listed in
   `index.json`; *minimal* distributions (no sample apps or debug symbols).
 - **Integrity:** the index publishes SHA-1 per archive (recorded in `toolchain.json`).
   `scripts/fetch-cef.mjs` (`pnpm cef:fetch`) refuses an archive whose SHA-1 differs, and records
-  its SHA-256; linux-arm64's (`806663a9…feb8`) is pinned in `toolchain.json`, and becomes the
+  its SHA-256; linux-arm64's (`db98ffce…e405`) is pinned in `toolchain.json`, and becomes the
   basis of the runtime archives Pikoc Desktop publishes (F6).
-- **linux-arm64:** the prebuilt minimal archive (431 MB, 2.6 GB unpacked) works: the host
+- **linux-arm64:** the prebuilt minimal archive (436 MB) works: the host
   builds against it and passes its self-tests (F1, `docs/platform-linux.md`).
 - The CEF revision is pinned per Pikoc Desktop release and not updated opportunistically
   (PROJECT_DESCRIPTION.md §8).
