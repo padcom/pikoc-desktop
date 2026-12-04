@@ -12,10 +12,10 @@
     "developedWith": "g++ 14.2.0 (Debian 14.2.0-19)"
   },
   "pikoc": {
-    "minimum": "0.15.0",
-    "releasedPin": "0.15.0",
+    "minimum": "0.15.1",
+    "releasedPin": "0.15.1",
     "localBuild": "~/projects/padcom/pico/pikoc (clone of aplaline/pikoc), branch local/integration (never pushed): pikoc main, which has every fix the framework's PRs needed",
-    "$comment": "0.15.0: the compiler renamed from pico to pikoc (binary, release assets, aplaline/pikoc), with padcom/pikoc-cbor 0.2.0; library errors JavaScript throws (DataView, Uint8Array.set) are checked. Before it: 0.10.1: 0.10.0 plus parallel workers fetching git dependencies safely (pikoc#195; the communicator depends on padcom/pikoc-cbor). 0.10.0 is the first release with what the communicator now takes from the standard library (std/streams framing and Channel, std/os per-user directories, Promise.withResolvers) and the lowering that fits in memory (#134); padcom/pikoc-cbor needs it too. CI uses this pin. Before it: 0.5.1 (2026-11-15). 0.4.3 (2026-11-08) has every pikoc fix the framework needed, including backends built for the architecture's baseline CPU (#117, PR #120); 0.5.0 adds lint rules on by default (explicitReturn: write `return` before a function's result, which is valid on 0.4.3 too) and 0.5.1 makes `pikoc lint` 30-180x faster: docs/toolchain.md."
+    "$comment": "0.15.1: 0.15.0 plus `is` narrowing an `unknown` (pikoc#417). 0.15.0: the compiler renamed from pico to pikoc (binary, release assets, aplaline/pikoc), with padcom/pikoc-cbor 0.2.0; library errors JavaScript throws (DataView, Uint8Array.set) are checked. Before it: 0.10.1: 0.10.0 plus parallel workers fetching git dependencies safely (pikoc#195; the communicator depends on padcom/pikoc-cbor). 0.10.0 is the first release with what the communicator now takes from the standard library (std/streams framing and Channel, std/os per-user directories, Promise.withResolvers) and the lowering that fits in memory (#134); padcom/pikoc-cbor needs it too. CI uses this pin. Before it: 0.5.1 (2026-11-15). 0.4.3 (2026-11-08) has every pikoc fix the framework needed, including backends built for the architecture's baseline CPU (#117, PR #120); 0.5.0 adds lint rules on by default (explicitReturn: write `return` before a function's result, which is valid on 0.4.3 too) and 0.5.1 makes `pikoc lint` 30-180x faster: docs/toolchain.md."
   },
   "cef": {
     "status": "pinned for linux-arm64 and linux-x64 (SHA-1 from the CDN index, SHA-256 from our own download, 2026-12-04; linux-arm64 built and all self-tests passed); provisional for the other targets",
