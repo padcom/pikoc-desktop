@@ -44,7 +44,7 @@ export function linkTo(from: string, to: string, relativePath: typeof relative =
  * @returns `version:<tool>` → version
  */
 function toolVersions(dev: Record<string, string>): Record<string, string> {
-  const versions = { eslint: '10.14.0', typescript: '5.9.3', vite: '8.3.6', vitest: '5.1.0' }
+  const versions = { eslint: '10.16.0', typescript: '5.9.3', vite: '8.4.1', vitest: '5.1.2' }
 
   return Object.fromEntries(Object.entries(versions).map(([tool, fallback]) => [`version:${tool}`, dev[tool] ?? fallback]))
 }
