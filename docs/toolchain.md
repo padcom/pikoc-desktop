@@ -9,7 +9,7 @@ commit, saying why.
 | Tool | Pin | Where it's pinned | How it's installed (primary dev host: Debian 13, linux-arm64) |
 |---|---|---|---|
 | Node.js | 26.9.0 | `.nvmrc`, `engines` | fnm/nvm (`nvm install`) |
-| pnpm | 12.18.0 | `packageManager` | `npm install -g pnpm@12.18.0` (per Node version) |
+| pnpm | 12.26.0 | `packageManager` | `npm install -g pnpm@12.26.0` (per Node version) |
 | TypeScript | 5.9.3 | `package.json` | pnpm. Not 6/7 yet: `@padcom/vite-config-default` wants `<6`, typescript-eslint `<6.1` |
 | ESLint, Vite, Vitest | 10.14.0, 8.3.6, 5.1.0 | `package.json` | pnpm; style from `@padcom/eslint-config-typescript` |
 | CMake | ≥ 3.28 (developed with 4.4.5) | `CMakeLists.txt`, `CMakePresets.json` | Kitware's `cmake-4.4.5-linux-aarch64.tar.gz` in `~/.local/opt`, SHA-256 checked against `cmake-4.4.5-SHA-256.txt` from the GitHub release |

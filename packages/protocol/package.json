@@ -22,6 +22,6 @@
     "test": "vitest run --root ."
   },
   "devDependencies": {
-    "cbor2": "2.4.1"
+    "cbor2": "2.4.2"
   }
 }

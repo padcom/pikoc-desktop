@@ -38,7 +38,7 @@ CMake ≥ 3.28, a C++20 compiler, and Pikoc ≥ 0.4.3 (a
 
 ```sh
 nvm install                # Node from .nvmrc
-npm install -g pnpm@12.18.0
+npm install -g pnpm@12.26.0
 pnpm install
 pnpm check                 # lint, build, typecheck, test, native build + ctest, Pikoc tests
 ```
